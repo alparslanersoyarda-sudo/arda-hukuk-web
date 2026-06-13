@@ -1,0 +1,370 @@
+{
+  "landing": [
+    [
+      "Gayrimenkul Hukuku",
+      "gayrimenkul-hukuku",
+      "Taşınmaz uyuşmazlıkları; tapu kayıtları, mülkiyet hakkı, fiili kullanım, miras bağlantısı, imar durumu ve delil yapısı birlikte değerlendirilerek ele alınır."
+    ],
+    [
+      "Tapu İptali ve Tescil Davası",
+      "tapu-iptali-ve-tescil-davasi",
+      "Tapu kaydının hukuka aykırı oluştuğu, gerçek hak durumunu yansıtmadığı veya taşınmaz mülkiyetinin dava yoluyla belirlenmesi gerektiği hallerde gündeme gelir."
+    ],
+    [
+      "Tapuya Kayyım Atanması ve Kaldırılması",
+      "tapuya-kayyim-atanmasi-ve-kaldirilmasi",
+      "Tapu kaydında malik, paydaş, mirasçı veya ilgili kişinin temsil edilemediği hallerde taraf teşkili ve temsil ihtiyacı bakımından değerlendirilir."
+    ],
+    [
+      "Ortaklığın Giderilmesi Davası",
+      "ortakligin-giderilmesi-davasi",
+      "Paylı veya elbirliği mülkiyetindeki taşınmazlarda ortaklığın aynen taksim veya satış yoluyla sona erdirilmesi sürecidir."
+    ],
+    [
+      "Ecrimisil Davası",
+      "ecrimisil-davasi",
+      "Taşınmazın haksız kullanımı nedeniyle geçmiş dönem kullanım bedeli ve paydaşlar arası kullanım uyuşmazlıklarını konu alır."
+    ],
+    [
+      "El Atmanın Önlenmesi Davası",
+      "el-atmanin-onlenmesi-davasi",
+      "Mülkiyet veya zilyetlik hakkına yönelik haksız müdahalenin sona erdirilmesi amacıyla açılan dava türüdür."
+    ],
+    [
+      "Kamulaştırma Hukuku",
+      "kamulastirma-hukuku",
+      "Kamulaştırma bedeli, emsal taşınmaz, arazi niteliği, değerleme yöntemi ve bilirkişi raporu yönünden teknik inceleme gerektirir."
+    ],
+    [
+      "Kamulaştırma Bedelinin Tespiti",
+      "kamulastirma-bedelinin-tespiti",
+      "Kamulaştırma bedelinin taşınmazın gerçek değerini yansıtıp yansıtmadığı emsal, imar ve bilirkişi hesabı üzerinden incelenir."
+    ],
+    [
+      "Kamulaştırmasız El Atma Davası",
+      "kamulastirmasiz-el-atma-davasi",
+      "İdarenin usulüne uygun kamulaştırma yapmadan taşınmaza fiilen veya hukuken müdahale etmesi halinde gündeme gelir."
+    ],
+    [
+      "Miras Hukuku",
+      "miras-hukuku",
+      "Mirasçılık, miras paylaşımı, saklı pay, tereke ve miras kalan taşınmaz uyuşmazlıklarını kapsar."
+    ],
+    [
+      "Muris Muvazaası Davası",
+      "muris-muvazaasi-davasi",
+      "Mirastan mal kaçırma iddiasında tapu kayıtları, satış bedeli, murisin malvarlığı ve tanık beyanları birlikte değerlendirilir."
+    ],
+    [
+      "Tenkis Davası",
+      "tenkis-davasi",
+      "Saklı payı ihlal eden kazandırmaların yasal sınırlar içinde azaltılması talebiyle açılır."
+    ],
+    [
+      "Kira Hukuku",
+      "kira-hukuku",
+      "Tahliye, kira tespit, kira uyarlama, tahliye taahhüdü ve kira alacağı uyuşmazlıklarını kapsar."
+    ],
+    [
+      "Tahliye Davası",
+      "tahliye-davasi",
+      "Tahliye taahhüdü, ihtiyaç, iki haklı ihtar, kira borcu ve sözleşmeye aykırılık gibi sebeplerle açılabilir."
+    ],
+    [
+      "Kira Tespit Davası",
+      "kira-tespit-davasi",
+      "Mevcut kira bedelinin mahkemece belirlenmesi ve emsal kira değerlerinin incelenmesi sürecidir."
+    ],
+    [
+      "Kira Uyarlama Davası",
+      "kira-uyarlama-davasi",
+      "Olağanüstü ve öngörülemeyen koşullar nedeniyle kira sözleşmesindeki dengenin yeniden kurulmasını konu alır."
+    ],
+    [
+      "Aile Hukuku",
+      "aile-hukuku",
+      "Boşanma, velayet, nafaka, mal rejimi, ziynet ve aile konutu uyuşmazlıklarını kapsar."
+    ],
+    [
+      "İş Hukuku",
+      "is-hukuku",
+      "İş sözleşmesi, fesih, kıdem, ihbar, fazla mesai, yıllık izin ve arabuluculuk süreçlerini kapsar."
+    ],
+    [
+      "İşçilik Alacakları",
+      "iscilik-alacaklari",
+      "Kıdem, ihbar, fazla mesai, yıllık izin, ücret, hafta tatili ve ulusal bayram-genel tatil alacakları değerlendirilir."
+    ],
+    [
+      "İş Kazası Tazminat Davası",
+      "is-kazasi-tazminat-davasi",
+      "Kusur, maluliyet, geçici ve sürekli iş göremezlik, SGK ve aktüerya hesabı bakımından teknik değerlendirme gerektirir."
+    ],
+    [
+      "Tazminat Davaları",
+      "tazminat-davalari",
+      "Maddi ve manevi tazminat, destekten yoksun kalma, maluliyet, değer kaybı ve zarar hesabı taleplerini kapsar."
+    ],
+    [
+      "Trafik Kazası Tazminatı",
+      "trafik-kazasi-tazminati",
+      "Kusur, sigorta, araç değer kaybı, bedensel zarar, destekten yoksun kalma ve manevi tazminat talepleri değerlendirilir."
+    ],
+    [
+      "İcra, Alacak ve Konkordato",
+      "icra-alacak-konkordato",
+      "İcra takibi, itiraz, menfi tespit, alacak davası, konkordato ve alacaklı haklarını kapsar."
+    ],
+    [
+      "İtirazın İptali Davası",
+      "itirazin-iptali-davasi",
+      "Borçlunun icra takibine itirazı sonrası takibin devamı ve icra inkar tazminatı talepleri yönünden açılır."
+    ],
+    [
+      "Menfi Tespit Davası",
+      "menfi-tespit-davasi",
+      "Borçlu olmadığının tespiti ve icra tehdidine karşı hukuki koruma amacıyla açılır."
+    ],
+    [
+      "Konkordato",
+      "konkordato",
+      "Alacak bildirimi, mühlet kararları, rehinli alacaklar, konkordato projesi ve alacaklılar toplantısı süreçlerini kapsar."
+    ],
+    [
+      "Sözleşme, İnşaat ve Tazminat Davaları",
+      "sozlesme-insaat-tazminat-davalari",
+      "Sözleşme ihlali, temerrüt, fesih, kâr kaybı, müsbet zarar, menfi zarar ve munzam zarar taleplerini kapsar."
+    ],
+    [
+      "Kat Karşılığı İnşaat Sözleşmeleri",
+      "kat-karsiligi-insaat-sozlesmeleri",
+      "Müteahhit ve arsa sahibinin edimleri, teslim, tapu devri, eksik/ayıplı iş ve tazminat talepleri değerlendirilir."
+    ],
+    [
+      "Müteahhit Temerrüdü",
+      "muteahhit-temerrudu",
+      "İnşaatın süresinde tamamlanmaması, teslim gecikmesi, kira kaybı ve zarar hesabı yönünden incelenir."
+    ],
+    [
+      "Arsa Sahibinin Temerrüdü",
+      "arsa-sahibinin-temerrudu",
+      "Arsa teslimi, tapu devri, vekaletname ve ruhsat işlemleri yönünden arsa sahibinin edimlerinin değerlendirilmesini içerir."
+    ],
+    [
+      "Müsbet Zarar Davası",
+      "musbet-zarar-davasi",
+      "Sözleşme gereği gibi ifa edilseydi elde edilecek menfaat kaybı, kâr kaybı ve gecikme zararı taleplerini kapsar."
+    ],
+    [
+      "Munzam Zarar ve Aşkın Zarar",
+      "munzam-zarar-askin-zarar-davalari",
+      "Para borcunun geç ödenmesi nedeniyle temerrüt faizini aşan zarar, enflasyon, piyasa faizi ve hesap yönünden değerlendirilir."
+    ],
+    [
+      "Ceza Hukuku",
+      "ceza-hukuku",
+      "Soruşturma, kovuşturma, savunma, şikayet, ifade ve ceza yargılaması süreçlerini kapsar."
+    ]
+  ],
+  "guides": [
+    [
+      "Tapu Davası Açmadan Önce Belge Kontrolü",
+      "tapu-davasi-belge-kontrolu",
+      "Tapu iptali ve tescil, tapuya kayyım, ortaklığın giderilmesi, ecrimisil ve el atmanın önlenmesi dosyalarında ilk inceleme için gerekli belgeler."
+    ],
+    [
+      "Muris Muvazaası Davasında Delil Rehberi",
+      "muris-muvazaasi-delil-rehberi",
+      "Mirastan mal kaçırma iddiasında tapu kayıtları, satış işlemleri, murisin malvarlığı, tanık beyanları ve muvazaa ispatı."
+    ],
+    [
+      "Kamulaştırma Dosyalarında Bilirkişi Raporu İncelemesi",
+      "kamulastirma-bilirkisi-raporu-incelemesi",
+      "Kamulaştırma bedeli, emsal taşınmaz, arazi niteliği, değerleme yöntemi ve rapora itiraz başlıkları."
+    ],
+    [
+      "Kira Davalarında İlk Başvuru Rehberi",
+      "kira-davalari-ilk-basvuru-rehberi",
+      "Tahliye, kira tespit, kira uyarlama, tahliye taahhüdü ve kira alacağı süreçlerinde dava öncesi incelenecek belgeler."
+    ],
+    [
+      "İş Kazası ve Trafik Kazası Tazminat Rehberi",
+      "is-kazasi-trafik-kazasi-tazminat-rehberi",
+      "Kusur, maluliyet, destekten yoksun kalma, geçici/sürekli iş göremezlik, değer kaybı ve tazminat talepleri."
+    ],
+    [
+      "Kat Karşılığı İnşaat ve Temerrüt Rehberi",
+      "kat-karsiligi-insaat-temerrut-rehberi",
+      "Müteahhit temerrüdü, arsa sahibinin temerrüdü, eksik/ayıplı iş, fesih, müsbet/menfi zarar ve gecikme tazminatı."
+    ],
+    [
+      "Konkordato Sürecinde Alacaklı Rehberi",
+      "konkordato-surecinde-alacakli-rehberi",
+      "Konkordato mühleti, alacak bildirimi, icra takiplerinin durması, rehinli alacaklar ve itiraz süreçleri."
+    ],
+    [
+      "İcra Takibine İtiraz Edilirse Ne Olur?",
+      "icra-takibine-itiraz-edilirse-ne-olur",
+      "İtirazın iptali, itirazın kaldırılması, menfi tespit, alacak davası ve tahsil stratejisi."
+    ],
+    [
+      "Boşanma ve Mal Rejimi İlk Belge Listesi",
+      "bosanma-mal-rejimi-belge-listesi",
+      "Boşanma, mal rejimi, ziynet alacağı, aile konutu, nafaka ve velayet talepleri için belge listesi."
+    ],
+    [
+      "Müsbet Zarar Davasında Hesap ve İspat Rehberi",
+      "musbet-zarar-hesap-ispat-rehberi",
+      "Sözleşme ihlali, beklenen menfaat kaybı, kâr kaybı, gecikme zararı, menfi zarar ayrımı ve bilirkişi incelemesi."
+    ],
+    [
+      "Munzam Zarar Davasında Enflasyon, Faiz ve Hesap Rehberi",
+      "munzam-zarar-enflasyon-faiz-hesap-rehberi",
+      "Geç ödenen para alacaklarında temerrüt faizini aşan zarar, enflasyon, piyasa faizi, ödeme tarihi ve bilirkişi hesabı."
+    ],
+    [
+      "İşçilik Alacakları İlk Değerlendirme Rehberi",
+      "iscilik-alacaklari-ilk-degerlendirme-rehberi",
+      "Kıdem, ihbar, fazla mesai, yıllık izin, ücret, hafta tatili ve ulusal bayram-genel tatil alacakları."
+    ]
+  ],
+  "articles": [
+    [
+      "Tapu İptal ve Tescil Davası Nedir?",
+      "tapu-iptal-ve-tescil-davasi-nedir",
+      "Tapu sicilindeki mevcut kaydın hukuka aykırı olduğu iddiasıyla kaydın iptali ve gerçek hak sahibi adına tescil talebi."
+    ],
+    [
+      "Muris Muvazaası Davası Nasıl Açılır?",
+      "muris-muvazaasi-davasi-nasil-acilir",
+      "Miras bırakanın mirasçılardan mal kaçırma amacıyla yaptığı görünürdeki satış veya devir işlemleri."
+    ],
+    [
+      "Kamulaştırma Bedeline Nasıl İtiraz Edilir?",
+      "kamulastirma-bedeline-itiraz",
+      "Kamulaştırma bedelinin emsal, imar, değerleme yöntemi ve bilirkişi raporu yönünden incelenmesi."
+    ],
+    [
+      "Kira Tespit ve Tahliye Davalarında Nelere Dikkat Edilir?",
+      "kira-tespit-ve-tahliye-davalari",
+      "Kira tespit, kira uyarlama ve tahliye davalarında sözleşme, ihtar, süre ve arabuluculuk kontrolü."
+    ],
+    [
+      "İş Kazası ve Trafik Kazası Tazminat Davalarında Hesap Nasıl Yapılır?",
+      "is-kazasi-trafik-kazasi-tazminat-hesabi",
+      "Kusur, maluliyet, gelir, destek ilişkisi, sigorta ve aktüerya hesabı."
+    ],
+    [
+      "Kat Karşılığı İnşaat Sözleşmesinde Müteahhit ve Arsa Sahibinin Temerrüdü",
+      "kat-karsiligi-insaat-sozlesmesinde-temerrut",
+      "Kat karşılığı inşaat sözleşmelerinde taraf temerrüdü, fesih, müsbet/menfi zarar ve gecikme tazminatı."
+    ],
+    [
+      "Tapuya Kayyım Atanması ve Kaldırılması Davası",
+      "tapuya-kayyim-atanmasi-ve-kaldirilmasi-davasi",
+      "Tapuda temsil edilemeyen malik/paydaş için kayyım atanması ve kayyımlığın kaldırılması."
+    ],
+    [
+      "Ortaklığın Giderilmesi Davası Nedir?",
+      "ortakligin-giderilmesi-davasi-nedir",
+      "Paylı veya elbirliği mülkiyetindeki taşınmazlarda ortaklığın aynen taksim veya satışla sona ermesi."
+    ],
+    [
+      "Ecrimisil Davası Nedir?",
+      "ecrimisil-davasi-nedir",
+      "Taşınmazın haksız kullanımı nedeniyle talep edilen haksız kullanım tazminatı."
+    ],
+    [
+      "Kamulaştırmasız El Atma Davası",
+      "kamulastirmasiz-el-atma-davasi",
+      "İdarenin kamulaştırma yapmadan taşınmaza fiilen veya hukuken müdahalesi."
+    ],
+    [
+      "Kira Uyarlama Davası",
+      "kira-uyarlama-davasi",
+      "Olağanüstü koşullar nedeniyle kira sözleşmesinin yeni koşullara uyarlanması."
+    ],
+    [
+      "Tahliye Taahhüdü Geçerli Midir?",
+      "tahliye-taahhudu-gecerli-midir",
+      "Tahliye taahhüdünün yazılılık, tahliye tarihi, teslimden sonra verilme ve süre şartları."
+    ],
+    [
+      "Anlaşmalı Boşanma Davası Nasıl Açılır?",
+      "anlasmali-bosanma-davasi-nasil-acilir",
+      "Eşlerin boşanma ve sonuçları konusunda anlaşması halinde protokol ile açılan dava."
+    ],
+    [
+      "Boşanmada Mal Rejiminin Tasfiyesi",
+      "bosanmada-mal-rejiminin-tasfiyesi",
+      "Edinilmiş mallar, katılma alacağı, değer artış payı ve mal paylaşımı talepleri."
+    ],
+    [
+      "Kıdem Tazminatı Şartları",
+      "kidem-tazminati-sartlari",
+      "Kıdem tazminatına hak kazanma şartları, çalışma süresi, fesih sebebi ve giydirilmiş ücret."
+    ],
+    [
+      "Fazla Mesai Alacağı Nasıl İspatlanır?",
+      "fazla-mesai-alacagi-nasil-ispatlanir",
+      "Fazla mesai alacağında bordro, puantaj, tanık, işyeri kayıtları ve bilirkişi hesabı."
+    ],
+    [
+      "Müsbet Zarar Nedir?",
+      "musbet-zarar-nedir",
+      "Sözleşme gereği gibi ifa edilseydi elde edilecek menfaatten mahrum kalma zararı."
+    ],
+    [
+      "Munzam Zarar Nedir? Aşkın Zarar Davası Nasıl Açılır?",
+      "munzam-zarar-nedir",
+      "Para borcunun geç ödenmesi nedeniyle temerrüt faizini aşan zarar."
+    ],
+    [
+      "Konkordato Sürecinde Alacaklı Ne Yapmalıdır?",
+      "konkordato-surecinde-alacakli-ne-yapmalidir",
+      "Alacak bildirimi, mühlet kararları, rehinli alacaklar ve konkordato projesine itiraz."
+    ],
+    [
+      "İcra Takibine İtiraz Edilirse Ne Olur?",
+      "icra-takibine-itiraz-edilirse-ne-olur",
+      "Borçlunun itirazı sonrası itirazın iptali, itirazın kaldırılması ve tahsil stratejisi."
+    ],
+    [
+      "Trafik Kazasında Araç Değer Kaybı Nasıl Talep Edilir?",
+      "trafik-kazasinda-arac-deger-kaybi-nasil-talep-edilir",
+      "Trafik kazası sonrası araç değer kaybı, kusur, ekspertiz, sigorta başvurusu ve bilirkişi hesabı."
+    ],
+    [
+      "İş Kazasında Bilirkişi Raporuna Nasıl İtiraz Edilir?",
+      "is-kazasinda-bilirkisi-raporuna-nasil-itiraz-edilir",
+      "İş kazasında kusur, maluliyet, gelir, SGK ve aktüerya raporuna itiraz."
+    ]
+  ],
+  "legal": [
+    [
+      "KVKK Aydınlatma Metni",
+      "kvkk-aydinlatma-metni",
+      "Kişisel verilerin işlenmesine ilişkin veri sorumlusu, amaç, hukuki sebep, aktarım ve ilgili kişi hakları."
+    ],
+    [
+      "Gizlilik Politikası",
+      "gizlilik-politikasi",
+      "Site kullanımı, iletişim kanalları, üçüncü taraf bağlantılar ve veri güvenliği hakkında bilgilendirme."
+    ],
+    [
+      "Çerez Politikası",
+      "cerez-politikasi",
+      "Zorunlu, analitik, işlevsel ve üçüncü taraf çerezler hakkında bilgilendirme."
+    ],
+    [
+      "Kullanım Şartları",
+      "kullanim-sartlari",
+      "Sitedeki içeriklerin genel bilgilendirme niteliği ve kullanıcı sorumlulukları."
+    ],
+    [
+      "Etik ve Bilgilendirme Notu",
+      "etik-ve-bilgilendirme-notu",
+      "Avukatlık meslek kuralları ve reklam yasağına uygun genel bilgilendirme notu."
+    ]
+  ]
+}
