@@ -306,6 +306,7 @@ main[id="icerik"] { scroll-margin-top: 76px; }
 }
 .office-channels > div { align-items: center; }
 .office-content a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+#adres-baslik { scroll-margin-top: 94px; }
 
 @media (max-width: 680px) {
   .office-grid { grid-template-columns: 1fr; }
