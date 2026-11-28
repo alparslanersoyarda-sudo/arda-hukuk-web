@@ -1,15 +1,25 @@
+const language = document.documentElement.lang || 'tr';
+const plural = new Intl.PluralRules(language);
+
 document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('header');
+  if (header) {
+    const updateHeaderOffset = () => document.documentElement.style.setProperty(
+      '--sticky-header-offset', `${Math.ceil(header.getBoundingClientRect().height) + 12}px`
+    );
+    updateHeaderOffset();
+    const headerObserver = new ResizeObserver(updateHeaderOffset);
+    headerObserver.observe(header);
+  }
+
   const button = document.querySelector('.menu-toggle');
-  const menu = document.querySelector('.menu');
+  const menu = document.querySelector('#ana-menu');
   if (button && menu) {
-    button.setAttribute('aria-expanded', 'false');
-    button.setAttribute('aria-label', 'Menüyü aç veya kapat');
     button.addEventListener('click', () => {
-      const isOpen = menu.classList.toggle('open');
-      button.setAttribute('aria-expanded', String(isOpen));
+      button.setAttribute('aria-expanded', String(menu.classList.toggle('open')));
     });
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && menu.classList.contains('open') && button.offsetWidth > 0) {
+      if (event.key === 'Escape' && button.offsetWidth && menu.classList.contains('open')) {
         menu.classList.remove('open');
         button.setAttribute('aria-expanded', 'false');
         button.focus();
@@ -21,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function searchText(value) {
-  return value.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i');
+  return value.toLocaleLowerCase(language).normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i');
 }
 
 function setupPublications(section) {
@@ -30,9 +40,8 @@ function setupPublications(section) {
   const topic = form.elements.namedItem('topic');
   const kind = form.elements.namedItem('kind');
   const count = section.querySelector('[data-publication-count]');
-  const unit = count.dataset.publicationCount || 'yayın';
   const empty = section.querySelector('[data-publication-empty]');
-  const cards = [...section.querySelectorAll('[data-publication]')].map(card => ({
+  const cards = Array.from(section.querySelectorAll('[data-publication]'), card => ({
     card,
     topics: card.dataset.topic.split('|'),
     text: searchText(card.textContent + ' ' + (card.dataset.keywords || ''))
@@ -42,14 +51,14 @@ function setupPublications(section) {
     const terms = searchText(query.value).trim().split(/\s+/).filter(Boolean);
     let visible = 0;
     for (const { card, topics, text } of cards) {
-      const matchesTopic = !topic?.value || topics.includes(topic.value);
-      const matchesKind = !kind?.value || card.dataset.kind === kind.value;
-      const matchesQuery = terms.every(term => text.includes(term));
-      card.hidden = !(matchesTopic && matchesKind && matchesQuery);
+      card.hidden = !terms.every(term => text.includes(term))
+        || Boolean(topic?.value && !topics.includes(topic.value))
+        || Boolean(kind?.value && card.dataset.kind !== kind.value);
       if (!card.hidden) visible++;
     }
+    const unit = count.getAttribute(`data-count-${plural.select(visible)}`) || count.dataset.publicationCount || 'yayın';
     count.textContent = `${visible} ${unit}`;
-    empty.hidden = visible > 0;
+    empty.hidden = visible !== 0;
   }
 
   form.addEventListener('input', update);
