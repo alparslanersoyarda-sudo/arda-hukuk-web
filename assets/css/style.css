@@ -397,6 +397,9 @@ main[id="icerik"],
 
 .language-switcher {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
   align-items: center;
   gap: 3px;
   padding: 2px;
@@ -424,6 +427,10 @@ main[id="icerik"],
 .language-switcher a:hover { text-decoration: underline; }
 .language-switcher a:focus-visible { outline: 2px solid var(--petrol); outline-offset: 2px; }
 :lang(ru) .home-hero h1 { max-width: 15ch; }
+
+@media (max-width: 390px) {
+  .language-switcher a { padding-inline: 5px; }
+}
 
 @media (max-width: 960px) {
   :root { --sticky-header-offset: 185px; }
