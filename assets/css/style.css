@@ -481,3 +481,81 @@ main[id="icerik"],
   .nav:has(.language-switcher) .brand small { font-size: .68rem; }
   .nav:has(.language-switcher) .brand .mark { flex-basis: 36px; height: 36px; }
 }
+
+details.language-switcher {
+  display: block;
+  position: relative;
+  padding: 0;
+  color: var(--petrol);
+  background: var(--white);
+}
+
+.language-switcher summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  list-style: none;
+  border-radius: inherit;
+  cursor: pointer;
+  font-size: .875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.language-switcher summary::-webkit-details-marker { display: none; }
+.language-switcher summary:focus-visible { outline: 2px solid var(--petrol); outline-offset: 2px; }
+
+.language-switcher summary::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin-inline-start: 2px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.language-switcher[open] summary::after { transform: translateY(1px) rotate(225deg); }
+.language-code { display: none; }
+
+.language-choices {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 0;
+  top: calc(100% + 8px);
+  width: max-content;
+  min-width: 10rem;
+  max-width: calc(100vw - 36px);
+  max-height: calc(100dvh - 135px);
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--field-border);
+  border-radius: 9px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.language-choices a {
+  display: flex;
+  justify-content: flex-start;
+  padding-inline: 10px;
+  font-size: .875rem;
+}
+
+.language-choices a:focus-visible { outline-offset: -2px; }
+
+@media (scripting: enabled) and (max-width: 960px) {
+  .nav:has(details.language-switcher) {
+    grid-template-columns: minmax(0, 1fr) max-content max-content;
+    column-gap: clamp(6px, 2vw, 14px);
+  }
+
+  .nav:has(details.language-switcher) .brand { overflow-wrap: anywhere; }
+  .nav:has(details.language-switcher) .menu-toggle { padding-inline: 8px; }
+  .nav:has(details.language-switcher) details.language-switcher { grid-column: 3; }
+  .language-switcher summary { padding-inline: 7px; }
+  .language-switcher .language-name { display: none; }
+  .language-switcher .language-code { display: inline; }
+}
