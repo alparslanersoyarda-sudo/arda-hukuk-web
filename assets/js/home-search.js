@@ -2,10 +2,12 @@
   const form = document.querySelector('[data-home-search]');
   if (!form) return;
 
+  const tools = form.closest('.home-tools');
   const input = form.elements.namedItem('query');
-  const status = form.querySelector('[role="status"]');
-  const suggestionsHeading = form.querySelector('.home-search-suggestions');
-  const results = form.querySelector('.home-search-results');
+  const status = tools.querySelector('[role="status"]');
+  const suggestionsHeading = tools.querySelector('.home-search-suggestions');
+  const results = tools.querySelector('.home-search-results');
+  const picker = tools.querySelector('.document-picker');
   const sources = [
     ['dava-rehberleri.html', form.dataset.guideLabel],
     ['makaleler.html', form.dataset.articleLabel],
@@ -174,6 +176,14 @@
   form.addEventListener('submit', event => {
     event.preventDefault();
     queueSearch(0);
+  });
+  document.addEventListener('focusin', event => {
+    if (picker.open && !picker.contains(event.target)) picker.open = false;
+  });
+  picker.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !picker.open) return;
+    picker.open = false;
+    picker.querySelector('summary').focus();
   });
   form.hidden = false;
 })();
