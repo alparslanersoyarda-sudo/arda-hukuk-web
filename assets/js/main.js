@@ -14,14 +14,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const button = document.querySelector('.menu-toggle');
   const menu = document.querySelector('#ana-menu');
+  const languageMenu = setupLanguageMenu();
   if (button && menu) {
+    const closeMenu = () => {
+      menu.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+    };
     button.addEventListener('click', () => {
+      if (languageMenu) languageMenu.open = false;
       button.setAttribute('aria-expanded', String(menu.classList.toggle('open')));
+    });
+    languageMenu?.addEventListener('toggle', () => {
+      if (languageMenu.open) closeMenu();
     });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && button.offsetWidth && menu.classList.contains('open')) {
-        menu.classList.remove('open');
-        button.setAttribute('aria-expanded', 'false');
+        closeMenu();
         button.focus();
       }
     });
@@ -29,6 +37,49 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('[data-publications]').forEach(setupPublications);
 });
+
+function setupLanguageMenu() {
+  const switcher = document.querySelector('.language-switcher');
+  const active = switcher?.querySelector('a[aria-current="true"]');
+  if (!active) return null;
+
+  const details = document.createElement('details');
+  details.className = switcher.className;
+
+  const summary = document.createElement('summary');
+  const name = active.textContent.trim();
+  summary.setAttribute('aria-label', `${switcher.getAttribute('aria-label')}, ${name}`);
+  for (const [className, value] of [
+    ['language-globe', '🌐'],
+    ['language-name', name],
+    ['language-code', active.hreflang.toUpperCase()],
+  ]) {
+    const part = document.createElement('span');
+    part.className = className;
+    part.textContent = value;
+    part.setAttribute('aria-hidden', 'true');
+    summary.append(part);
+  }
+
+  const choices = document.createElement('div');
+  choices.className = 'language-choices';
+  choices.append(...switcher.children);
+  details.append(summary, choices);
+  switcher.replaceWith(details);
+
+  details.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && details.open) {
+      details.open = false;
+      summary.focus();
+      event.stopPropagation();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (details.open && !details.contains(event.target)) details.open = false;
+  });
+
+  return details;
+}
 
 function searchText(value) {
   return value.toLocaleLowerCase(language).normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i');
