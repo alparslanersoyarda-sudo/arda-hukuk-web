@@ -1,14 +1,62 @@
+.home-hero .home-hero-layout {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 5vw, 72px);
+}
+.home-hero .home-hero-layout h1 {
+  max-width: none;
+  font-size: clamp(2rem, 5vw, 4.75rem);
+}
+.home-hero-layout .home-first-contact {
+  margin: 0 0 18px;
+}
+.home-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 8px;
+}
+.home-tools > label, .home-search-feedback {
+  grid-column: 1 / -1;
+}
 .home-site-search {
   display: block;
-  max-width: 31rem;
-  margin: 18px 0 0;
+  margin: 0;
 }
 .home-site-search[hidden] { display: none; }
-.home-site-search label {
-  display: inline-block;
+.home-tools > label {
   margin-bottom: 5px;
   color: var(--paper);
   font-size: 1rem;
+}
+.home-tools:has(.home-site-search[hidden]) > label { display: none; }
+.home-tools:has(.home-site-search[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.home-tools .document-picker {
+  position: relative;
+  margin: 0;
+}
+.home-tools .document-picker > summary {
+  max-width: min(40vw, 13rem);
+  padding: 9px 12px;
+  line-height: 1.5;
+  font-size: .9375rem;
+  overflow-wrap: anywhere;
+}
+.home-tools .document-picker > nav {
+  position: absolute;
+  z-index: 4;
+  inset-inline-end: 0;
+  width: min(20rem, calc(100vw - 32px));
+  max-height: min(48vh, 25rem);
+  overflow: auto;
+  padding: 6px 12px 10px;
+  border: 1px solid var(--copper-light);
+  border-radius: 8px;
+  background: var(--petrol);
+  box-shadow: var(--shadow);
+}
+.home-tools:has(.home-site-search[hidden]) .document-picker > nav {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
 }
 .home-search-fields {
   display: grid;
@@ -74,3 +122,49 @@
 }
 .home-search-results a:focus-visible { outline-offset: -3px; }
 .home-search-results span { display: block; font-size: .875rem; font-weight: 400; }
+
+@media (max-width: 800px) {
+  .home-hero .home-hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 400px) {
+  .home-tools .document-picker > summary {
+    padding-inline: 8px;
+    font-size: .875rem;
+  }
+  .home-search-fields button {
+    position: relative;
+    inline-size: 44px;
+    padding: 0;
+  }
+  .home-search-submit-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .home-search-fields button::before,
+  .home-search-fields button::after {
+    position: absolute;
+    content: "";
+  }
+  .home-search-fields button::before {
+    inline-size: 13px;
+    block-size: 13px;
+    inset: 11px auto auto 11px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+  }
+  .home-search-fields button::after {
+    inline-size: 8px;
+    block-size: 2px;
+    inset: 26px auto auto 24px;
+    border-radius: 2px;
+    background: currentColor;
+    transform: rotate(45deg);
+  }
+  .home-search-fields input { padding-inline: 7px; }
+}
