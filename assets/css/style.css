@@ -108,6 +108,17 @@ main[id="icerik"] { scroll-margin-top: 76px; }
 .home-hero .property-hero-grid { align-items: center; }
 .home-hero h1 { max-width: 10ch; margin: 10px 0 16px; }
 .home-hero .property-intro { margin: 0; }
+.home-lawyers { margin-top: 16px; }
+.home-lawyers h2 { margin: 0 0 4px; font-size: 1rem; }
+.home-lawyers ul { margin: 0; padding: 0; list-style: none; }
+.home-lawyers a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  max-width: 100%;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .home-first-contact { max-width: 48ch; border-inline-start: 3px solid var(--copper); padding-inline-start: 14px; margin: 20px 0; color: var(--paper); }
 .home-first-contact h2 { font-size: 1.15rem; margin: 0 0 4px; }
 .home-first-contact p { margin: 4px 0; }
