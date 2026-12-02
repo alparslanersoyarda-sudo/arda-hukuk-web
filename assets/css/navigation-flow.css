@@ -1,0 +1,85 @@
+.document-picker > summary {
+  min-height: 44px;
+}
+.document-picker nav {
+  margin-top: 8px;
+}
+.document-picker-more {
+  margin-top: 8px;
+}
+.document-picker-more > summary {
+  padding-inline: 10px;
+}
+
+.contact-overview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 16px 0 4px;
+  color: var(--paper);
+}
+.contact-overview dt {
+  margin: 0;
+  color: var(--copper-light);
+  font-weight: 700;
+}
+.contact-overview dd {
+  margin: 0;
+}
+.contact-overview address {
+  font-style: normal;
+}
+.contact-overview a, .contact-overview-map {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contact-overview a {
+  display: inline-block;
+  font-weight: 700;
+}
+.contact-overview-map {
+  display: inline-block;
+  padding-block: 8px;
+}
+.contact-visit {
+  max-width: 68ch;
+}
+
+.guide-intro {
+  margin-bottom: 10px;
+}
+.guide-entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-bottom: 8px;
+}
+.guide-entry-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--petrol);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.guide-entry-links .guide-list-jump {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--petrol);
+  color: var(--paper);
+}
+.guide-entry-links a:focus-visible {
+  outline: 2px solid var(--petrol);
+  outline-offset: 3px;
+}
+.guide-document-list {
+  border-inline-start: 3px solid var(--copper);
+}
+
+@media (max-width: 420px) {
+  .contact-overview {
+    flex-direction: column;
+  }
+}
