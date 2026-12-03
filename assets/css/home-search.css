@@ -194,3 +194,12 @@
   }
   .home-search-fields input { padding-inline: 7px; }
 }
+
+.home-report-guide {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding-block: 10px;
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}

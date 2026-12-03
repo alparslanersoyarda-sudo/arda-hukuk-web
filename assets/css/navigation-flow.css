@@ -83,3 +83,19 @@
     flex-direction: column;
   }
 }
+
+.report-checks {
+  min-width: 0;
+  margin-bottom: 2rem;
+  overflow-wrap: anywhere;
+}
+.report-checks caption {
+  color: var(--petrol);
+  font-weight: bold;
+  text-align: left;
+  padding-bottom: .6rem;
+}
+@media (max-width: 600px) {
+  .content:has(.report-checks) { padding-inline: 12px; }
+  .report-checks :is(th, td) { padding: 8px 5px; }
+}
