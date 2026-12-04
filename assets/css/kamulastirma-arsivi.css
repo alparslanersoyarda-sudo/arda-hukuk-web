@@ -1,0 +1,107 @@
+.publication-card:target {
+  outline: 3px solid var(--petrol);
+  outline-offset: 2px;
+}
+
+.archive-map {
+  margin: 1.5rem 0;
+}
+
+.archive-map img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+.archive-map figcaption {
+  margin-top: 0.5rem;
+}
+
+.archive-map figcaption a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.archive-hero .archive-heading {
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 32%);
+  align-items: center;
+  gap: clamp(24px, 5vw, 76px);
+}
+.archive-hero { padding: clamp(24px, 3.5vw, 54px) 0; }
+.archive-hero h1 { font-size: clamp(2.2rem, 4.7vw, 4rem); line-height: 1.06; }
+.archive-jump { display: inline-block; padding: 10px 0; margin-top: 8px; color: #fff; border-bottom: 1px solid var(--copper-light); }
+.archive-jump span { margin-left: .5em; }
+.map-preview { display: block; overflow: hidden; background: #f6f1e8; color: #173f40; border: 1px solid #dacbb8; border-radius: 6px; }
+.map-preview img { display: block; width: 100%; height: clamp(110px, 12vw, 170px); object-fit: contain; background: #fff; }
+.map-preview > span { display: block; padding: 10px 16px; border-top: 1px solid #dacbb8; }
+.map-preview strong, .map-preview small { display: block; }
+.map-preview strong { font: bold 1.25rem Georgia, serif; }
+.map-preview small { margin-top: 3px; color: #315653; }
+.map-preview:hover small { text-decoration: underline; }
+.archive-layout { display: grid; grid-template-columns: minmax(205px, 26%) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+.archive-layout h2 { margin: 0; }
+.archive-tools { padding: 20px; background: #f4f1ea; border-top: 3px solid #a26744; border-radius: 3px; }
+.archive-tools h2 { font: bold 1.4rem Georgia, serif; }
+.archive-tools .publication-filters { grid-template-columns: minmax(0, 1fr); align-items: stretch; border: 0; border-radius: 0; gap: 12px; padding: 0; margin: 16px 0 0; background: transparent; }
+.archive-tools .publication-filters > div { min-width: 0; }
+.archive-tools .publication-filters input, .archive-tools .publication-filters select { width: 100%; min-width: 0; }
+.archive-tools .publication-reset { justify-self: start; }
+.archive-results .publication-grid { display: block; }
+.archive-results .publication-section-heading { align-items: baseline; margin: 0; padding: 0 0 12px; }
+.archive-results .publication-card { padding: 18px 0; }
+.archive-results .publication-card h3 { font-size: clamp(1.17rem, 2vw, 1.6rem); }
+.archive-results .publication-card p { margin: 6px 0; }
+.archive-results .publication-topic { color: #74452f; }
+.archive-results summary { width: fit-content; cursor: pointer; color: #215450; padding: 9px 0; font-weight: 700; }
+.archive-results details[open] { padding-bottom: 8px; }
+.archive-results .scope-note { border-top: 1px solid var(--line); padding-top: 12px; color: #495956; font-size: .92rem; }
+#harita, #kayitlar-baslik, .archive-results article { scroll-margin-top: 6rem; }
+@media (max-width: 740px) {
+  .archive-hero .archive-heading, .archive-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .map-preview { display: flex; align-items: center; }
+  .map-preview img { flex: 0 0 28%; width: 28%; height: 74px; }
+  .map-preview > span { padding: 7px 12px; border: 0; }
+  .map-preview strong { font-size: 1.05rem; }
+  .archive-tools { padding: 14px; }
+  .archive-tools .publication-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+  .archive-tools .publication-filters > div:first-child { grid-column: 1 / -1; }
+  .archive-tools .publication-reset { align-self: end; }
+}
+
+.district-panel { margin-bottom: 2.25rem; scroll-margin-top: 6rem; }
+.district-panel[hidden] { display: none; }
+.district-panel h2 { margin: 0; }
+.district-panel > p { margin: .4rem 0 1rem; }
+.district-map-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 42px); align-items: center; }
+.district-map-layout figure { margin: 0; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: #f4f3eb; }
+.district-map-layout figcaption { padding: 3px 5px; font-size: .75rem; color: #485953; }
+.district-map-layout figcaption a { text-decoration: underline; }
+.district-boundaries { display: block; width: 100%; max-height: 440px; }
+.district-boundaries g { cursor: pointer; }
+.district-boundaries use { fill: #c8dad3; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+.district-boundaries .map-multiple use { fill: #90b7aa; }
+.district-boundaries .map-many use { fill: #548b80; }
+.district-boundaries g:is(:hover, :focus-visible, [aria-pressed="true"]) use { fill: #d6a17d; stroke: #623e26; stroke-width: 2.5; }
+.district-boundaries circle { fill: #193f40; stroke: #fff; stroke-width: 1.5; }
+.district-boundaries text { text-anchor: middle; font-family: system-ui, sans-serif; font-weight: 700; }
+.map-count { fill: #fff; dominant-baseline: middle; font-size: 17px; }
+.map-name { fill: #153a38; stroke: #f4f3eb; stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; font-size: 16px; }
+.district-index, .district-other { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px 12px; }
+.district-other { grid-template-columns: minmax(0,1fr); border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; }
+.district-index button, .district-other button { padding: 8px 10px; min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 5px; border: 1px solid #c5d0c9; border-radius: 5px; background: #fff; color: #173f40; font: inherit; text-align: left; cursor: pointer; }
+.district-panel button:is(:hover, :focus-visible, [aria-pressed="true"]) { border-color: #315b55; background: #e4eee9; }
+.district-panel button span { font-weight: 700; }
+#ilce-sonuclari { scroll-margin-top: 7rem; }
+@media (max-width: 740px) {
+  .district-map-layout { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .district-boundaries { max-height: 380px; }
+  .district-index { gap: 5px; }
+  .district-index button { font-size: .92rem; }
+}
+
+.archive-share { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; margin: .4rem 0; }
+.archive-share button { min-height: 44px; padding: .35rem .65rem; border: 1px solid #8ba39d; border-radius: 5px; background: #fff; color: #173f40; font: inherit; cursor: pointer; }
+.archive-share button:is(:hover, :focus-visible) { background: #e4eee9; }
+.archive-share span { font-size: .88rem; color: #215450; }
+.archive-share input { flex: 1 1 100%; min-width: 0; max-width: 100%; }
