@@ -90,21 +90,27 @@ function setupPublications(section) {
   const query = form.elements.namedItem('query');
   const topic = form.elements.namedItem('topic');
   const kind = form.elements.namedItem('kind');
+  const parcel = form.elements.namedItem('parcel');
   const count = section.querySelector('[data-publication-count]');
   const empty = section.querySelector('[data-publication-empty]');
   const cards = Array.from(section.querySelectorAll('[data-publication]'), card => ({
     card,
     topics: card.dataset.topic.split('|'),
+    parcels: parcel ? Array.from(card.querySelectorAll('[data-parcel]'), item => item.textContent.trim()) : [],
     text: searchText(card.textContent + ' ' + (card.dataset.keywords || ''))
   }));
 
   function update() {
     const terms = searchText(query.value).trim().split(/\s+/).filter(Boolean);
+    const parcelInput = parcel?.value.trim() || '';
+    const thParcel = /^th\s*(\d+)$/i.exec(parcelInput);
+    const parcelNumber = thParcel ? 'TH ' + thParcel[1] : parcelInput.replace(/\s*\/\s*|\s+/g, '/');
     let visible = 0;
-    for (const { card, topics, text } of cards) {
+    for (const { card, topics, parcels, text } of cards) {
       card.hidden = !terms.every(term => text.includes(term))
         || Boolean(topic?.value && !topics.includes(topic.value))
-        || Boolean(kind?.value && card.dataset.kind !== kind.value);
+        || Boolean(kind?.value && card.dataset.kind !== kind.value)
+        || Boolean(parcelNumber && !parcels.includes(parcelNumber));
       if (!card.hidden) visible++;
     }
     const unit = count.getAttribute(`data-count-${plural.select(visible)}`) || count.dataset.publicationCount || 'yayın';
