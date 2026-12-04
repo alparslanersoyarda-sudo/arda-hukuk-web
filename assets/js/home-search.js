@@ -8,6 +8,7 @@
   const suggestionsHeading = tools.querySelector('.home-search-suggestions');
   const results = tools.querySelector('.home-search-results');
   const picker = tools.querySelector('.document-picker');
+  const archiveLink = tools.querySelector('[data-archive-search]');
   const sources = [
     ['dava-rehberleri.html', form.dataset.guideLabel],
     ['makaleler.html', form.dataset.articleLabel],
@@ -27,6 +28,7 @@
   let index;
   let timer;
   let revision = 0;
+  if (archiveLink) sources.push([archiveLink.href, archiveLink.dataset.archiveSearch]);
 
   async function readCatalog([path, label]) {
     const url = new URL(path, document.baseURI);
@@ -38,22 +40,25 @@
     if (!cards.length) throw new Error(`Catalog is empty: ${path}`);
 
     return cards.map(card => {
-      const link = card.querySelector('h3 a[href]');
-      const href = link.getAttribute('href');
-      const title = link.textContent.trim();
+      const heading = card.querySelector('h3');
+      const href = heading.querySelector('a[href]')?.getAttribute('href') || '#' + card.id;
+      const title = heading.textContent.trim();
       const titleText = normalize(title);
       const summary = card.querySelector('.publication-summary')?.textContent.trim() || '';
       const topic = card.querySelector('.publication-topic')?.textContent || '';
       const aliases = aliasesByGuide.get(href) || [];
+      const references = Array.from(card.querySelectorAll('[data-parcel], [data-case]'), el => el.textContent.trim());
       return {
         title,
         titleText,
         label,
         href: new URL(href, url).href,
         path: href,
+        references,
+        archiveRecord: path === archiveLink?.href,
         aliases,
         terms: [...new Set(normalize([title, topic, ...aliases].join(' ')).split(' '))],
-        text: normalize([title, topic, summary, card.dataset.keywords || '', ...aliases].join(' ')),
+        text: normalize([title, topic, summary, card.dataset.keywords || '', ...aliases, ...references].join(' ')),
       };
     });
   }
@@ -66,10 +71,11 @@
     return index;
   }
 
-  function findMatches(entries, query) {
+  function findMatches(entries, query, references) {
     const terms = query.split(' ');
     return entries
-      .filter(entry => terms.every(term => entry.text.includes(term)))
+      .filter(entry => references.every(ref => entry.references.includes(ref))
+        && terms.every(term => entry.text.includes(term)))
       .map(entry => ({
         entry,
         score: (entry.aliases.includes(query) ? 100 : 0)
@@ -141,13 +147,17 @@
     status.textContent = `${form.dataset.countLabel} (${matches.length})${matches.length ? '' : '. ' + form.dataset.emptyLabel}`;
   }
 
-  async function runSearch(query, currentRevision) {
+  async function runSearch(query, references, currentRevision, submitted) {
     status.textContent = form.dataset.loadingLabel;
     try {
       const entries = await loadIndex();
       if (currentRevision !== revision) return;
-      const matches = findMatches(entries, query);
-      renderMatches(matches, matches.length ? null : suggest(entries, query));
+      const matches = findMatches(entries, query, references);
+      if (submitted && matches.length === 1 && matches[0].archiveRecord) {
+        window.location.assign(matches[0].href);
+        return;
+      }
+      renderMatches(matches, matches.length || references.length ? null : suggest(entries, query));
     } catch {
       if (currentRevision === revision) status.textContent = form.dataset.errorLabel;
     }
@@ -157,15 +167,18 @@
     clearTimeout(timer);
     const currentRevision = ++revision;
     const query = normalize(input.value);
+    const references = archiveLink
+      ? Array.from(input.value.matchAll(/\b\d+\s*\/\s*\d+\b/g), match => match[0].replace(/\s/g, ''))
+      : [];
     results.replaceChildren();
     results.hidden = true;
     suggestionsHeading.hidden = true;
     status.textContent = '';
     if (query.length < 2) return;
     if (delay) {
-      timer = setTimeout(() => runSearch(query, currentRevision), delay);
+      timer = setTimeout(() => runSearch(query, references, currentRevision), delay);
     } else {
-      runSearch(query, currentRevision);
+      runSearch(query, references, currentRevision, true);
     }
   }
 
