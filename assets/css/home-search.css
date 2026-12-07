@@ -203,3 +203,37 @@
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+
+/* Keep the first mobile paint stable while the controls are initialized. */
+@media (scripting: enabled) and (max-width: 960px) {
+  .nav:has(.language-switcher) {
+    grid-template-columns: minmax(0, 1fr) max-content max-content;
+    column-gap: clamp(6px, 2vw, 14px);
+  }
+  .nav:has(.language-switcher) .brand { overflow-wrap: anywhere; }
+  .nav:has(.language-switcher) .menu-toggle { padding-inline: 8px; }
+  .nav:has(.language-switcher) .language-switcher {
+    grid-column: 3;
+    inline-size: 4.75rem;
+  }
+  .nav div.language-switcher {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0;
+  }
+  .nav div.language-switcher a { flex: none; }
+  .home-tools:has(.home-site-search[hidden]) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .home-tools:has(.home-site-search[hidden]) > label,
+  .home-site-search[hidden] {
+    display: block;
+    visibility: hidden;
+  }
+  .home-office-map-actions > button[hidden] {
+    display: inline-flex;
+    visibility: hidden;
+  }
+}
