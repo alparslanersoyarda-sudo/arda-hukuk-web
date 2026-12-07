@@ -153,6 +153,7 @@ https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/en/makaleler/kira-tespi
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/en/makaleler/kira-uyarlama-davasi.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/en/makaleler/konkordato-surecinde-alacakli-ne-yapmalidir.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/en/makaleler/munzam-zarar-nedir.html
+https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/en/makaleler/munzam-zarar-yargitay-kararlari.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/en/makaleler/muris-muvazaasi-davasi-nasil-acilir.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/en/makaleler/musbet-zarar-nedir.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/en/makaleler/ortakligin-giderilmesi-davasi-nedir.html
@@ -234,6 +235,7 @@ https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/ru/makaleler/kira-tespi
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/ru/makaleler/kira-uyarlama-davasi.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/ru/makaleler/konkordato-surecinde-alacakli-ne-yapmalidir.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/ru/makaleler/munzam-zarar-nedir.html
+https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/ru/makaleler/munzam-zarar-yargitay-kararlari.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/ru/makaleler/muris-muvazaasi-davasi-nasil-acilir.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/ru/makaleler/musbet-zarar-nedir.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/ru/makaleler/ortakligin-giderilmesi-davasi-nedir.html
@@ -315,6 +317,7 @@ https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/bg/makaleler/kira-tespi
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/bg/makaleler/kira-uyarlama-davasi.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/bg/makaleler/konkordato-surecinde-alacakli-ne-yapmalidir.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/bg/makaleler/munzam-zarar-nedir.html
+https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/bg/makaleler/munzam-zarar-yargitay-kararlari.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/bg/makaleler/muris-muvazaasi-davasi-nasil-acilir.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/bg/makaleler/musbet-zarar-nedir.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/bg/makaleler/ortakligin-giderilmesi-davasi-nedir.html
@@ -396,6 +399,7 @@ https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/el/makaleler/kira-tespi
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/el/makaleler/kira-uyarlama-davasi.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/el/makaleler/konkordato-surecinde-alacakli-ne-yapmalidir.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/el/makaleler/munzam-zarar-nedir.html
+https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/el/makaleler/munzam-zarar-yargitay-kararlari.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/el/makaleler/muris-muvazaasi-davasi-nasil-acilir.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/el/makaleler/musbet-zarar-nedir.html
 https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/el/makaleler/ortakligin-giderilmesi-davasi-nedir.html
