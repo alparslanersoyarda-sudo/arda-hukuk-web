@@ -8,115 +8,53 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: Check all sitemap pages, links, hreflang and live deployment
-        shell: bash
+      - name: Verify external sources and language exceptions
         run: |
           python - <<'PY'
-          import pathlib, urllib.parse as U, urllib.request as R, urllib.error as E, xml.etree.ElementTree as ET, concurrent.futures as F, json, collections, hashlib
+          import pathlib, urllib.parse as U, urllib.request as R, urllib.error as E, xml.etree.ElementTree as ET, concurrent.futures as F, json, collections
           from html.parser import HTMLParser
-          root=pathlib.Path.cwd()
           base='https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/'
-          host=U.urlsplit(base).netloc
-          prefix=U.urlsplit(base).path
           urls=[x.text.strip() for x in ET.parse('sitemap.xml').getroot().iter() if x.tag.endswith('}loc') or x.tag=='loc']
-          def local(url):
-              p=U.urlsplit(url)
-              if p.netloc!=host or not p.path.startswith(prefix): return None
-              s=U.unquote(p.path[len(prefix):])
-              return s+'index.html' if not s or s.endswith('/') else s
-          class Page(HTMLParser):
-              def __init__(self, content):
-                  super().__init__(convert_charrefs=True); self.ids=set(); self.links=[]; self.alt={}; self.canonical=[]; self.viewport=False; self.lang=None; self.feed(content)
+          external=collections.defaultdict(set); exceptions=[]
+          class P(HTMLParser):
+              def __init__(self,url):
+                  super().__init__(convert_charrefs=True); self.url=url; self.alt=[]; self.lang=None; self.title=''
               def handle_starttag(self,t,attrs):
                   a=dict(attrs)
-                  if a.get('id'): self.ids.add(a['id'])
-                  if t=='a' and a.get('name'): self.ids.add(a['name'])
                   if t=='html': self.lang=a.get('lang')
-                  if t=='meta' and a.get('name','').lower()=='viewport': self.viewport=True
-                  if t=='link' and 'canonical' in a.get('rel','').split(): self.canonical.append(a.get('href',''))
-                  if t=='link' and 'alternate' in a.get('rel','').split() and a.get('hreflang'): self.alt[a['hreflang']]=a.get('href','')
+                  if t=='link' and a.get('hreflang'): self.alt.append(a['hreflang'])
                   for k in ('href','src'):
-                      if a.get(k) and t in ('a','link','script','img','iframe','source'): self.links.append(a[k])
-          pages={}; missing=[]; issues=collections.defaultdict(list); external=set(); local_links=0
-          for url in urls:
-              p=local(url)
-              if p is None or not (root/p).is_file(): missing.append(url); continue
-              pages[url]=Page((root/p).read_text(encoding='utf-8'))
-          cache={local(u):p for u,p in pages.items()}
-          for url,p in pages.items():
-              if not p.viewport: issues['viewport'].append(url)
-              if p.canonical!=[url]: issues['canonical'].append([url,p.canonical])
-              for link in p.links:
-                  dest=U.urljoin(url,link)
-                  d=U.urlsplit(dest)
-                  if d.scheme not in ('http','https'): continue
-                  target=local(dest)
-                  if target is None:
-                      if d.netloc!=host: external.add(U.urldefrag(dest)[0])
-                      else: issues['host_root_link'].append([url,link])
-                      continue
-                  local_links+=1
-                  f=root/target
-                  if not f.is_file():
-                      if not (f.is_dir() and (f/'index.html').is_file()): issues['missing_internal'].append([url,link,target])
-                  elif d.fragment and f.suffix=='.html':
-                      if target not in cache: cache[target]=Page(f.read_text(encoding='utf-8'))
-                      if U.unquote(d.fragment) not in cache[target].ids: issues['missing_fragment'].append([url,link])
-              for lang,dest in p.alt.items():
-                  d=U.urljoin(url,dest)
-                  if d not in pages: issues['hreflang_missing'].append([url,lang,d]); continue
-                  q=pages[d]
-                  if lang!='x-default' and q.lang!=lang: issues['hreflang_lang'].append([url,lang,d,q.lang])
-                  if url not in [U.urljoin(d,x) for x in q.alt.values()]: issues['hreflang_return'].append([url,lang,d])
-          print('STATIC_SUMMARY',json.dumps({'sitemap':len(urls),'local_pages':len(pages),'missing_sitemap':missing,'local_links':local_links,'unique_external':len(external),'pages_with_hreflang':sum(bool(p.alt) for p in pages.values()),'hreflang_links':sum(len(p.alt) for p in pages.values()),'issues':{k:len(v) for k,v in issues.items()}},ensure_ascii=False))
-          for k,v in issues.items(): print('STATIC_ISSUES',k,json.dumps(v[:100],ensure_ascii=False))
-          def fetch(url):
+                      if t not in ('a','link','script','img','iframe','source') or not a.get(k): continue
+                      d=U.urljoin(self.url,a[k]); p=U.urlsplit(d)
+                      if p.scheme in ('http','https') and p.netloc!=U.urlsplit(base).netloc: external[U.urldefrag(d)[0]].add(self.url)
+          for u in urls:
+              p=P(u); s=U.unquote(U.urlsplit(u).path[len(U.urlsplit(base).path):]); s=s+'index.html' if not s or s.endswith('/') else s
+              p.feed(pathlib.Path(s).read_text(encoding='utf-8'))
+              if not p.alt: exceptions.append([u,p.lang])
+          print('LANGUAGE_EXCEPTIONS',json.dumps(exceptions,ensure_ascii=False))
+          def fetch(u):
               try:
-                  with R.urlopen(R.Request(url,headers={'User-Agent':'ArdaSiteTechnicalCheck/1.0'}),timeout=10) as res:
-                      return (url,res.status,res.geturl(),res.read(4000000),None)
-              except E.HTTPError as e: return (url,e.code,e.geturl(),b'',str(e))
-              except Exception as e: return (url,None,None,b'',str(e))
-          with F.ThreadPoolExecutor(max_workers=6) as pool: live=list(pool.map(fetch,urls))
-          counts=collections.Counter(str(x[1]) for x in live)
-          mismatches=[]; same=0; redirects=[]
-          for u,status,final,data,err in live:
-              if status!=200: continue
-              if final!=u: redirects.append([u,final])
-              p=local(u)
-              if p and (root/p).is_file():
-                  if data==(root/p).read_bytes(): same+=1
-                  else: mismatches.append(u)
-          print('LIVE_SUMMARY',json.dumps({'statuses':counts,'exact_source_matches':same,'different_bytes':len(mismatches),'redirects':redirects[:30],'failed':[[u,s,e] for u,s,f,d,e in live if s!=200][:100],'different_examples':mismatches[:30]},ensure_ascii=False))
-          key='897aa534e83f00fd452f92287b9bd9f5'
-          keyurl=base+key+'.txt'
-          for url in ['https://'+host+'/robots.txt',base+'robots.txt',keyurl]:
-              u,s,f,d,e=fetch(url); print('CONTROL_FILE',json.dumps([u,s,d[:1500].decode('utf-8','replace'),e],ensure_ascii=False))
-          # Submit only the pages edited in this project, after checking live key and page availability.
-          _,ks,_,kd,_=fetch(keyurl)
-          if ks==200 and kd.decode('utf-8','replace').strip()==key:
-              changed=[u for u,s,f,d,e in live if s==200 and (('/makaleler/' in u) or u.endswith('/makaleler.html') or u.endswith('/tekirdag-kamulastirma-ilanlari.html'))]
-              if changed:
-                  payload=json.dumps({'host':host,'key':key,'keyLocation':keyurl,'urlList':changed}).encode()
-                  try:
-                      req=R.Request('https://api.indexnow.org/indexnow',data=payload,headers={'Content-Type':'application/json; charset=utf-8'},method='POST')
-                      with R.urlopen(req,timeout=20) as res: print('INDEXNOW',res.status,len(changed),res.read(1000).decode('utf-8','replace'))
-                  except E.HTTPError as e: print('INDEXNOW',e.code,e.read(1000).decode('utf-8','replace'))
-                  except Exception as e: print('INDEXNOW_ERROR',str(e))
-          else: print('INDEXNOW_SKIPPED: live key not verified')
+                  req=R.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; ArdaSiteTechnicalCheck/1.0)'})
+                  with R.urlopen(req,timeout=12) as res: return [u,res.status,res.geturl(),None]
+              except E.HTTPError as e: return [u,e.code,e.geturl(),str(e)]
+              except Exception as e: return [u,None,None,str(e)]
+          with F.ThreadPoolExecutor(max_workers=5) as pool: results=list(pool.map(fetch,sorted(external)))
+          print('EXTERNAL_SUMMARY',json.dumps({'total':len(results),'statuses':collections.Counter(str(r[1]) for r in results)},ensure_ascii=False))
+          for r in results:
+              print('EXTERNAL_RESULT',json.dumps(r+[len(external[r[0]]),sorted(external[r[0]])[:3]],ensure_ascii=False))
           PY
-      - name: Free mobile and desktop Lighthouse sample
+      - name: Mobile layout shift diagnostic
         continue-on-error: true
-        timeout-minutes: 4
-        shell: bash
+        timeout-minutes: 3
         run: |
-          URL=https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/
-          curl --fail --silent --max-time 15 "$URL" >/dev/null || exit 1
-          for device in mobile desktop; do
-            args=()
-            if [ "$device" = desktop ]; then args+=(--preset=desktop); fi
-            npx --yes lighthouse@12 "$URL" --quiet --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="/tmp/arda-$device.json" "${args[@]}" || continue
-            python -c 'import json,sys; d=json.load(open(sys.argv[1])); print("LIGHTHOUSE",sys.argv[2],json.dumps({"scores":{k:round(v["score"]*100) if v["score"] is not None else None for k,v in d["categories"].items()},"metrics":{k:d["audits"][k].get("numericValue") for k in ["first-contentful-paint","largest-contentful-paint","total-blocking-time","cumulative-layout-shift","speed-index"]}}))' "/tmp/arda-$device.json" "$device"
-          done
+          npx --yes lighthouse@12 'https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/' --quiet --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance --output=json --output-path=/tmp/arda-mobile-diagnostic.json
+          python - <<'PY'
+          import json
+          d=json.load(open('/tmp/arda-mobile-diagnostic.json'))
+          for k,v in d['audits'].items():
+              if 'layout-shift' in k or k=='unsized-images':
+                  print('MOBILE_DIAGNOSTIC',k,json.dumps({'score':v.get('score'),'numericValue':v.get('numericValue'),'details':v.get('details')},ensure_ascii=False)[:9000])
+          PY
