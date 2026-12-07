@@ -114,12 +114,14 @@ function setupPublications(section) {
   const parcel = form.elements.namedItem('parcel');
   const block = form.elements.namedItem('block');
   const caseNumber = form.elements.namedItem('caseNumber');
+  const year = form.elements.namedItem('year');
   const count = section.querySelector('[data-publication-count]');
   const empty = section.querySelector('[data-publication-empty]');
   const cards = Array.from(section.querySelectorAll('[data-publication]'), card => ({
     card,
     topics: card.dataset.topic.split('|'),
     caseNumbers: card.dataset.caseNumbers?.split(' ') ?? [],
+    years: card.dataset.years?.split(' ') ?? [],
     parcels: parcel ? Array.from(card.querySelectorAll('[data-parcel]'), item => normalizeParcel(item.textContent)) : [],
     text: searchText((card.dataset.searchName ?? card.textContent) + ' ' + (card.dataset.keywords || ''))
   }));
@@ -133,12 +135,13 @@ function setupPublications(section) {
     const exactParcel = parcelQuery ? normalizeParcel(general) : '';
     const exactCase = normalizeCaseNumber(caseNumber?.value || '');
     let visible = 0;
-    for (const { card, topics, caseNumbers, parcels, text } of cards) {
+    for (const { card, topics, caseNumbers, years, parcels, text } of cards) {
       card.hidden = !terms.every(term => text.includes(term))
         || Boolean(topic?.value && !topics.includes(topic.value))
         || Boolean(kind?.value && card.dataset.kind !== kind.value)
         || !matchesParcel(parcels, blockNumber, parcelNumber)
         || Boolean(exactCase && !caseNumbers.includes(exactCase))
+        || Boolean(year?.value && !years.includes(year.value))
         || Boolean(exactParcel && !parcels.includes(exactParcel));
       if (!card.hidden) visible++;
     }
