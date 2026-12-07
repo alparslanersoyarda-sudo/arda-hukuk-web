@@ -149,6 +149,37 @@ function setupDistrictMap(panel) {
   restoreAddress();
 }
 
+function setupRecentNotices(section) {
+  const cards = [...section.closest('[data-publications]').querySelectorAll('article[data-publication][data-kind]:not([data-kind="karar"])')];
+  const notices = cards.map(card => ({
+    card,
+    added: card.querySelector('[data-archive-added]'),
+    published: card.querySelector('[data-archive-published]'),
+  })).filter(notice => notice.added && notice.published);
+  notices.sort((a, b) => b.added.dateTime.localeCompare(a.added.dateTime)
+    || b.published.dateTime.localeCompare(a.published.dateTime));
+  const list = section.querySelector('ol');
+  for (const { card, added, published } of notices.slice(0, 3)) {
+    const item = document.createElement('li');
+    const title = document.createElement('a');
+    title.href = '#' + card.id;
+    title.textContent = card.querySelector('h3').textContent.trim();
+    item.append(title);
+    for (const [label, date] of [['Yayım tarihi', published], ['Arşive eklenme tarihi', added]]) {
+      const line = document.createElement('p');
+      line.append(label + ' ', date.cloneNode(true));
+      item.append(line);
+    }
+    list.append(item);
+  }
+  list.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (link?.hash === location.hash) window.dispatchEvent(new Event('hashchange'));
+  });
+  section.hidden = list.childElementCount === 0;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-archive-recent]').forEach(setupRecentNotices);
   document.querySelectorAll('[data-district-map]').forEach(setupDistrictMap);
 });

@@ -105,3 +105,22 @@
 .archive-share button:is(:hover, :focus-visible) { background: #e4eee9; }
 .archive-share span { font-size: .88rem; color: #215450; }
 .archive-share input { flex: 1 1 100%; min-width: 0; max-width: 100%; }
+
+.archive-recent {
+  margin: 0 0 28px;
+  padding: clamp(14px, 2.8vw, 24px);
+  background: #f4f1ea;
+  border-top: 3px solid #a26744;
+}
+.archive-recent h2 { margin: 0 0 14px; }
+.archive-recent ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.archive-recent li { padding: 12px; background: #fff; min-width: 0; }
+.archive-recent a { display: inline-block; font-weight: 700; overflow-wrap: anywhere; }
+.archive-recent p { margin: 5px 0 0; font-size: .9rem; }
