@@ -1,0 +1,85 @@
+.content .guide-checklist-items {
+  margin: 0.5rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-checklist-items label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.45rem 0;
+  cursor: pointer;
+}
+
+.guide-checklist-items input {
+  flex: 0 0 auto;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0.2rem 0 0;
+  accent-color: #173f40;
+}
+
+.guide-checklist-items input:focus-visible {
+  outline: 2px solid #173f40;
+  outline-offset: 3px;
+}
+
+.guide-print-button:not([hidden]) {
+  margin: 0.25rem 0 0.5rem;
+}
+
+@media print {
+  body.print-guide-checklist > :not(main),
+  .print-guide-checklist .page-head .container > :not(h1),
+  .print-guide-checklist article > :not(.guide-checklist),
+  .print-guide-checklist .guide-print-button,
+  .print-guide-checklist .guide-checklist-items input {
+    display: none !important;
+  }
+
+  .print-guide-checklist .page-head,
+  .print-guide-checklist main > section,
+  .print-guide-checklist main .container,
+  .print-guide-checklist article {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: white;
+    color: black;
+  }
+
+  .print-guide-checklist h1 {
+    margin: 0 0 0.35in;
+    font-size: 20pt;
+    color: black;
+  }
+
+  .print-guide-checklist .guide-checklist h2 {
+    font-size: 15pt;
+    color: black;
+    break-after: avoid;
+  }
+
+  .print-guide-checklist .guide-checklist-items label {
+    min-height: 0;
+    font-size: 11pt;
+    break-inside: avoid;
+  }
+
+  .print-guide-checklist .guide-checklist-items label::before {
+    content: "";
+    flex: 0 0 0.16in;
+    height: 0.16in;
+    border: 1px solid black;
+    line-height: 0.16in;
+    text-align: center;
+  }
+
+  .print-guide-checklist .guide-checklist-items label:has(input:checked)::before {
+    content: "✓";
+  }
+}
