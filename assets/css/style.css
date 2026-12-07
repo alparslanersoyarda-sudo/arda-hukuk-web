@@ -291,6 +291,19 @@ main[id="icerik"] { scroll-margin-top: 76px; }
   .concordat-filters > div:nth-child(2) { grid-column: 1 / -1; }
 }
 
+.concordat-card-details {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-left: 2px solid var(--copper);
+  border-radius: 0 8px 8px 0;
+  background: var(--soft);
+  color: var(--ink);
+}
+.concordat-card-details dt { color: var(--petrol); font-weight: 700; }
+.concordat-card-details dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.concordat-card-details dd a { display: block; width: fit-content; color: var(--petrol); }
 .concordat-timeline {
   padding: clamp(28px, 4vw, 48px) 0;
   border-top: 1px solid var(--line);
