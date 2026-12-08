@@ -21,10 +21,13 @@
     'vekaletname-rehberi',
   ].map(slug => `dava-rehberleri/${slug}.html`);
   const normalize = value => searchText(value).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  const aliasesByGuide = new Map([
+  const aliasesByPath = new Map([
     [featuredGuides[1], form.dataset.rentalAliases.split('|').map(normalize)],
     [featuredGuides[3], form.dataset.proxyAliases.split('|').map(normalize)],
   ]);
+  const shortcut = tools.querySelector('a[href][data-search-aliases]');
+  const shortcutPath = shortcut?.getAttribute('href').split('#')[0];
+  if (shortcutPath) aliasesByPath.set(shortcutPath, shortcut.dataset.searchAliases.split('|').map(normalize));
   let index;
   let timer;
   let revision = 0;
@@ -46,13 +49,13 @@
       const titleText = normalize(title);
       const summary = card.querySelector('.publication-summary')?.textContent.trim() || '';
       const topic = card.querySelector('.publication-topic')?.textContent || '';
-      const aliases = aliasesByGuide.get(href) || [];
+      const aliases = aliasesByPath.get(href) || [];
       const references = Array.from(card.querySelectorAll('[data-parcel], [data-case]'), el => el.textContent.trim());
       return {
         title,
         titleText,
         label,
-        href: new URL(href, url).href,
+        href: href === shortcutPath ? shortcut.href : new URL(href, url).href,
         path: href,
         references,
         archiveRecord: path === archiveLink?.href,
