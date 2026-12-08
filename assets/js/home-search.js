@@ -49,13 +49,15 @@
       const titleText = normalize(title);
       const summary = card.querySelector('.publication-summary')?.textContent.trim() || '';
       const topic = card.querySelector('.publication-topic')?.textContent || '';
-      const aliases = aliasesByPath.get(href) || [];
+      const catalogAliases = (card.dataset.searchAliases || '').split('|').map(normalize).filter(Boolean);
+      const aliases = [...(aliasesByPath.get(href) || []), ...catalogAliases];
       const references = Array.from(card.querySelectorAll('[data-parcel], [data-case]'), el => el.textContent.trim());
       return {
         title,
         titleText,
         label,
         href: href === shortcutPath ? shortcut.href : new URL(href, url).href,
+        searchSection: card.dataset.searchSection,
         path: href,
         references,
         archiveRecord: path === archiveLink?.href,
@@ -86,7 +88,12 @@
           + terms.filter(term => entry.titleText.includes(term)).length,
       }))
       .sort((left, right) => right.score - left.score)
-      .map(match => match.entry);
+      .map(({ entry }) => {
+        if (!entry.searchSection || !entry.aliases.includes(query)) return entry;
+        const destination = new URL(entry.href);
+        destination.hash = entry.searchSection;
+        return { ...entry, href: destination.href };
+      });
   }
 
   function editDistance(word, other) {
