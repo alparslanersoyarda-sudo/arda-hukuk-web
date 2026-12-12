@@ -204,7 +204,7 @@
   text-underline-offset: .2em;
 }
 
-/* Keep the first mobile paint stable while the controls are initialized. */
+/* Keep the navigation and tools stable while their controls are initialized. */
 @media (scripting: enabled) and (max-width: 960px) {
   .nav:has(.language-switcher) {
     grid-template-columns: minmax(0, 1fr) max-content max-content;
@@ -224,6 +224,9 @@
     padding: 0;
   }
   .nav div.language-switcher a { flex: none; }
+}
+
+@media (scripting: enabled) {
   .home-tools:has(.home-site-search[hidden]) {
     grid-template-columns: minmax(0, 1fr) auto;
   }
