@@ -17,7 +17,7 @@ try:
             page = browser.new_page(viewport={"width": width, "height": height})
             page.on("pageerror", lambda error: failures.append(str(error)))
             for lang in ["", "en/", "ru/", "bg/", "el/"]:
-                for path in ["", "makaleler.html", "dava-rehberleri.html", "calisma-alanlari/ceza-hukuku.html"]:
+                for path in ["", "makaleler.html", "dava-rehberleri.html", "calisma-alanlari/ceza-hukuku.html", "bilgi-bankasi.html"]:
                     url = base + lang + path
                     response = page.goto(url, wait_until="domcontentloaded")
                     assert response and response.ok, url
@@ -51,4 +51,4 @@ try:
     assert not failures, failures
 finally:
     server.shutdown()
-print("Browser regression: 40 page visits, 5 languages, 2 viewports; passed.")
+print("Browser regression: 50 page visits, 5 languages, 2 viewports; passed.")
