@@ -162,3 +162,37 @@ function setupPublications(section) {
   form.hidden = false;
   update();
 }
+
+/* ARDA WEB 2.1 - progressive enhancement of article reading */
+(() => {
+  if (!/\/makaleler\/[^/]+\.html$/.test(location.pathname)) return;
+  function setupReading() {
+    const article = document.querySelector('main article.content, main .content');
+    if (!article || article.dataset.readingReady) return;
+    article.dataset.readingReady = 'true';
+    const lang = document.documentElement.lang || 'tr';
+    const labels = {tr:['Tahmini okuma süresi','dk','İçindekiler'],en:['Estimated reading time','min','Contents'],ru:['Время чтения','мин','Содержание'],bg:['Време за четене','мин','Съдържание'],el:['Χρόνος ανάγνωσης','λεπτά','Περιεχόμενα']}[lang] || ['Reading time','min','Contents'];
+    const headings = Array.from(article.querySelectorAll('h2')).filter(h => !h.closest('.related,.guide-toc,.article-reading-toc'));
+    const words = (article.innerText || article.textContent).trim().split(/\s+/u).filter(Boolean).length;
+    const meta = document.createElement('p'); meta.className = 'article-reading-meta';
+    meta.textContent = `${labels[0]}: ${Math.max(1,Math.ceil(words/200))} ${labels[1]}`;
+    article.prepend(meta);
+    if (headings.length >= 3 && !article.querySelector('.guide-toc')) {
+      const details = document.createElement('details'); details.className = 'article-reading-toc';
+      const summary = document.createElement('summary'); summary.textContent = labels[2];
+      const ul = document.createElement('ul');
+      headings.forEach((h,i) => {
+        if (!h.id) {let id=`okuma-bolum-${i+1}`; while(document.getElementById(id)) id+='-x';h.id=id;}
+        const li=document.createElement('li');const link=document.createElement('a');link.href='#'+encodeURIComponent(h.id);link.textContent=h.textContent;li.append(link);ul.append(li);
+      });details.append(summary,ul);meta.after(details);
+    }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const bar=document.createElement('div');bar.className='reading-progress';bar.setAttribute('aria-hidden','true');document.body.append(bar);
+      let pending=false;
+      function update(){pending=false; const rect=article.getBoundingClientRect(); const range=Math.max(1,rect.height-innerHeight); const ratio=Math.min(1,Math.max(0,-rect.top/range));bar.style.transform=`scaleX(${ratio})`;}
+      function queue(){if(!pending){pending=true;requestAnimationFrame(update);}}
+      addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue,{passive:true});update();
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupReading,{once:true});else setupReading();
+})();
