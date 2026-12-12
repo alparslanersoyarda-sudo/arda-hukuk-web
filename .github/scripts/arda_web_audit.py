@@ -21,6 +21,7 @@ class Page(HTMLParser):
         self.ids, self.links, self.alts, self.canon, self.schemas = set(), [], {}, [], []
         self.lang, self.title, self.h1, self.dates = "", 0, 0, []
         self.card_depth, self.card_links = 0, []
+        self.review_paragraph = False
         self._schema = None
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -40,10 +41,12 @@ class Page(HTMLParser):
             if "stylesheet" in rel: self.links.append(a["href"])
         if tag in {"script", "img"} and a.get("src"): self.links.append(a["src"])
         if tag == "script" and a.get("type") == "application/ld+json": self._schema = ""
-        if tag == "time" and a.get("datetime"): self.dates.append(a["datetime"])
+        if tag == "p": self.review_paragraph = "review-date" in a.get("class", "").split()
+        if tag == "time" and a.get("datetime") and self.review_paragraph: self.dates.append(a["datetime"])
     def handle_data(self, data):
         if self._schema is not None: self._schema += data
     def handle_endtag(self, tag):
+        if tag == "p": self.review_paragraph = False
         if tag == "article" and self.card_depth: self.card_depth -= 1
         if tag == "script" and self._schema is not None:
             self.schemas.append(self._schema)
