@@ -1,7 +1,7 @@
 name: ARDA WEB static audit
 on:
   push:
-    branches: [main, arda-web-v1-20261212]
+    branches: [main, arda-web-v1-final-audit-20261212]
   pull_request:
     branches: [main]
   schedule:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   static-audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,3 +19,13 @@ jobs:
           python-version: '3.12'
       - run: node --check assets/js/main.js
       - run: python3 .github/scripts/arda_web_audit.py
+  browser-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python3 .github/scripts/arda_web_browser_test.py
