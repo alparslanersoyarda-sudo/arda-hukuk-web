@@ -4,6 +4,7 @@ import collections
 import datetime
 import json
 import pathlib
+import re
 import sys
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -140,6 +141,33 @@ def main():
         for link in sorted(set(listed) - expected):
             errors.append(f"{library}: unexpected publication {link}")
         print(f"Library {locale}: {len(listed)} cards / {len(expected)} archive links")
+    # Translation screening: numeric statute references and public source URLs.
+    # A discrepancy is an editorial review flag, not proof of a translation error.
+    def references(path):
+        source = (ROOT / path).read_text(encoding="utf-8")
+        main = re.search(r"<main\b[\s\S]*?</main>", source, re.I)
+        if not main:
+            return set(), set()
+        plain = re.sub(r"<[^>]+>", " ", main.group())
+        laws = set(re.findall(r"\b(?:1136|1475|2004|2577|2918|2942|3095|3561|4721|4722|4857|5237|5271|5275|5395|5510|6098|6100|6102|6325|6331|6698|7036|7550|7588|7589|7593)\b", plain))
+        official = set(re.findall(r'https://(?:www\.)?(?:mevzuat\.adalet\.gov\.tr|mevzuat\.gov\.tr|kararlarbilgibankasi\.anayasa\.gov\.tr|normkararlarbilgibankasi\.anayasa\.gov\.tr|cdn\.tbmm\.gov\.tr|resmigazete\.gov\.tr)/[^"<>\s]+', main.group()))
+        return laws, official
+    translation_pairs = 0
+    for path in sorted(pages):
+        if not path.startswith(("makaleler/", "dava-rehberleri/")):
+            continue
+        original_laws, original_sources = references(path)
+        for locale in sorted(LOCALES):
+            translated = locale + "/" + path
+            if translated not in pages:
+                continue
+            translation_pairs += 1
+            laws, sources = references(translated)
+            if original_laws != laws:
+                warnings.append(f"Translation law references {translated}: absent={sorted(original_laws-laws)} extra={sorted(laws-original_laws)}")
+            if original_sources and not sources:
+                warnings.append(f"Translation official source links absent: {translated}")
+    print(f"Translation screening: {translation_pairs} source/translation pairs; manual semantic review still required")
     # Editorial dates are recorded without claiming legal review was performed.
     now = datetime.date.today()
     for path, page in pages.items():
