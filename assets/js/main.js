@@ -8,8 +8,12 @@ document.addEventListener('DOMContentLoaded', () => {
       '--sticky-header-offset', `${Math.ceil(header.getBoundingClientRect().height) + 12}px`
     );
     updateHeaderOffset();
-    const headerObserver = new ResizeObserver(updateHeaderOffset);
-    headerObserver.observe(header);
+    if (typeof ResizeObserver === 'function') {
+      const headerObserver = new ResizeObserver(updateHeaderOffset);
+      headerObserver.observe(header);
+    } else {
+      window.addEventListener('resize', updateHeaderOffset, { passive: true });
+    }
   }
 
   const button = document.querySelector('.menu-toggle');
@@ -108,6 +112,7 @@ function matchesParcel(parcels, block, parcel) {
 
 function setupPublications(section) {
   const form = section.querySelector('[data-publication-filters]');
+  if (!form) return;
   const query = form.elements.namedItem('query');
   const topic = form.elements.namedItem('topic');
   const kind = form.elements.namedItem('kind');
@@ -117,9 +122,10 @@ function setupPublications(section) {
   const year = form.elements.namedItem('year');
   const count = section.querySelector('[data-publication-count]');
   const empty = section.querySelector('[data-publication-empty]');
+  if (!query || !count || !empty) return;
   const cards = Array.from(section.querySelectorAll('[data-publication]'), card => ({
     card,
-    topics: card.dataset.topic.split('|'),
+    topics: (card.dataset.topic || '').split('|'),
     caseNumbers: card.dataset.caseNumbers?.split(' ') ?? [],
     years: card.dataset.years?.split(' ') ?? [],
     parcels: parcel ? Array.from(card.querySelectorAll('[data-parcel]'), item => normalizeParcel(item.textContent)) : [],
