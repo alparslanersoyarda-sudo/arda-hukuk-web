@@ -1,7 +1,7 @@
 name: ARDA WEB static audit
 on:
   push:
-    branches: [main, arda-web-v1-final-audit-20261212, arda-web-2-academic]
+    branches: [main, arda-web-v1-final-audit-20261212, arda-web-2-academic, arda-web-index-20261212]
   pull_request:
     branches: [main]
   schedule:
