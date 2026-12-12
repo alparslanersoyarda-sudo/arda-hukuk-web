@@ -1,3 +1,25 @@
+.notice-meta { margin: .65rem 0 1rem; }
+.notice-meta div { display: flex; gap: .25rem .8rem; flex-wrap: wrap; }
+.notice-meta dt { min-width: 10rem; font-weight: 650; }
+.notice-meta dd { margin: 0; }
+.notice-meta dd a { text-decoration: underline; text-underline-offset: .16em; }
+
+.page-head .record-source {
+  max-width: 60rem;
+  margin-top: 1rem;
+  padding: clamp(.75rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--copper);
+  border-radius: 6px;
+  background: var(--paper);
+}
+.record-source div + div { margin-top: .35rem; }
+
+@media (max-width: 560px) {
+  .notice-meta div { display: block; margin: .4rem 0; }
+  .notice-meta dt { min-width: 0; }
+}
+
 .publication-card:target {
   outline: 3px solid var(--petrol);
   outline-offset: 2px;
