@@ -1,0 +1,78 @@
+name: Install approved ARDA WEB 2.1 photo package
+on:
+  push:
+    branches: [arda-web-2-1-photo]
+    paths: [ARDA_WEB_2_1_fotografli_tasarim.zip]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install-and-test:
+    if: github.ref == 'refs/heads/arda-web-2-1-photo'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify approved package and apply locally
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '6e102a02596e052570eb014f44dfbee89786a70484539f48eea21b6c8ac1d870  ARDA_WEB_2_1_fotografli_tasarim.zip' | sha256sum -c -
+          unzip -q ARDA_WEB_2_1_fotografli_tasarim.zip -d "$RUNNER_TEMP/arda-photo"
+          python "$RUNNER_TEMP/arda-photo/arda-web-photo-pack/apply.py" "$GITHUB_WORKSPACE" --dry-run
+          python "$RUNNER_TEMP/arda-photo/arda-web-photo-pack/apply.py" "$GITHUB_WORKSPACE"
+          git diff --exit-code -- sitemap.xml
+          python .github/scripts/arda_web_audit.py
+          node --check assets/js/main.js
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python .github/scripts/arda_web_browser_test.py
+      - name: Verify photo assets and article reading interface
+        run: |
+          python - <<'PY'
+          import functools, http.server, pathlib, threading
+          from playwright.sync_api import sync_playwright
+          root = pathlib.Path.cwd()
+          handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(root.parent))
+          server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+          threading.Thread(target=server.serve_forever, daemon=True).start()
+          base = f"http://127.0.0.1:{server.server_port}/{root.name}/"
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              for width,height in [(390,844),(1440,900)]:
+                  page = browser.new_page(viewport={"width":width,"height":height})
+                  for lang in ["","en/","ru/","bg/","el/"]:
+                      for route,selector in [("","img.home-hero-visual"),("bilgi-bankasi.html","img.archive-photo"),("calisma-alanlari/ceza-hukuku.html","img.practice-photo")]:
+                          response = page.goto(base+lang+route, wait_until="domcontentloaded")
+                          assert response and response.ok, route
+                          img=page.locator(selector)
+                          assert img.count()==1, (lang,route,selector)
+                          img.scroll_into_view_if_needed()
+                          page.wait_for_function("(sel)=>{const i=document.querySelector(sel);return i.complete&&i.naturalWidth>0}",arg=selector)
+                          assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"), (lang,route,width)
+                      page.goto(base+lang+"makaleler/ceza-sorusturmasi-ve-kovusturma.html")
+                      assert page.locator(".article-reading-meta").count()==1
+                  page.goto(base)
+                  for img in page.locator(".home-editorial-card img.editorial-art").all():
+                      img.scroll_into_view_if_needed()
+                      assert img.evaluate("i=>i.complete&&i.naturalWidth>0") or img.evaluate("i=>i.decode().then(()=>i.naturalWidth>0)")
+                  assert page.locator(".home-editorial-card img.editorial-art").count()==3
+                  print(f"Photo and reading checks passed at {width}px")
+                  page.close()
+              browser.close()
+          server.shutdown()
+          PY
+      - name: Commit tested photo update to development branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm ARDA_WEB_2_1_fotografli_tasarim.zip
+          git add -A
+          git commit -m "Install and test approved ARDA WEB 2.1 photographic design"
+          git push origin HEAD:refs/heads/arda-web-2-1-photo
