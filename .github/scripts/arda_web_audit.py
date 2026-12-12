@@ -20,6 +20,7 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids, self.links, self.alts, self.canon, self.schemas = set(), [], {}, [], []
         self.lang, self.title, self.h1, self.dates = "", 0, 0, []
+        self.card_depth, self.card_links = 0, []
         self._schema = None
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -27,7 +28,10 @@ class Page(HTMLParser):
         if tag == "title": self.title += 1
         if tag == "h1": self.h1 += 1
         if a.get("id"): self.ids.add(a["id"])
-        if tag == "a" and a.get("href"): self.links.append(a["href"])
+        if tag == "article" and (self.card_depth or "data-publication" in a): self.card_depth += 1
+        if tag == "a" and a.get("href"):
+            self.links.append(a["href"])
+            if self.card_depth: self.card_links.append(a["href"])
         if tag == "link" and a.get("href"):
             rel = a.get("rel", "").split()
             if "canonical" in rel: self.canon.append(a["href"])
@@ -40,6 +44,7 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self._schema is not None: self._schema += data
     def handle_endtag(self, tag):
+        if tag == "article" and self.card_depth: self.card_depth -= 1
         if tag == "script" and self._schema is not None:
             self.schemas.append(self._schema)
             self._schema = None
@@ -98,6 +103,33 @@ def main():
             elif read_page(alt_path).alts.get(locale) != url:
                 warnings.append(f"{path}: non-reciprocal alternate {alt_lang}")
         for href in p.links: check_target(path, href, url)
+    # All article index entries must correspond to real sitemap article URLs and vice versa.
+    sitemap_set = set(urls)
+    for locale in ["tr", "en", "ru", "bg", "el"]:
+        prefix = "" if locale == "tr" else locale + "/"
+        index_path = prefix + "makaleler.html"
+        index_url = BASE + index_path
+        if not (ROOT / index_path).is_file():
+            errors.append(f"Missing article index: {index_path}")
+            continue
+        listed = [urllib.parse.urljoin(index_url, link) for link in read_page(index_path).card_links]
+        listed = [link for link in listed if link.startswith(BASE + prefix + "makaleler/")]
+        expected = {link for link in sitemap_set if link.startswith(BASE + prefix + "makaleler/")}
+        if len(listed) != len(set(listed)): errors.append(f"{index_path}: duplicate article cards")
+        for link in sorted(set(listed) - expected): errors.append(f"{index_path}: not in sitemap {link}")
+        for link in sorted(expected - set(listed)): errors.append(f"{index_path}: missing card {link}")
+        print(f"Article index {locale}: {len(listed)} cards / {len(expected)} sitemap URLs")
+    # Editorial dates are recorded without claiming legal review was performed.
+    now = datetime.date.today()
+    for path, page in pages.items():
+        if not any(part in {"makaleler", "dava-rehberleri"} for part in path.split("/")[:-1]): continue
+        dates = []
+        for value in page.dates:
+            try: dates.append(datetime.date.fromisoformat(value))
+            except ValueError: continue
+        if dates and max(dates) > now: warnings.append(f"{path}: editorial date in the future")
+        if dates and (now - max(dates)).days > 180:
+            warnings.append(f"{path}: editorial date older than 180 days; review needed")
     print("ARDA WEB read-only audit")
     print(f"Sitemap: {len(urls)} URLs; {len(set(urls))} unique")
     for (lang, category), n in sorted(inventory.items()): print(f"{lang:3} {category:20} {n}")
