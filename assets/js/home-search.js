@@ -8,6 +8,7 @@
   const suggestionsHeading = tools.querySelector('.home-search-suggestions');
   const results = tools.querySelector('.home-search-results');
   const picker = tools.querySelector('.document-picker');
+  const pickerSummary = picker.querySelector('summary');
   const archiveLink = tools.querySelector('[data-archive-search]');
   const sources = [
     ['dava-rehberleri.html', form.dataset.guideLabel],
@@ -200,13 +201,17 @@
     event.preventDefault();
     queueSearch(0);
   });
+  document.querySelector('[data-document-picker-shortcut]')?.addEventListener('click', () => {
+    picker.open = true;
+    pickerSummary.focus({ preventScroll: true });
+  });
   document.addEventListener('focusin', event => {
     if (picker.open && !picker.contains(event.target)) picker.open = false;
   });
   picker.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !picker.open) return;
     picker.open = false;
-    picker.querySelector('summary').focus();
+    pickerSummary.focus();
   });
   form.hidden = false;
 })();
