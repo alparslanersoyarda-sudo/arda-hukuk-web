@@ -19,11 +19,11 @@ jobs:
           python-version: '3.12'
       - run: node --check assets/js/main.js
       - run: python3 .github/scripts/arda_web_audit.py
-    - run: python3 .github/scripts/arda_web_discoverability.py
-    - name: Public robots, sitemap and priority URL check
-      if: github.ref == 'refs/heads/arda-web-index-20261212' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-      timeout-minutes: 4
-      run: python3 .github/scripts/arda_web_discoverability.py --live
+      - run: python3 .github/scripts/arda_web_discoverability.py
+      - name: Public robots, sitemap and priority URL check
+        if: github.ref == 'refs/heads/arda-web-index-20261212' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        timeout-minutes: 4
+        run: python3 .github/scripts/arda_web_discoverability.py --live
   browser-test:
     runs-on: ubuntu-24.04
     steps:
