@@ -122,6 +122,24 @@ def main():
         for link in sorted(set(listed) - expected): errors.append(f"{index_path}: not in sitemap {link}")
         for link in sorted(expected - set(listed)): errors.append(f"{index_path}: missing card {link}")
         print(f"Article index {locale}: {len(listed)} cards / {len(expected)} sitemap URLs")
+    # Keep the combined library in sync with both existing publication archives.
+    for locale in ["tr", "en", "ru", "bg", "el"]:
+        prefix = "" if locale == "tr" else locale + "/"
+        library = prefix + "bilgi-bankasi.html"
+        expected = set()
+        for index in ["makaleler.html", "dava-rehberleri.html"]:
+            index_path = prefix + index
+            expected.update(urllib.parse.urljoin(BASE + index_path, href)
+                            for href in read_page(index_path).card_links)
+        listed = [urllib.parse.urljoin(BASE + library, href)
+                  for href in read_page(library).card_links]
+        if len(listed) != len(set(listed)):
+            errors.append(f"{library}: duplicate publication cards")
+        for link in sorted(expected - set(listed)):
+            errors.append(f"{library}: missing publication {link}")
+        for link in sorted(set(listed) - expected):
+            errors.append(f"{library}: unexpected publication {link}")
+        print(f"Library {locale}: {len(listed)} cards / {len(expected)} archive links")
     # Editorial dates are recorded without claiming legal review was performed.
     now = datetime.date.today()
     for path, page in pages.items():
