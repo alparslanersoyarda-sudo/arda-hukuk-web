@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from arda_web_audit import ROOT, BASE, relative
 from arda_web_sitemaps import check_language_sitemaps
+from arda_web_rss import check_rss
 
 class Navigation(HTMLParser):
     def __init__(self):
@@ -38,7 +39,7 @@ def main():
     urls = xml_urls(data)
     paths = {relative(u): u for u in urls}
     graph = {}
-    errors = check_language_sitemaps()
+    errors = check_language_sitemaps() + check_rss()
     for path, url in paths.items():
         p = Navigation()
         p.feed((ROOT / path).read_text(encoding="utf-8"))

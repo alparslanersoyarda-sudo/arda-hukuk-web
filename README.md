@@ -37,3 +37,9 @@ Mevcut çok sayfalı statik siteyi incele. İçerik kaybı yapmadan sayfa şablo
 - Çerez tercih paneli
 - Hakkımızda/Ekip bilgileri ve fotoğraflar
 - İletişim formu backend/alıcı e-posta
+
+## RSS yayın akışı
+
+- `rss.xml`: Türkçe Bilgi Bankası'ndaki makale ve rehber kartlarının RSS 2.0 akışı.
+- Yeni yayın veya sitemap güncellemesinden sonra `python3 .github/scripts/arda_web_rss.py --write` çalıştırın; XML dosyasını aynı commit'e ekleyin.
+- Otomatik keşif denetimi güncel RSS içeriğini doğrular. Sitemap `lastmod` değeri değişiklik tarihi olarak aktarılır; doğrulanmamış yayın tarihi üretilmez.
