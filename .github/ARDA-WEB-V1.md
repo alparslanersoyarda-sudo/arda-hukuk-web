@@ -40,3 +40,7 @@ Bu belge çalışma standardıdır; hukuki uygunluk belgesi veya tamamlanmış y
 - Kavram dizini mevcut yayımlanmış içeriklere okuma bağlantısı verir. Yeni hukuki tanım ve doğrulanmamış yazar eklenmez.
 - Konu grupları yayın envanteriyle birlikte güncellenir. Bağlantılar, mobil tarayıcı davranışı, RSS ve sitemap tutarlılığı denetlenir.
 - Mobil laboratuvar ölçümleri gerçek kullanıcı Core Web Vitals ölçümü değildir.
+
+## Canlı yayın kabulü
+- Yayın sonrası HTTP denetiminde kök robots.txt, ana ve dil sitemap'leri, RSS ile öncelikli sayfalar doğrulanır. Sonuç kaydı yoksa canlı HTTP kabulü tamamlanmış sayılmaz.
+- Kaynak kontrol tarihi ve bütün sayfanın editoryal inceleme tarihi ayrı tutulur.

@@ -72,16 +72,28 @@ def main():
         robot_text = body.decode("utf-8")
         rp = urllib.robotparser.RobotFileParser()
         rp.parse(robot_text.splitlines())
-        if not all(rp.can_fetch("Googlebot", url) for url in urls):
-            errors.append("Live robots.txt disallows one or more sitemap URLs")
-        if BASE + "sitemap.xml" not in (rp.site_maps() or []):
-            errors.append("Live robots.txt lacks expected sitemap declaration")
-        print(f"Live robots.txt HTTP {status}; Googlebot access checked for {len(urls)} URLs")
-        status, headers, body = fetch(BASE + "sitemap.xml")
-        live = xml_urls(body)
-        print(f"Live sitemap HTTP {status}; {len(live)} entries; {len(set(live))} unique")
-        if set(live) != set(urls) or len(live) != len(set(live)):
-            errors.append("Live sitemap URL set differs from repository or contains duplicates")
+        bots = ("Googlebot", "Googlebot-Image", "Bingbot", "YandexBot",
+                "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot")
+        for bot in bots:
+            allowed = sum(rp.can_fetch(bot, url) for url in urls)
+            print(f"Live robots {bot}: {allowed}/{len(urls)} URLs permitted")
+            if allowed != len(urls):
+                errors.append(f"Live robots.txt disallows sitemap URLs for {bot}")
+        declared = set(rp.site_maps() or [])
+        for name in ("sitemap.xml", "sitemap-index.xml"):
+            if BASE + name not in declared:
+                errors.append(f"Live robots.txt lacks {name}")
+        print(f"Live robots.txt HTTP {status}")
+        def xml_signature(raw):
+            return ET.canonicalize(raw.decode("utf-8"), strip_text=True)
+        for name in ("sitemap.xml", "sitemap-index.xml", "sitemap-tr.xml",
+                     "sitemap-en.xml", "sitemap-bg.xml", "sitemap-ru.xml",
+                     "sitemap-el.xml", "rss.xml"):
+            status, headers, body = fetch(BASE + name)
+            expected = (ROOT / name).read_bytes()
+            if xml_signature(body) != xml_signature(expected):
+                errors.append(f"Live XML differs from repository: {name}")
+            print(f"Live HTTP {status}: {name}; {len(body)} bytes")
         for path in ["", "bilgi-bankasi.html", "makaleler.html", "calisma-alanlari/ceza-hukuku.html", "makaleler/munzam-zarar-yargitay-kararlari.html", "makaleler/tehdit-sucunun-unsurlari-ve-ispati.html", "makaleler/ceza-muhakemesinde-hukuka-aykiri-delil.html", "makaleler/kismi-dava-talep-artirimi-2026.html", "hakkimizda.html", "iletisim.html"]:
             url = BASE + path
             status, headers, body = fetch(url)
