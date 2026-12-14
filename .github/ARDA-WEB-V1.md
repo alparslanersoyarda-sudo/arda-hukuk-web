@@ -35,3 +35,8 @@ Kamuya açık hesaplayıcı, yeni diller, video/podcast ve gereksiz tema değiş
 
 ## Durum
 Bu belge çalışma standardıdır; hukuki uygunluk belgesi veya tamamlanmış yayın denetimi değildir.
+
+## Bilgi Bankası bakım kuralı
+- Kavram dizini mevcut yayımlanmış içeriklere okuma bağlantısı verir. Yeni hukuki tanım ve doğrulanmamış yazar eklenmez.
+- Konu grupları yayın envanteriyle birlikte güncellenir. Bağlantılar, mobil tarayıcı davranışı, RSS ve sitemap tutarlılığı denetlenir.
+- Mobil laboratuvar ölçümleri gerçek kullanıcı Core Web Vitals ölçümü değildir.

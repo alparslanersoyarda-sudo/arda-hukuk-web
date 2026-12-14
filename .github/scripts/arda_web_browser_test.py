@@ -38,6 +38,21 @@ try:
                             form.locator("button[type=reset]").click()
                             page.wait_for_function("(n) => [...document.querySelectorAll('[data-publication]')].filter(el => !el.hidden).length >= n", arg=n)
                             assert section.locator("[data-publication]:visible").count() == n, url
+                    if lang == "" and path == "bilgi-bankasi.html":
+                        assert page.locator("#kavramlar details").count() == 28, url
+                        page.locator("#kavramlar details summary").first.click()
+                        assert page.locator("#kavramlar details[open] a").first.is_visible(), url
+                    if width == 390 and lang == "":
+                        page.wait_for_load_state("load")
+                        metrics = page.evaluate("""() => {
+                            const n = performance.getEntriesByType('navigation')[0];
+                            const r = performance.getEntriesByType('resource');
+                            return {dom_ms: Math.round(n.domContentLoadedEventEnd),
+                                    load_ms: Math.round(n.loadEventEnd),
+                                    resource_count: r.length,
+                                    transfer_bytes: r.reduce((a,x)=>a+x.transferSize,0)};
+                        }""")
+                        print(f"MOBILE LOCAL LAB {path or '/'}: {metrics}")
                     if width == 390:
                         toggle = page.locator(".menu-toggle")
                         if toggle.is_visible():
