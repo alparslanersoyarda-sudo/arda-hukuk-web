@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/sitemap.xml
+Sitemap: https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/sitemap-index.xml
