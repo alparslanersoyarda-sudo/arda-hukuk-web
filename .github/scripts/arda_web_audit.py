@@ -23,6 +23,9 @@ class Page(HTMLParser):
         self.lang, self.title, self.h1, self.dates = "", 0, 0, []
         self.card_depth, self.card_links = 0, []
         self.review_paragraph = False
+        self.publication_cards = 0
+        self.publication_counts = []
+        self._publication_count = None
         self._schema = None
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -30,6 +33,8 @@ class Page(HTMLParser):
         if tag == "title": self.title += 1
         if tag == "h1": self.h1 += 1
         if a.get("id"): self.ids.add(a["id"])
+        if tag == "article" and "data-publication" in a: self.publication_cards += 1
+        if tag == "p" and "data-publication-count" in a: self._publication_count = ""
         if tag == "article" and (self.card_depth or "data-publication" in a): self.card_depth += 1
         if tag == "a" and a.get("href"):
             self.links.append(a["href"])
@@ -46,8 +51,13 @@ class Page(HTMLParser):
         if tag == "time" and a.get("datetime") and self.review_paragraph: self.dates.append(a["datetime"])
     def handle_data(self, data):
         if self._schema is not None: self._schema += data
+        if self._publication_count is not None: self._publication_count += data
     def handle_endtag(self, tag):
-        if tag == "p": self.review_paragraph = False
+        if tag == "p":
+            self.review_paragraph = False
+            if self._publication_count is not None:
+                self.publication_counts.append(self._publication_count.strip())
+                self._publication_count = None
         if tag == "article" and self.card_depth: self.card_depth -= 1
         if tag == "script" and self._schema is not None:
             self.schemas.append(self._schema)
@@ -132,8 +142,16 @@ def main():
             index_path = prefix + index
             expected.update(urllib.parse.urljoin(BASE + index_path, href)
                             for href in read_page(index_path).card_links)
+        library_page = read_page(library)
         listed = [urllib.parse.urljoin(BASE + library, href)
-                  for href in read_page(library).card_links]
+                  for href in library_page.card_links]
+        # The static label must match cards, including without JavaScript.
+        for label in library_page.publication_counts:
+            match = re.match(r"\s*(\d+)\b", label)
+            if not match or int(match.group(1)) != library_page.publication_cards:
+                errors.append(f"{library}: publication count {label!r} does not match {library_page.publication_cards} cards")
+        if len(library_page.publication_counts) != 1:
+            errors.append(f"{library}: expected exactly one static publication count")
         if len(listed) != len(set(listed)):
             errors.append(f"{library}: duplicate publication cards")
         for link in sorted(expected - set(listed)):
