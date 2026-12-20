@@ -26,3 +26,14 @@ Bu standart yeni veya revize edilen makale, dava rehberi ve bilgi bankası içer
 - AI gösterimi, tıklaması, gerçek kaynak atfı ve organik indeksleme ayrı metriklerdir. Ücretli izleme/reklam başlatma. Kapsam, tarih, kanıt ve sınırları raporla.
 
 Bu belge gelecekteki her yeni makale ve revizyon için kontrol listesidir. Önce hukuki doğruluk, sonra içerik mimarisi, teknik işaretleme, yayın ve doğrulama. Teknik iyileştirmelerde hukuki metnin esasına müdahale etme.
+## RSS publication gate
+
+When a Turkish publication card or its sitemap metadata is added or changed, treat RSS as a generated publication artifact. Before commit or publication, run this sequence:
+
+1. Update Bilgi Bankası / sitemap publication metadata.
+2. Run `python3 .github/scripts/arda_web_rss.py --write`.
+3. Run `python3 .github/scripts/arda_web_audit.py`.
+4. Run `python3 .github/scripts/arda_web_discoverability.py`.
+5. Verify the intended diff is clean and commit `rss.xml` together with the publication changes.
+
+The GitHub Actions audit regenerates RSS and fails if that generation changes the committed `rss.xml`. Do not hand-edit generated RSS entries when the generator can produce them.
