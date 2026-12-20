@@ -7,13 +7,40 @@
     <language>tr</language>
     <atom:link href="https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Kamulaştırma bilirkişi raporu nasıl incelenir?</title>
+      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/kamulastirma-bilirkisi-raporu-incelemesi.html</link>
+      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/kamulastirma-bilirkisi-raporu-incelemesi.html</guid>
+      <description>Kamulaştırma bedeli, emsal taşınmaz, arazi niteliği, değerleme yöntemi ve rapora itiraz başlıkları.</description>
+      <category>Kamulaştırma · Dava rehberi</category>
+      <category>Dava rehberi</category>
+      <dcterms:modified>2026-12-18</dcterms:modified>
+    </item>
+    <item>
+      <title>Kınalı–Malkara Otoyolu kamulaştırması</title>
+      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/kinali-malkara-otoyolu-kamulastirma.html</link>
+      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/kinali-malkara-otoyolu-kamulastirma.html</guid>
+      <description>7060 sayılı karar, güzergâh krokisi ve parsel kapsamını doğrulama adımları.</description>
+      <category>Kamulaştırma · Dava rehberi</category>
+      <category>Dava rehberi</category>
+      <dcterms:modified>2026-12-18</dcterms:modified>
+    </item>
+    <item>
       <title>Tekirdağ Kamulaştırma İlanları ve Kararları</title>
       <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/tekirdag-kamulastirma-ilanlari.html</link>
       <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/tekirdag-kamulastirma-ilanlari.html</guid>
       <description>İlçe, mahalle, ada/parsel ve karar numarasına göre arama. Resmî belgeler ve proje güzergâhları.</description>
       <category>Kamulaştırma · Dava rehberi</category>
       <category>Dava rehberi</category>
-      <dcterms:modified>2026-12-15</dcterms:modified>
+      <dcterms:modified>2026-12-18</dcterms:modified>
+    </item>
+    <item>
+      <title>Kamulaştırma Bedeline Nasıl İtiraz Edilir?</title>
+      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/kamulastirma-bedeline-itiraz.html</link>
+      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/kamulastirma-bedeline-itiraz.html</guid>
+      <description>Kamulaştırma bedelinin emsal, imar, değerleme yöntemi ve bilirkişi raporu yönünden incelenmesi.</description>
+      <category>Kamulaştırma · Makale</category>
+      <category>Makale</category>
+      <dcterms:modified>2026-12-18</dcterms:modified>
     </item>
     <item>
       <title>Önalım (şufa) davası: Tarihçesi, dava süresi ve AYM’nin rayiç bedel kararı</title>
@@ -23,15 +50,6 @@
       <category>Tapu ve mülkiyet</category>
       <category>Makale</category>
       <dcterms:modified>2026-12-15</dcterms:modified>
-    </item>
-    <item>
-      <title>Kamulaştırma bilirkişi raporu nasıl incelenir?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/kamulastirma-bilirkisi-raporu-incelemesi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/kamulastirma-bilirkisi-raporu-incelemesi.html</guid>
-      <description>Kamulaştırma bedeli, emsal taşınmaz, arazi niteliği, değerleme yöntemi ve rapora itiraz başlıkları.</description>
-      <category>Kamulaştırma · Dava rehberi</category>
-      <category>Dava rehberi</category>
-      <dcterms:modified>2026-12-14</dcterms:modified>
     </item>
     <item>
       <title>Tekirdağ Konkordato İlanları</title>
@@ -111,15 +129,6 @@
       <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/is-kazasinda-bilirkisi-raporuna-nasil-itiraz-edilir.html</guid>
       <description>İş kazasında kusur, maluliyet, gelir, SGK ve aktüerya raporuna itiraz.</description>
       <category>İş hukuku · Makale</category>
-      <category>Makale</category>
-      <dcterms:modified>2026-12-14</dcterms:modified>
-    </item>
-    <item>
-      <title>Kamulaştırma Bedeline Nasıl İtiraz Edilir?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/kamulastirma-bedeline-itiraz.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/kamulastirma-bedeline-itiraz.html</guid>
-      <description>Kamulaştırma bedelinin emsal, imar, değerleme yöntemi ve bilirkişi raporu yönünden incelenmesi.</description>
-      <category>Kamulaştırma · Makale</category>
       <category>Makale</category>
       <dcterms:modified>2026-12-14</dcterms:modified>
     </item>
