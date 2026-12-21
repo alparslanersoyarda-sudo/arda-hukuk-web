@@ -82,7 +82,7 @@ try:
                     assert page.locator("h1").count() == 1 and page.locator("main").count() == 1, url
                     assert page.locator("html").get_attribute("lang") == "tr", url
                     assert page.locator("meta[name=robots]").get_attribute("content") == "index, follow", url
-                    assert all(page.locator("#" + section).is_visible() for section in sections), url
+                    assert all(page.locator(f'[id="{section}"]').is_visible() for section in sections), url
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), "Horizontal overflow: " + url
                     assert page.locator("main article").get_by_text("Özel inceleme taslağı", exact=False).count() == 0, url
                     if javascript_enabled:
