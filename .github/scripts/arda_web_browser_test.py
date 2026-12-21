@@ -69,6 +69,10 @@ try:
             "makaleler/is-kazasi-trafik-kazasi-tazminat-hesabi.html": ("trafik-sigortasi-2027", "servise-birakilan-arac"),
             "makaleler/imar-uygulamasinda-fiili-kullanim.html": ("karar-ve-yururluk", "muvafakat-ve-fiili-kullanim"),
         }
+        for locale in ("en", "ru", "bg", "el"):
+            for path, sections in list(legal_updates.items()):
+                if path.startswith(("dava-rehberleri/munzam-", "makaleler/is-kazasi-")):
+                    legal_updates[locale + "/" + path] = sections
         for width, height in [(1440, 900), (390, 844)]:
             for javascript_enabled in (True, False):
                 context = browser.new_context(viewport={"width": width, "height": height},
@@ -80,7 +84,11 @@ try:
                     response = page.goto(url, wait_until="domcontentloaded")
                     assert response and response.ok, url
                     assert page.locator("h1").count() == 1 and page.locator("main").count() == 1, url
-                    assert page.locator("html").get_attribute("lang") == "tr", url
+                    expected_lang = path.split("/")[0] if path.split("/")[0] in ("en", "ru", "bg", "el") else "tr"
+                    assert page.locator("html").get_attribute("lang") == expected_lang, url
+                    if "munzam-zarar-enflasyon-faiz" in path or "is-kazasi-trafik-kazasi-tazminat-hesabi" in path:
+                        assert page.locator('link[rel="alternate"][hreflang]').count() == 6, url
+                        assert page.locator('main a[href*="resmigazete.gov.tr"]').count() > 0, url
                     assert page.locator("meta[name=robots]").get_attribute("content") == "index, follow", url
                     assert all(page.locator(f'[id="{section}"]').is_visible() for section in sections), url
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), "Horizontal overflow: " + url
@@ -94,4 +102,4 @@ try:
     assert not failures, failures
 finally:
     server.shutdown()
-print("Browser regression: 50 archive/nav visits + 16 targeted article visits, 5 languages, 2 viewports, article JS on/off; passed.")
+print("Browser regression: 50 archive/nav visits + 48 targeted article visits, 5 languages, 2 viewports, article JS on/off; passed.")
