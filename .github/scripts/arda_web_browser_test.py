@@ -62,8 +62,36 @@ try:
                             assert toggle.get_attribute("aria-expanded") == "false", url
                 print(f"PASS {lang or 'tr'} {width}px")
             page.close()
+        # Regression for the five 21 December 2026 legal findings (four published pages).
+        legal_updates = {
+            "makaleler/ceza-yargilamasinda-dijital-deliller.html": ("2026-2027-gecis-donemi", "arama-yonetmeligi-2026"),
+            "dava-rehberleri/munzam-zarar-enflasyon-faiz-hesap-rehberi.html": ("tcmb-aralik-2026", "faiz-kosullu-oran"),
+            "makaleler/is-kazasi-trafik-kazasi-tazminat-hesabi.html": ("trafik-sigortasi-2027", "servise-birakilan-arac"),
+            "makaleler/imar-uygulamasinda-fiili-kullanim.html": ("karar-ve-yururluk", "muvafakat-ve-fiili-kullanim"),
+        }
+        for width, height in [(1440, 900), (390, 844)]:
+            for javascript_enabled in (True, False):
+                context = browser.new_context(viewport={"width": width, "height": height},
+                                              java_script_enabled=javascript_enabled)
+                page = context.new_page()
+                page.on("pageerror", lambda error: failures.append(str(error)))
+                for path, sections in legal_updates.items():
+                    url = base + path
+                    response = page.goto(url, wait_until="domcontentloaded")
+                    assert response and response.ok, url
+                    assert page.locator("h1").count() == 1 and page.locator("main").count() == 1, url
+                    assert page.locator("html").get_attribute("lang") == "tr", url
+                    assert page.locator("meta[name=robots]").get_attribute("content") == "index, follow", url
+                    assert all(page.locator(f'[id="{section}"]').is_visible() for section in sections), url
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), "Horizontal overflow: " + url
+                    assert page.locator("main article").get_by_text("Özel inceleme taslağı", exact=False).count() == 0, url
+                    if javascript_enabled:
+                        page.keyboard.press("Tab")
+                        assert page.evaluate("document.activeElement !== document.body"), "Keyboard focus: " + url
+                context.close()
+                print(f"PASS 21 December article releases {width}px JS={javascript_enabled}")
         browser.close()
     assert not failures, failures
 finally:
     server.shutdown()
-print("Browser regression: 50 page visits, 5 languages, 2 viewports; passed.")
+print("Browser regression: 50 archive/nav visits + 16 targeted article visits, 5 languages, 2 viewports, article JS on/off; passed.")

@@ -94,7 +94,7 @@ def main():
             if xml_signature(body) != xml_signature(expected):
                 errors.append(f"Live XML differs from repository: {name}")
             print(f"Live HTTP {status}: {name}; {len(body)} bytes")
-        for path in ["", "bilgi-bankasi.html", "makaleler.html", "calisma-alanlari/ceza-hukuku.html", "makaleler/munzam-zarar-yargitay-kararlari.html", "makaleler/tehdit-sucunun-unsurlari-ve-ispati.html", "makaleler/ceza-muhakemesinde-hukuka-aykiri-delil.html", "makaleler/kismi-dava-talep-artirimi-2026.html", "hakkimizda.html", "iletisim.html"]:
+        for path in ["", "bilgi-bankasi.html", "makaleler.html", "calisma-alanlari/ceza-hukuku.html", "makaleler/munzam-zarar-yargitay-kararlari.html", "makaleler/tehdit-sucunun-unsurlari-ve-ispati.html", "makaleler/ceza-muhakemesinde-hukuka-aykiri-delil.html", "makaleler/kismi-dava-talep-artirimi-2026.html", "makaleler/ceza-yargilamasinda-dijital-deliller.html", "dava-rehberleri/munzam-zarar-enflasyon-faiz-hesap-rehberi.html", "makaleler/is-kazasi-trafik-kazasi-tazminat-hesabi.html", "makaleler/imar-uygulamasinda-fiili-kullanim.html", "hakkimizda.html", "iletisim.html"]:
             url = BASE + path
             status, headers, body = fetch(url)
             p = Navigation()
