@@ -6,7 +6,20 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT.parent)))
+class PagesHandler(http.server.SimpleHTTPRequestHandler):
+    """Mimic GitHub Pages' root custom error document for missing paths."""
+    def send_error(self, code, message=None, explain=None):
+        if code == 404 and self.path.split("?")[0].endswith(".html"):
+            data = (ROOT / "404.html").read_bytes()
+            self.send_response(404)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
+        super().send_error(code, message, explain)
+
+server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(PagesHandler, directory=str(ROOT.parent)))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{server.server_port}/{ROOT.name}/"
 failures = []
@@ -187,6 +200,49 @@ try:
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
         ctx.close()
         print("PASS inner pages: 25 touch-screen visits, archive search/table/map, desktop resize, 6 no-script visits")
+        # Verify requested nested URLs receive the root 404, not just direct 404.html visits.
+        # The published project path is fixed; the root checkout is named arda-hukuk-web in CI.
+        for width, height in ((320, 640), (390, 844), (430, 932), (1440, 900)):
+            page = browser.new_page(viewport={"width": width, "height": height})
+            page.on("pageerror", lambda error: failures.append(str(error)))
+            for locale in ("", "en/", "ru/", "bg/", "el/"):
+                for path, status in (("404.html", 200), ("makaleler/__arda_404_regression__.html", 404)):
+                    url = base + locale + path
+                    response = page.goto(url, wait_until="load")
+                    assert response and response.status == status, url
+                    assert page.url == url, url
+                    assert page.locator(".error-panel").is_visible()
+                    assert page.locator("html").get_attribute("lang") == (locale[:-1] or "tr"), url
+                    assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex, follow"
+                    assert page.locator("#error-home").evaluate("e=>e.href") == base + locale, url
+                    assert page.locator("#error-library").evaluate("e=>e.href") == base + locale + "bilgi-bankasi.html", url
+                    assert page.locator(".error-languages a").count() == 5
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), url
+                    assert all(a.bounding_box()["height"] >= 44 for a in page.locator(".error-panel a").all()), url
+            assert page.goto(base + "dava-rehberleri/kamulastirma-bilirkisi-raporu-incelemesi.html", wait_until="load").ok
+            table = page.locator(".report-checks")
+            assert table.get_by_role("row").count() == 4
+            assert table.get_by_role("rowheader").count() == 3
+            assert table.get_by_role("cell").count() == 6
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+            if width <= 600:
+                assert table.locator("tbody tr").first.evaluate("e=>getComputedStyle(e).display") == "grid"
+                assert table.locator("tbody td").first.evaluate("e=>getComputedStyle(e,'::before').content") == '"Karşılaştırılacak belge"'
+                assert table.locator("tbody td").first.bounding_box()["width"] >= width - 80
+            else:
+                assert table.evaluate("e=>getComputedStyle(e).display") == "table"
+                assert table.locator("thead").evaluate("e=>getComputedStyle(e).position") == "static"
+                assert table.locator("tbody td").first.evaluate("e=>getComputedStyle(e,'::before').content") == "none"
+            page.close()
+        ctx = browser.new_context(viewport={"width":320,"height":640}, java_script_enabled=False)
+        page = ctx.new_page()
+        assert page.goto(base + "en/makaleler/__arda_404_regression__.html", wait_until="load").status == 404
+        assert page.locator(".error-panel").is_visible()
+        assert page.locator(".error-languages a[lang=en]").evaluate("e=>e.href") == base + "en/"
+        page.locator(".error-languages a[lang=en]").click()
+        assert page.url == base + "en/"
+        ctx.close()
+        print("PASS 404: 40 direct/nested visits, five locales, four viewports; no-script recovery; responsive report table")
         browser.close()
     assert not failures, failures
 finally:
