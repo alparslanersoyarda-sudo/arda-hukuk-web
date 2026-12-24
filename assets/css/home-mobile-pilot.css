@@ -61,3 +61,12 @@
     padding-bottom:calc(56px + env(safe-area-inset-bottom,0px));
   }
 }
+
+/* Neutral decorative phone icon for the existing mobile contact link. */
+@media (max-width: 920px) {
+  .mobile-contact-bar a {display:flex;align-items:center;justify-content:center;gap:8px}
+  .mobile-contact-bar .mobile-phone-icon {
+    flex:none;display:inline-block;color:currentColor;font-size:20px;line-height:1;
+    font-family:system-ui,sans-serif;font-variant-emoji:text;
+  }
+}
