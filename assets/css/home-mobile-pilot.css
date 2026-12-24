@@ -1,0 +1,63 @@
+/* Scoped to the five homepages only; desktop and no-script layouts remain unchanged. */
+@media (max-width: 800px) {
+  body.home-mobile-pilot .topbar {padding: 2px 0}
+  body.home-mobile-pilot .topbar .container {
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 8px;
+  }
+  body.home-mobile-pilot .topbar .home-office-address > span {display:none}
+  body.home-mobile-pilot .topbar .home-office-address a.home-mobile-locality,
+  body.home-mobile-pilot .topbar a[href^="tel:"] {
+    display:inline-flex; align-items:center; min-height:44px; text-decoration:underline;
+    text-underline-offset:.18em;
+  }
+  body.home-mobile-pilot .nav:has(.language-switcher) {min-height:64px;padding-block:5px}
+  body.home-mobile-pilot .nav .brand .mark {flex:0 0 36px;height:36px}
+  body.home-mobile-pilot .nav .menu a {display:flex;align-items:center;min-height:44px}
+  body.home-mobile-pilot .home-page .home-hero {padding:16px 0 24px}
+  body.home-mobile-pilot .home-page .home-hero .home-hero-layout {gap:20px}
+  body.home-mobile-pilot .home-page .home-hero .home-hero-layout h1 {
+    font-size:clamp(2rem,7.5vw,2.75rem);line-height:1.06;margin:4px 0 10px;
+  }
+  body.home-mobile-pilot .home-page .home-introduction .property-intro {
+    font-size:1rem;line-height:1.45;
+  }
+  body.home-mobile-pilot .home-page .home-document-shortcut {display:none}
+  body.home-mobile-pilot .home-page .home-mobile-tools {
+    grid-template-columns:minmax(0,1fr);gap:7px;margin-top:12px;
+  }
+  body.home-mobile-pilot .home-page .home-mobile-tools > label {margin:0}
+  body.home-mobile-pilot .home-page .home-mobile-quick {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  }
+  body.home-mobile-pilot .home-page .home-mobile-quick > a,
+  body.home-mobile-pilot .home-page .home-mobile-quick > .document-picker > summary {
+    min-height:44px;width:100%;max-width:none;border:1px solid var(--petrol);
+    background:var(--paper);color:var(--petrol);border-radius:6px;
+    padding:8px 10px;font-weight:650;font-size:.9rem;line-height:1.3;
+    overflow-wrap:anywhere;text-align:center;
+  }
+  body.home-mobile-pilot .home-page .home-mobile-quick > a {
+    display:flex;align-items:center;justify-content:center;
+  }
+  body.home-mobile-pilot .home-page .home-mobile-quick > .document-picker > summary {
+    display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
+  }
+  body.home-mobile-pilot .home-page .home-mobile-quick > .document-picker > summary::after {
+    content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+    transform:rotate(45deg);flex:none;
+  }
+  body.home-mobile-pilot .home-page .home-mobile-quick > .document-picker[open] > summary::after {transform:rotate(225deg)}
+  body.home-mobile-pilot .home-page .home-mobile-quick > .document-picker > nav {
+    z-index:10;max-height:min(42vh,22rem);
+  }
+  body.home-mobile-pilot .home-page .home-editorial-links {margin-top:8px}
+  body.home-mobile-pilot .home-page .home-hero-visual {
+    width:100%;height:clamp(112px,34vw,170px);max-height:170px;
+    aspect-ratio:auto;object-fit:cover;object-position:center;margin:12px 0 4px;
+  }
+  body.home-mobile-pilot .home-page .home-lawyers a {min-height:44px}
+  body.home-mobile-pilot .mobile-contact-bar {padding-bottom:env(safe-area-inset-bottom,0px)}
+  body.home-mobile-pilot:has(.mobile-contact-bar) {
+    padding-bottom:calc(56px + env(safe-area-inset-bottom,0px));
+  }
+}
