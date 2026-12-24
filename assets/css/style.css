@@ -867,3 +867,23 @@ footer :is(a,button):focus-visible,.dark :is(a,button):focus-visible{outline-col
   body:not(:has(main.home-page)) header .nav .menu { position:static; display:flex; flex-wrap:wrap; }
   body:not(:has(main.home-page)) header .nav .menu-toggle { display:none; }
 }
+/* Keep both archive navigation links reachable without spending two full
+   rows on narrow phones; allow the native-language text to wrap naturally. */
+@media (max-width: 420px) {
+  .archive-page .archive-heading:has(> .archive-switch + .archive-switch) {
+    grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+  }
+  .archive-page .archive-heading:has(> .archive-switch + .archive-switch) > div:first-child { grid-column:1/-1; }
+  .archive-page .archive-heading:has(> .archive-switch + .archive-switch) > .archive-switch {
+    width:100%; align-self:stretch; gap:4px; padding:6px 8px;
+    border:1px solid var(--line); border-radius:6px; background:var(--paper);
+    font-size:.82rem; text-align:start; min-height:44px; justify-content:space-between;
+    overflow-wrap:break-word;
+  }
+}
+@media (max-width:360px) {
+  .archive-page .archive-hero { padding-block:12px 10px; }
+  .archive-page .archive-hero h1 { font-size:1.75rem; }
+  .archive-page .archive-hero .property-intro { line-height:1.45; }
+  .archive-page .archive-list { padding-top:12px; }
+}
