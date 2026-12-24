@@ -13,6 +13,7 @@ from html.parser import HTMLParser
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BASE = "https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/"
 LOCALES = {"en", "ru", "bg", "el"}
+HOME_INDEX_ALIASES = {BASE + prefix + "index.html" for prefix in ("", "en/", "ru/", "bg/", "el/")}
 errors, warnings = [], []
 pages = {}
 
@@ -22,6 +23,7 @@ class Page(HTMLParser):
         self.ids, self.links, self.alts, self.canon, self.schemas = set(), [], {}, [], []
         self.lang, self.title, self.h1, self.dates = "", 0, 0, []
         self.card_depth, self.card_links = 0, []
+        self.navigation_links = []
         self.review_paragraph = False
         self.publication_cards = 0
         self.publication_counts = []
@@ -38,6 +40,7 @@ class Page(HTMLParser):
         if tag == "article" and (self.card_depth or "data-publication" in a): self.card_depth += 1
         if tag == "a" and a.get("href"):
             self.links.append(a["href"])
+            self.navigation_links.append(a["href"])
             if self.card_depth: self.card_links.append(a["href"])
         if tag == "link" and a.get("href"):
             rel = a.get("rel", "").split()
@@ -87,6 +90,13 @@ def check_target(source, href, source_url):
     if fragment and target.suffix == ".html" and fragment not in read_page(path).ids:
         warnings.append(f"{source}: fragment not found {href}")
 
+def check_home_navigation(source, hrefs, source_url):
+    for href in hrefs:
+        absolute = urllib.parse.urlsplit(urllib.parse.urljoin(source_url, href))
+        if absolute._replace(query="", fragment="").geturl() in HOME_INDEX_ALIASES:
+            errors.append(f"{source}: home navigation targets an index.html alias, use canonical directory URL: {href}")
+
+
 def main():
     urls = [x.text.strip() for x in ET.parse(ROOT / "sitemap.xml").getroot().findall("{*}url/{*}loc") if x.text]
     if len(urls) != len(set(urls)): errors.append("Duplicate sitemap URLs")
@@ -117,6 +127,15 @@ def main():
             elif read_page(alt_path).alts.get(locale) != url:
                 warnings.append(f"{path}: non-reciprocal alternate {alt_lang}")
         for href in p.links: check_target(path, href, url)
+        check_home_navigation(path, p.navigation_links, url)
+    # Error pages are deliberately outside the sitemap but their home links still use canonical URLs.
+    error_pages = 0
+    for prefix in ("", "en/", "ru/", "bg/", "el/"):
+        path = prefix + "404.html"
+        if (ROOT / path).is_file():
+            check_home_navigation(path, read_page(path).navigation_links, BASE + path)
+            error_pages += 1
+    print(f"Canonical home navigation checked: {len(urls)} sitemap URLs + {error_pages} error pages")
     # All article index entries must correspond to real sitemap article URLs and vice versa.
     sitemap_set = set(urls)
     for locale in ["tr", "en", "ru", "bg", "el"]:
