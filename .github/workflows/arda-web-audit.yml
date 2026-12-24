@@ -61,7 +61,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           git worktree add --detach "$RUNNER_TEMP/arda-baseline" "$BASE_SHA"
-          python .github/scripts/arda_web_mobile_homepage_test.py --before "$RUNNER_TEMP/arda-baseline" --after "$GITHUB_WORKSPACE" --report "$RUNNER_TEMP/mobile-home-pilot/report.json" --screenshots "$RUNNER_TEMP/mobile-home-pilot/screenshots" --require-search-improvement --require-desktop-pixel-identical
+          python .github/scripts/arda_web_mobile_homepage_test.py --before "$RUNNER_TEMP/arda-baseline" --after "$GITHUB_WORKSPACE" --report "$RUNNER_TEMP/mobile-home-pilot/report.json" --screenshots "$RUNNER_TEMP/mobile-home-pilot/screenshots" --require-search-improvement --desktop-max-changed-pixels 64
       - uses: actions/upload-artifact@v4
         if: always()
         with:

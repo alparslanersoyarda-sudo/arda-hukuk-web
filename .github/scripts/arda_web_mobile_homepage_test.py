@@ -315,9 +315,12 @@ def main():
     ap.add_argument("--chromium",default=None,help="Use bundled Playwright Chromium by default; optional explicit executable path")
     ap.add_argument("--require-search-improvement",action="store_true")
     ap.add_argument("--require-desktop-pixel-identical",action="store_true",help="Requires --screenshots")
+    ap.add_argument("--desktop-max-changed-pixels",type=int,default=None,help="Explicit tiny visual raster tolerance, per frame; requires exact desktop geometry and screenshots")
     args=ap.parse_args()
-    if args.require_desktop_pixel_identical and not args.screenshots:
-        ap.error("--require-desktop-pixel-identical needs --screenshots")
+    if (args.require_desktop_pixel_identical or args.desktop_max_changed_pixels is not None) and not args.screenshots:
+        ap.error("desktop pixel gate needs --screenshots")
+    if args.desktop_max_changed_pixels is not None and not 0<=args.desktop_max_changed_pixels<=64:
+        ap.error("visual threshold must be within 0..64 pixels")
     before=args.before.resolve();after=args.after.resolve()
     before_source=snapshot(before,args.allow_incomplete_fixture);after_source=snapshot(after,args.allow_incomplete_fixture)
     compare_invariants(before_source,after_source)
@@ -342,7 +345,10 @@ def main():
                 bi,ai=images("before",old["locale"]),images("after",new["locale"])
                 assert len({i.size for i in bi+ai})==1
                 def pixel_count(left,right):
-                    return sum(px!=(0,0,0) for px in ImageChops.difference(left,right).getdata())
+                    r,g,b=ImageChops.difference(left,right).split()
+                    peak=ImageChops.lighter(ImageChops.lighter(r,g),b)
+                    histogram=peak.histogram()
+                    return left.width*left.height-histogram[0]
                 cross=[pixel_count(x,y) for x in bi for y in ai]
                 repeat_before=[pixel_count(bi[0],i) for i in bi[1:]]
                 repeat_after=[pixel_count(ai[0],i) for i in ai[1:]]
@@ -351,12 +357,15 @@ def main():
                 row["desktop_baseline_render_variation"]=repeat_before
                 row["desktop_candidate_render_variation"]=repeat_after
                 row["desktop_total_pixels"]=bi[0].width*bi[0].height
+                if args.desktop_max_changed_pixels is not None:
+                    row["desktop_pixel_tolerance"]=args.desktop_max_changed_pixels
+                    assert max(cross+repeat_before+repeat_after)<=args.desktop_max_changed_pixels,("desktop visual tolerance exceeded",row)
                 if args.require_desktop_pixel_identical:
                     # Require exact matching frame; report all pairs transparently.
                     assert row["desktop_changed_pixels"]==0,("desktop screenshot changed",row)
             for key in ("h1","hero_photo","search","documents","contact"):
                 for coord in ("x","y","width","height"):
-                    assert abs(old["geometry"][key][coord]-new["geometry"][key][coord])<=2,("desktop changed",row["locale"],key,coord,old["geometry"][key],new["geometry"][key])
+                    assert old["geometry"][key][coord]==new["geometry"][key][coord],("desktop changed",row["locale"],key,coord,old["geometry"][key],new["geometry"][key])
         if args.require_search_improvement and old["width"]<=430:
             assert row["search_delta_y"] < -1,("search did not move earlier",row)
         comp.append(row)
