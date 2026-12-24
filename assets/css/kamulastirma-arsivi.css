@@ -146,3 +146,34 @@
 .archive-recent li { padding: 12px; background: #fff; min-width: 0; }
 .archive-recent a { display: inline-block; font-weight: 700; overflow-wrap: anywhere; }
 .archive-recent p { margin: 5px 0 0; font-size: .9rem; }
+
+/* Mobile archive: preserve the semantic table and every legal identifier. */
+@media (max-width: 800px) {
+  .archive-page .archive-hero .archive-heading > div:first-child { display:flex; flex-direction:column; align-items:flex-start; }
+  .archive-page .archive-hero .archive-jump { order:3; min-height:44px; margin:0; padding:8px 0; font-weight:700; }
+  .archive-page .archive-hero .review-date { order:4; font-size:.88rem; line-height:1.55; margin:6px 0 0; }
+  .archive-page > section.container { padding-block:18px; }
+  .archive-page > section.container h2 { font-size:1.25rem; }
+  .archive-page > section.container p { margin:6px 0 0; }
+  .archive-layout { grid-template-columns:minmax(0,1fr); gap:14px; }
+  .archive-tools { min-width:0; padding:14px; }
+  .archive-tools .publication-filters { margin-top:10px; }
+  .archive-tools + .archive-mobile-supplement { min-width:0; }
+  .archive-mobile-supplement { border:1px solid var(--line); border-radius:8px; padding:0 12px; background:var(--paper); }
+  .archive-mobile-supplement > summary { cursor:pointer; min-height:44px; padding:10px 0; font-weight:700; color:var(--petrol); }
+  .archive-mobile-supplement > .district-panel { margin:10px 0 20px; }
+  .archive-mobile-supplement > .archive-recent { margin:0 0 12px; }
+  .archive-results { min-width:0; }
+  .archive-results :is(.parcel-scroll,.parcel-scroll-existing) { width:100%; max-width:100%; min-width:0; overflow-x:auto; overscroll-behavior-inline:contain; }
+  .archive-results :is(.parcel-scroll,.parcel-scroll-existing)::before {
+    content:"Tabloyu yatay kaydırın"; position:sticky; inset-inline-start:0;
+    display:block; padding:6px 8px; font-size:.8rem; line-height:1.4; color:var(--petrol);
+    background:var(--soft); border-bottom:1px solid var(--line);
+  }
+  .archive-page .archive-results table.parcel-cases { width:max-content; min-width:100%; max-width:none; table-layout:auto; }
+  .archive-page .archive-results .parcel-cases :is(th,td) { white-space:nowrap; overflow-wrap:normal; padding:8px 10px; }
+  .archive-results :is(.parcel-scroll,.parcel-scroll-existing):focus-visible { outline:2px solid var(--petrol); outline-offset:2px; }
+}
+@media (min-width: 801px) {
+  .archive-results .parcel-scroll { display:contents; }
+}

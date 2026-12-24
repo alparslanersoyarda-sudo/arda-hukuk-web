@@ -773,3 +773,117 @@ footer :is(a,button):focus-visible,.dark :is(a,button):focus-visible{outline-col
 }
 @media(max-width:680px){.archive-photo-header{grid-template-columns:minmax(0,1fr);gap:10px}.archive-photo-header img{max-width:360px}.home-page .home-hero-visual{max-height:none}.home-editorial-card .editorial-art{height:auto}.practice-photo{max-width:360px}}
 @media(prefers-reduced-motion:reduce){.reading-progress{display:none}}
+
+
+/* Inner-page readability: the archive hero has a light background in the
+   editorial design. Keep dark property heroes and all desktop geometry intact. */
+.archive-page .archive-hero .property-breadcrumb,
+.archive-page .archive-hero .property-breadcrumb a,
+.archive-page .archive-hero .contact-overview,
+.archive-page .archive-hero .contact-overview dt,
+.archive-page .archive-hero .archive-jump { color: var(--petrol); }
+.archive-page .archive-hero .archive-jump { border-color: var(--copper); }
+@media (max-width: 800px) {
+  /* The full office address stays in the HTML and on the contact page.
+     Keep the existing telephone link visible in the compact inner header. */
+  body:not(:has(main.home-page)) .topbar { padding: 0; }
+  body:not(:has(main.home-page)) .topbar .container {
+    display:flex; align-items:center; justify-content:center; gap:0 8px; flex-wrap:wrap;
+  }
+  body:not(:has(main.home-page)) .topbar .home-office-address:has(+ div a[href^="tel:"]) { display:none; }
+  body:not(:has(main.home-page)) .topbar a[href^="tel:"] {
+    display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:.18em;
+  }
+  body:not(:has(main.home-page)) header .nav { height:auto; min-height:64px; padding:5px 0; gap:6px; }
+  body:not(:has(main.home-page)) header .brand {
+    min-width:0; gap:6px; line-height:1.18; font-size:clamp(.82rem,3.4vw,1rem);
+    letter-spacing:0; overflow-wrap:normal; word-break:normal; hyphens:none;
+  }
+  body:not(:has(main.home-page)) header .brand > span:last-child { min-width:0; }
+  body:not(:has(main.home-page)) header .brand small { line-height:1.3; margin-top:3px; }
+  body:not(:has(main.home-page)) header .brand .mark { flex:0 0 36px; width:36px; height:36px; }
+  body:not(:has(main.home-page)) header .menu-toggle { min-width:44px; min-height:44px; padding-inline:6px; flex-shrink:0; }
+  body:not(:has(main.home-page)) header .language-switcher summary { min-width:44px; padding-inline:6px; }
+  body:not(:has(main.home-page)) header .menu { top:100%; }
+  body:not(:has(main.home-page)) header .menu a { display:flex; align-items:center; min-height:44px; }
+  /* Shorter introductions leave space for the existing archive filters. */
+  .archive-page .archive-hero { padding:16px 0 14px; }
+  .archive-page .archive-hero h1 { font-size:clamp(1.85rem,7vw,2.75rem); line-height:1.12; margin:6px 0 9px; }
+  .archive-page .archive-hero .property-breadcrumb { font-size:.8rem; margin-bottom:8px; line-height:1.45; }
+  .archive-page .archive-hero .property-intro { font-size:1rem; line-height:1.5; }
+  .archive-page .archive-heading { gap:3px 12px; }
+  .archive-page .archive-switch { font-size:.9rem; line-height:1.35; min-height:44px; }
+  .archive-page .archive-list { padding-block:16px 40px; }
+  .archive-page .publication-section-heading { gap:4px 10px; margin-bottom:8px; }
+  .archive-page .publication-section-heading > p { margin:0; }
+  .archive-page .publication-section-heading h2 { font-size:clamp(1.35rem,5.5vw,1.85rem); }
+  .archive-page .publication-filters { gap:8px; padding:10px; }
+  .archive-page .publication-filters input[type="search"] { font-size:16px; padding-block:9px; }
+  .archive-page .archive-photo-header {
+    grid-template-columns:minmax(0,1fr) minmax(80px,34%); margin-top:8px; gap:10px; align-items:center;
+  }
+  .archive-page .archive-photo-header img { width:100%; height:clamp(58px,20vw,105px); object-fit:cover; }
+  .archive-page .archive-photo-header .archive-photo-caption { font-size:.92rem; line-height:1.35; }
+  .archive-page .contact-hero .contact-overview a[href^="tel:"],
+  .archive-page .contact-hero .contact-overview-map { display:inline-flex; align-items:center; min-height:44px; }
+  /* Reading view: don't alter the article text, anchors or desktop typography. */
+  main:not(.home-page) .page-head { padding-block:20px; }
+  main:not(.home-page) .page-head h1 { font-size:clamp(1.75rem,6.7vw,2.65rem); line-height:1.14; margin-bottom:10px; overflow-wrap:break-word; }
+  main:not(.home-page) .page-head .lead { font-size:1rem; line-height:1.55; margin-block:8px 0; }
+  main:not(.home-page):has(> .page-head) > .page-head + section { padding-block:20px 40px; }
+  main:not(.home-page) article.content:not(:has(table)):not(:has(.table-wrap)) { padding:18px; }
+  main:not(.home-page) article.content { font-size:1rem; }
+  main:not(.home-page) article.content p { line-height:1.72; }
+  main:not(.home-page) article.content h2 { margin-top:1.25em; line-height:1.25; overflow-wrap:break-word; }
+  main:not(.home-page) .article-reading-toc summary { min-height:44px; }
+  /* Neutral, decorative phone sign; preserve the existing single accessible tel link. */
+  body:not(:has(main.home-page)) .mobile-contact-bar a[href^="tel:"] {
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    min-height:56px;padding:8px 12px;line-height:1.3;
+  }
+  body:not(:has(main.home-page)) .mobile-contact-bar a[href^="tel:"]::before {
+    content:"";display:block;flex:0 0 36px;width:36px;height:36px;
+    box-sizing:border-box;border-radius:50%;border:1px solid rgba(255,255,255,.28);
+    background:rgba(255,255,255,.10) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21.5%2016.4v3.2a1.9%201.9%200%200%201-2.1%201.9A18.4%2018.4%200%200%201%203%205.1%201.9%201.9%200%200%201%204.9%203h3.2a1.9%201.9%200%200%201%201.9%201.6l.5%203.1a1.9%201.9%200%200%201-.5%201.7l-1.4%201.4a14.4%2014.4%200%200%200%204.6%204.6l1.4-1.4a1.9%201.9%200%200%201%201.7-.5l3.1.5a1.9%201.9%200%200%201%202.1%202.4z%22%2F%3E%3Cpath%20d%3D%22M15%203a6%206%200%200%201%206%206M15%206a3%203%200%200%201%203%203%22%2F%3E%3C%2Fsvg%3E") no-repeat center / 22px 22px;
+  }
+  body:not(:has(main.home-page)) .mobile-contact-bar a[href^="tel:"]:focus-visible {
+    outline:2px solid white;outline-offset:-4px;
+  }
+  body:not(:has(main.home-page)) .mobile-contact-bar {padding-bottom:env(safe-area-inset-bottom,0px)}
+  body:not(:has(main.home-page)):has(.mobile-contact-bar) {
+    padding-bottom:calc(56px + env(safe-area-inset-bottom,0px));
+  }
+}
+@media (max-width: 360px) {
+  body:not(:has(main.home-page)) header .nav .brand { font-size:.82rem; }
+  body:not(:has(main.home-page)) header .nav .brand .mark { flex:0 0 32px; width:32px; height:32px; }
+  body:not(:has(main.home-page)) header .nav details.language-switcher { width:52px; min-width:0; }
+  body:not(:has(main.home-page)) header .nav .language-switcher summary { justify-content:center; gap:4px; padding-inline:5px; }
+  body:not(:has(main.home-page)) header .nav .language-globe { display:none; }
+}
+@media (scripting:none) and (max-width:800px) {
+  body:not(:has(main.home-page)) header .nav { flex-direction:column; align-items:stretch; }
+  body:not(:has(main.home-page)) header .nav:has(.language-switcher) { display:flex; }
+  body:not(:has(main.home-page)) header .nav .menu { position:static; display:flex; flex-wrap:wrap; }
+  body:not(:has(main.home-page)) header .nav .menu-toggle { display:none; }
+}
+/* Keep both archive navigation links reachable without spending two full
+   rows on narrow phones; allow the native-language text to wrap naturally. */
+@media (max-width: 420px) {
+  .archive-page .archive-heading:has(> .archive-switch + .archive-switch) {
+    grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+  }
+  .archive-page .archive-heading:has(> .archive-switch + .archive-switch) > div:first-child { grid-column:1/-1; }
+  .archive-page .archive-heading:has(> .archive-switch + .archive-switch) > .archive-switch {
+    width:100%; align-self:stretch; gap:4px; padding:6px 8px;
+    border:1px solid var(--line); border-radius:6px; background:var(--paper);
+    font-size:.82rem; text-align:start; min-height:44px; justify-content:space-between;
+    overflow-wrap:break-word;
+  }
+}
+@media (max-width:360px) {
+  .archive-page .archive-hero { padding-block:12px 10px; }
+  .archive-page .archive-hero h1 { font-size:1.75rem; }
+  .archive-page .archive-hero .property-intro { line-height:1.45; }
+  .archive-page .archive-list { padding-top:12px; }
+}

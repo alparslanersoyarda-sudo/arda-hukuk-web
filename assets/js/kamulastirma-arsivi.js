@@ -183,3 +183,46 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-archive-recent]').forEach(setupRecentNotices);
   document.querySelectorAll('[data-district-map]').forEach(setupDistrictMap);
 });
+
+
+// Keep the actual search form before the long map and recent-record lists on
+// phones. The original desktop order is restored on resize; records are never
+// duplicated and all controls remain in the same data-publications section.
+document.addEventListener('DOMContentLoaded', () => {
+  const map = document.querySelector('[data-district-map]');
+  const recent = document.querySelector('[data-archive-recent]');
+  const tools = document.querySelector('.archive-tools');
+  if (!map || !recent || !tools) return;
+  const narrow = matchMedia('(max-width: 800px)');
+  const mapSlot = document.createComment('district map position');
+  const recentSlot = document.createComment('recent records position');
+  map.before(mapSlot);
+  recent.before(recentSlot);
+  const panel = document.createElement('details');
+  panel.className = 'archive-mobile-supplement';
+  const summary = document.createElement('summary');
+  summary.textContent = 'İlçe haritası ve son eklenen ilanlar';
+  panel.append(summary);
+  function layoutArchive() {
+    if (narrow.matches && !panel.isConnected) {
+      tools.after(panel);
+      panel.append(map, recent);
+    } else if (!narrow.matches && panel.isConnected) {
+      mapSlot.after(map);
+      recentSlot.after(recent);
+      panel.remove();
+    }
+  }
+  function revealLinkedSupplement() {
+    if (!panel.isConnected || !location.hash) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && panel.contains(target)) {
+      panel.open = true;
+      requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+    }
+  }
+  narrow.addEventListener('change', () => { layoutArchive(); revealLinkedSupplement(); });
+  window.addEventListener('hashchange', revealLinkedSupplement);
+  layoutArchive();
+  revealLinkedSupplement();
+});
