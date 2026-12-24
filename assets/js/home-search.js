@@ -2,7 +2,7 @@
   const form = document.querySelector('[data-home-search]');
   if (!form) return;
 
-  const tools = form.closest('.home-tools');
+  const tools = form.closest('.home-hero-layout');
   const input = form.elements.namedItem('query');
   const status = tools.querySelector('[role="status"]');
   const suggestionsHeading = tools.querySelector('.home-search-suggestions');

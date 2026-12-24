@@ -42,3 +42,29 @@ jobs:
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
       - run: python3 .github/scripts/arda_web_browser_test.py
+  mobile-home-pilot:
+    if: github.event_name == 'pull_request' && github.head_ref == 'arda-mobile-home-pilot-20261224'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0 pillow
+      - run: python -m playwright install --with-deps chromium
+      - run: node --check assets/js/home-mobile-pilot.js && node --check assets/js/home-search.js
+      - name: Compare baseline and candidate at four viewport widths
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/arda-baseline" "$BASE_SHA"
+          python .github/scripts/arda_web_mobile_homepage_test.py --before "$RUNNER_TEMP/arda-baseline" --after "$GITHUB_WORKSPACE" --report "$RUNNER_TEMP/mobile-home-pilot/report.json" --screenshots "$RUNNER_TEMP/mobile-home-pilot/screenshots" --require-search-improvement --desktop-max-changed-pixels 64
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arda-mobile-home-pilot
+          path: ${{ runner.temp }}/mobile-home-pilot/
+          if-no-files-found: ignore
