@@ -19,6 +19,38 @@ document.addEventListener('DOMContentLoaded', () => {
   const button = document.querySelector('.menu-toggle');
   const menu = document.querySelector('#ana-menu');
   const languageMenu = setupLanguageMenu();
+  // Limit open mobile popovers to the visible screen, including a fixed
+  // contact bar and a reduced visual viewport (rotation/onscreen keyboard).
+  const mobileNavigation = matchMedia('(max-width: 960px)');
+  const languageChoices = languageMenu?.querySelector('.language-choices');
+  const constrainMobilePopovers = () => {
+    const popovers = [menu, languageChoices];
+    if (!mobileNavigation.matches) {
+      for (const popover of popovers) {
+        if (!popover) continue;
+        for (const property of ['max-height', 'overflow-y', 'overscroll-behavior-y'])
+          popover.style.removeProperty(property);
+      }
+      return;
+    }
+    const viewport = window.visualViewport;
+    let bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+    const contactBar = document.querySelector('.mobile-contact-bar');
+    if (contactBar?.getClientRects().length)
+      bottom = Math.min(bottom, contactBar.getBoundingClientRect().top);
+    for (const popover of popovers) {
+      if (!popover?.getClientRects().length) continue;
+      const top = popover.getBoundingClientRect().top;
+      popover.style.maxHeight = `${Math.max(44, Math.floor(bottom - top - 8))}px`;
+      popover.style.overflowY = 'auto';
+      popover.style.overscrollBehaviorY = 'contain';
+    }
+  };
+  window.addEventListener('resize', constrainMobilePopovers, { passive: true });
+  window.addEventListener('scroll', constrainMobilePopovers, { passive: true });
+  window.visualViewport?.addEventListener('resize', constrainMobilePopovers, { passive: true });
+  window.visualViewport?.addEventListener('scroll', constrainMobilePopovers, { passive: true });
+  languageMenu?.addEventListener('toggle', constrainMobilePopovers);
   if (button && menu) {
     const closeMenu = () => {
       menu.classList.remove('open');
@@ -27,9 +59,15 @@ document.addEventListener('DOMContentLoaded', () => {
     button.addEventListener('click', () => {
       if (languageMenu) languageMenu.open = false;
       button.setAttribute('aria-expanded', String(menu.classList.toggle('open')));
+      constrainMobilePopovers();
     });
     languageMenu?.addEventListener('toggle', () => {
       if (languageMenu.open) closeMenu();
+      constrainMobilePopovers();
+    });
+    document.addEventListener('click', event => {
+      if (mobileNavigation.matches && menu.classList.contains('open')
+          && !button.contains(event.target) && !menu.contains(event.target)) closeMenu();
     });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && button.offsetWidth && menu.classList.contains('open')) {
@@ -60,6 +98,10 @@ function setupLanguageMenu() {
   ]) {
     const part = document.createElement('span');
     part.className = className;
+    if (className === 'language-code' || className === 'language-name') {
+      part.setAttribute('translate', 'no');
+      part.classList.add('notranslate');
+    }
     part.textContent = value;
     part.setAttribute('aria-hidden', 'true');
     summary.append(part);
@@ -68,6 +110,10 @@ function setupLanguageMenu() {
   const choices = document.createElement('div');
   choices.className = 'language-choices';
   choices.append(...switcher.children);
+  for (const choice of choices.querySelectorAll('a[hreflang]')) {
+    choice.setAttribute('translate', 'no');
+    choice.classList.add('notranslate');
+  }
   details.append(summary, choices);
   switcher.replaceWith(details);
 
