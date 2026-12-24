@@ -312,6 +312,113 @@ def run_browser(browser,root, screenshot_dir=None, require_phone_visual=False):
             print("PASS no-JS",root.name,lang,flush=True)
     return entries
 
+def check_compact_navigation(browser,root,screenshot_dir=None):
+    """Targeted narrow and short viewport regression checks (candidate only)."""
+    results=[]
+    with serve(root) as base:
+        for width,height in [(320,640),(360,740),(390,844),(430,932),(740,360),(667,375)]:
+            for lang in LANGS:
+                context=browser.new_context(viewport={"width":width,"height":height},device_scale_factor=1)
+                context.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base.split(root.name)[0]) else r.abort())
+                page=context.new_page()
+                errors=[]
+                page.on("pageerror",lambda error:errors.append(str(error)))
+                try:
+                    response=page.goto(base+rel(lang),wait_until="networkidle")
+                    assert response and response.ok
+                    page.evaluate("document.fonts.ready.then(()=>true)")
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),(lang,width,"horizontal overflow")
+                    brand=page.locator(".brand > span:last-child")
+                    assert brand.is_visible()
+                    words=brand.evaluate(r"""el=>{
+                      const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),splits=[],overflow=[];
+                      const box=el.getBoundingClientRect();
+                      while(walker.nextNode()){
+                        const n=walker.currentNode;
+                        for(const m of n.textContent.matchAll(/\S+/gu)){
+                          const range=document.createRange();
+                          range.setStart(n,m.index);range.setEnd(n,m.index+m[0].length);
+                          const rs=[...range.getClientRects()];
+                          if(new Set(rs.map(r=>Math.round(r.top))).size>1)splits.push(m[0]);
+                          if(rs.some(r=>r.left<box.left-1||r.right>box.right+1))overflow.push(m[0]);
+                        }
+                      }
+                      return {splits,overflow};
+                    }""")
+                    if width<=390:
+                        assert words=={"splits":[],"overflow":[]},(lang,width,"brand word split/overflow",words)
+                    code=page.locator(".language-code")
+                    assert code.text_content()==lang.upper()
+                    assert code.get_attribute("translate")=="no" and "notranslate" in code.get_attribute("class").split()
+                    button=page.locator(".menu-toggle")
+                    summary=page.locator(".language-switcher summary")
+                    for control in (button,summary):
+                        b=control.bounding_box()
+                        assert b and b["width"]>=44 and b["height"]>=44,(lang,width,"small touch target",b)
+                    top=get_box(page,"header")
+                    bar=get_box(page,".mobile-contact-bar")
+                    search=get_box(page,"#home-search-query")
+                    docs=get_box(page,".document-picker > summary")
+                    if width<=430:
+                        assert bar and search["y"]+search["height"]<=bar["y"],(lang,width,"search under fixed bar")
+                        assert docs["y"]+docs["height"]<=bar["y"]+1,(lang,width,"quick document link below fixed bar",docs,bar)
+                    if screenshot_dir:
+                        screenshot_dir.mkdir(parents=True,exist_ok=True)
+                        page.screenshot(path=str(screenshot_dir/f"{lang}-{width}x{height}.png"),animations="disabled",caret="hide")
+                    def verify_popover(popover):
+                        bound=popover.bounding_box()
+                        available=page.evaluate("""() => {
+                          const bar=document.querySelector('.mobile-contact-bar');
+                          return Math.min(innerHeight,bar?.getClientRects().length?bar.getBoundingClientRect().top:innerHeight);
+                        }""")
+                        assert bound and bound["y"]>=0 and bound["y"]+bound["height"]<=available-6,(lang,width,"popover hidden under fixed bar",bound,available)
+                        size=popover.evaluate("e=>({client:e.clientHeight,scroll:e.scrollHeight,overflow:getComputedStyle(e).overflowY})")
+                        assert size["overflow"]=="auto",(lang,width,"non-scrollable popover")
+                        last=popover.locator("a").last
+                        last.scroll_into_view_if_needed()
+                        last_box=last.bounding_box()
+                        visible=popover.bounding_box()
+                        assert last_box and last_box["y"]+last_box["height"]<=visible["y"]+visible["height"]+1,(lang,width,"last link is not reachable")
+                        return size
+                    button.click()
+                    assert button.get_attribute("aria-expanded")=="true"
+                    menu=page.locator("#ana-menu")
+                    menu_size=verify_popover(menu)
+                    assert menu.locator("a").count()>=7
+                    page.keyboard.press("Escape")
+                    assert button.get_attribute("aria-expanded")=="false"
+                    assert button.evaluate("e=>e===document.activeElement")
+                    summary.click()
+                    choices=page.locator(".language-choices")
+                    assert choices.locator("a[hreflang]").count()==5
+                    assert choices.locator("a[hreflang][translate=no]").count()==5
+                    assert choices.locator("a[aria-current=true]").get_attribute("hreflang")==lang
+                    page.wait_for_function("document.querySelector('.language-choices').style.overflowY==='auto'")
+                    lang_size=verify_popover(choices)
+                    page.keyboard.press("Escape")
+                    assert not page.locator("details.language-switcher").evaluate("e=>e.open")
+                    assert summary.evaluate("e=>e===document.activeElement")
+                    if width<=430:
+                        # Opening a popover then reducing visual space via a resized viewport.
+                        button.click()
+                        page.set_viewport_size({"width":width,"height":360})
+                        page.wait_for_timeout(80)
+                        verify_popover(menu)
+                        page.keyboard.press("Escape")
+                        page.set_viewport_size({"width":width,"height":height})
+                        # Search can still take focus and accept keystrokes.
+                        page.locator("#home-search-query").focus()
+                        assert page.locator("#home-search-query").evaluate("e=>e===document.activeElement")
+                        page.keyboard.type("2026")
+                        assert page.locator("#home-search-query").input_value()=="2026"
+                    assert not errors,(lang,width,errors)
+                    results.append({"locale":lang,"width":width,"height":height,"header":top,"search":search,"documents":docs,"bar":bar,"brand_words":words,"menu":menu_size,"language":lang_size})
+                    print("PASS compact navigation",lang,width,height,flush=True)
+                finally:
+                    context.close()
+    return results
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--before",required=True,type=pathlib.Path)
@@ -322,6 +429,7 @@ def main():
     ap.add_argument("--chromium",default=None,help="Use bundled Playwright Chromium by default; optional explicit executable path")
     ap.add_argument("--require-search-improvement",action="store_true")
     ap.add_argument("--require-phone-visual",action="store_true")
+    ap.add_argument("--require-compact-navigation",action="store_true")
     ap.add_argument("--require-desktop-pixel-identical",action="store_true",help="Requires --screenshots")
     ap.add_argument("--desktop-max-changed-pixels",type=int,default=None,help="Explicit tiny visual raster tolerance, per frame; requires exact desktop geometry and screenshots")
     args=ap.parse_args()
@@ -336,6 +444,7 @@ def main():
         browser=p.chromium.launch(executable_path=args.chromium,args=["--no-sandbox"])
         b=run_browser(browser,before,args.screenshots/"before" if args.screenshots else None)
         a=run_browser(browser,after,args.screenshots/"after" if args.screenshots else None,require_phone_visual=args.require_phone_visual)
+        compact=check_compact_navigation(browser,after,args.screenshots/"compact" if args.screenshots else None) if args.require_compact_navigation else []
         browser.close()
     comp=[]
     for old,new in zip(b,a):
@@ -376,9 +485,13 @@ def main():
                     assert old["geometry"][key][coord]==new["geometry"][key][coord],("desktop changed",row["locale"],key,coord,old["geometry"][key],new["geometry"][key])
         if args.require_search_improvement and old["width"]<=430:
             assert row["search_delta_y"] < -1,("search did not move earlier",row)
+        if args.require_compact_navigation and old["width"]==320:
+            assert row["search_delta_y"]<=-15,("320px search did not move up",row)
+        if args.require_compact_navigation and 320<old["width"]<=430:
+            assert row["search_delta_y"]<=2,("search moved down",row)
         comp.append(row)
     result={"scope":"local synthetic Chromium, no device keyboard/Google indexing/remote map assurance","fully_materialized_site":not args.allow_incomplete_fixture,"seo_invariants":True,
-            "before_static":before_source,"after_static":after_source,"before":b,"after":a,"comparison":comp}
+            "before_static":before_source,"after_static":after_source,"before":b,"after":a,"comparison":comp,"compact_navigation":compact}
     if args.report:
         args.report.parent.mkdir(parents=True,exist_ok=True)
         args.report.write_text(json.dumps(result,ensure_ascii=False,indent=2))
