@@ -43,7 +43,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python3 .github/scripts/arda_web_browser_test.py
   mobile-home-pilot:
-    if: github.event_name == 'pull_request' && (github.head_ref == 'arda-mobile-home-pilot-20261224' || github.head_ref == 'arda-mobile-home-contact-20261224')
+    if: github.event_name == 'pull_request' && (github.head_ref == 'arda-mobile-home-pilot-20261224' || github.head_ref == 'arda-mobile-home-contact-20261224' || github.head_ref == 'arda-mobile-nav-20261224')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -61,12 +61,14 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           git worktree add --detach "$RUNNER_TEMP/arda-baseline" "$BASE_SHA"
-          if [ "$GITHUB_HEAD_REF" = "arda-mobile-home-contact-20261224" ]; then
+          if [ "$GITHUB_HEAD_REF" = "arda-mobile-nav-20261224" ]; then
+            EXTRA='--require-phone-visual --require-compact-navigation'
+          elif [ "$GITHUB_HEAD_REF" = "arda-mobile-home-contact-20261224" ]; then
             EXTRA=--require-phone-visual
           else
             EXTRA=--require-search-improvement
           fi
-          python .github/scripts/arda_web_mobile_homepage_test.py --before "$RUNNER_TEMP/arda-baseline" --after "$GITHUB_WORKSPACE" --report "$RUNNER_TEMP/mobile-home-pilot/report.json" --screenshots "$RUNNER_TEMP/mobile-home-pilot/screenshots" "$EXTRA" --desktop-max-changed-pixels 64
+          python .github/scripts/arda_web_mobile_homepage_test.py --before "$RUNNER_TEMP/arda-baseline" --after "$GITHUB_WORKSPACE" --report "$RUNNER_TEMP/mobile-home-pilot/report.json" --screenshots "$RUNNER_TEMP/mobile-home-pilot/screenshots" $EXTRA --desktop-max-changed-pixels 64
       - uses: actions/upload-artifact@v4
         if: always()
         with:
