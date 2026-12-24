@@ -153,7 +153,7 @@ def measure_page(page):
         "document_shortcut":"[data-document-picker-shortcut]"
     }.items()}
 
-def run_browser(browser,root, screenshot_dir=None):
+def run_browser(browser,root, screenshot_dir=None, require_phone_visual=False):
     entries=[]
     with serve(root) as base:
         for width,height in VIEWPORTS:
@@ -200,6 +200,13 @@ def run_browser(browser,root, screenshot_dir=None):
                         assert bar is not None,(lang,width,"mobile contact bar missing")
                         assert 0 <= bar["y"] <=height and bar["y"]+bar["height"]<=height+2,(lang,width,"contact bar out of viewport")
                         assert page.locator(".mobile-contact-bar a[href='tel:+905333899193']").count()==1
+                        if require_phone_visual:
+                            contact_link=page.locator(".mobile-contact-bar a[href='tel:+905333899193']")
+                            contact_box=contact_link.bounding_box()
+                            assert contact_box and contact_box["width"]>=44 and contact_box["height"]>=44,(lang,width,"small phone target")
+                            icon=contact_link.evaluate("""async el=>{const s=getComputedStyle(el,'::before');const u=s.backgroundImage.slice(4,-1).replace(/^["']|["']$/g,'');const image=new Image();image.src=u;let decoded=false;try{await image.decode();decoded=true}catch(e){}return {width:parseFloat(s.width),height:parseFloat(s.height),backgroundImage:s.backgroundImage.startsWith('url(')&&u.startsWith('data:image/svg+xml,'),decoded:decoded,text:el.textContent.trim()}}""")
+                            assert icon["backgroundImage"] and icon["decoded"] and icon["width"]>=32 and icon["height"]>=32 and icon["text"],(lang,width,"phone icon missing or unreadable",icon)
+                            entry["phone_visual"]=icon
                         assert page.evaluate("parseFloat(getComputedStyle(document.body).paddingBottom)")>=bar["height"]-2,(lang,width,"bar not reserved in layout")
                         if screenshot_dir:
                             screenshot_dir.mkdir(parents=True,exist_ok=True)
@@ -314,6 +321,7 @@ def main():
     ap.add_argument("--allow-incomplete-fixture",action="store_true")
     ap.add_argument("--chromium",default=None,help="Use bundled Playwright Chromium by default; optional explicit executable path")
     ap.add_argument("--require-search-improvement",action="store_true")
+    ap.add_argument("--require-phone-visual",action="store_true")
     ap.add_argument("--require-desktop-pixel-identical",action="store_true",help="Requires --screenshots")
     ap.add_argument("--desktop-max-changed-pixels",type=int,default=None,help="Explicit tiny visual raster tolerance, per frame; requires exact desktop geometry and screenshots")
     args=ap.parse_args()
@@ -327,7 +335,7 @@ def main():
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=args.chromium,args=["--no-sandbox"])
         b=run_browser(browser,before,args.screenshots/"before" if args.screenshots else None)
-        a=run_browser(browser,after,args.screenshots/"after" if args.screenshots else None)
+        a=run_browser(browser,after,args.screenshots/"after" if args.screenshots else None,require_phone_visual=args.require_phone_visual)
         browser.close()
     comp=[]
     for old,new in zip(b,a):
