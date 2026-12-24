@@ -98,6 +98,95 @@ try:
                         assert page.evaluate("document.activeElement !== document.body"), "Keyboard focus: " + url
                 context.close()
                 print(f"PASS 21 December article releases {width}px JS={javascript_enabled}")
+        # Inner-page mobile regression: actual narrow touch viewport, all languages.
+        ctx = browser.new_context(viewport={"width": 320, "height": 640}, is_mobile=True, has_touch=True)
+        page = ctx.new_page()
+        page.on("pageerror", lambda error: failures.append(str(error)))
+        for locale in ("", "en/", "ru/", "bg/", "el/"):
+            for path in ("makaleler.html", "dava-rehberleri.html", "calisma-alanlari.html", "bilgi-bankasi.html", "iletisim.html"):
+                url = base + locale + path
+                assert page.goto(url, wait_until="load").ok, url
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), url
+                assert page.locator(".topbar a[href^='tel:']").is_visible(), url
+                assert page.locator("header").bounding_box()["height"] <= 115, url
+                assert page.locator(".brand").evaluate("""e => {
+                    const box = e.closest('header').getBoundingClientRect();
+                    const r = e.getBoundingClientRect();
+                    return r.top >= box.top - 1 && r.bottom <= box.bottom + 1;
+                }"""), url
+                assert page.locator(".language-switcher summary").bounding_box()["height"] >= 44, url
+                assert page.locator(".menu-toggle").bounding_box()["height"] >= 44, url
+                # Check measured foreground/background contrast, not just color tokens.
+                assert page.evaluate(r"""() => {
+                    const lum = s => {
+                      const rgb = s.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>v/255)
+                        .map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+                      return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+                    };
+                    const light = document.querySelector('.archive-hero');
+                    const bg = lum(getComputedStyle(light).backgroundColor);
+                    return [...light.querySelectorAll('.property-breadcrumb, .property-breadcrumb a, .contact-overview dt, .contact-overview dd, .contact-overview a')]
+                      .every(e=>{const f=lum(getComputedStyle(e).color);return (Math.max(f,bg)+.05)/(Math.min(f,bg)+.05)>=4.5;});
+                }"""), url
+                if path == "iletisim.html":
+                    assert page.locator("main .contact-overview a[href^='tel:']").bounding_box()["height"] >= 44, url
+                else:
+                    query = page.locator("main form input[name=query]").first
+                    r = query.bounding_box()
+                    bar = page.locator(".mobile-contact-bar")
+                    limit = bar.bounding_box()["y"] if bar.is_visible() else 640
+                    assert r and r["y"] + r["height"] <= limit + 2, (url, r, limit)
+                    query.fill("zzzzzzzz_no_match_9482")
+                    section = page.locator("[data-publications]").first
+                    assert section.locator("[data-publication-empty]").is_visible(), url
+                    section.locator("button[type=reset]").click()
+                    section.locator("[data-publication]:visible").first.wait_for(state="visible")
+                    assert section.locator("[data-publication]:visible").count() > 0, url
+                    if bar.is_visible():
+                        assert bar.locator("a[href^='tel:']").evaluate("e=>getComputedStyle(e,'::before').backgroundImage.includes('data:image/svg+xml')"), url
+        archive = base + "dava-rehberleri/tekirdag-kamulastirma-ilanlari.html"
+        assert page.goto(archive, wait_until="load").ok
+        assert page.locator(".archive-mobile-supplement").count() == 1
+        assert not page.locator(".archive-mobile-supplement").evaluate("e=>e.open")
+        jump = page.locator(".archive-jump")
+        assert jump.bounding_box()["y"] < 640
+        jump.click()
+        assert page.locator("#ilan-ara").bounding_box()["y"] < 640
+        page.locator("#ilan-parsel").fill("875/6")
+        assert page.locator(".archive-results [data-publication]:visible").count() > 0
+        page.locator(".archive-tools button[type=reset]").click()
+        page.locator(".archive-mobile-supplement > summary").click()
+        assert page.locator("[data-district-map]").is_visible()
+        assert page.locator("[data-archive-recent]").is_visible()
+        for wrap in page.locator(".parcel-scroll, .parcel-scroll-existing").all():
+            wrap.locator("xpath=ancestor::details[1]").evaluate("e=>e.open=true")
+            assert wrap.evaluate("""e => {
+                const t=e.querySelector('table');
+                return getComputedStyle(e).overflowX==='auto' &&
+                    [...t.querySelectorAll('th,td')].every(c=>getComputedStyle(c).whiteSpace==='nowrap');
+            }""")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+        page.goto(archive + "#ilce-haritasi", wait_until="load")
+        assert page.locator(".archive-mobile-supplement").evaluate("e=>e.open")
+        # Responsive rotation/desktop restores original map order.
+        page.set_viewport_size({"width":1440,"height":900})
+        page.wait_for_function("!document.querySelector('.archive-mobile-supplement')")
+        assert page.locator(".archive-layout").evaluate("e=>e.previousElementSibling.matches('[data-archive-recent]')")
+        ctx.close()
+        # With scripting disabled, original links, article data, and native tables remain usable.
+        ctx = browser.new_context(viewport={"width":320,"height":640}, java_script_enabled=False)
+        page = ctx.new_page()
+        for locale in ("", "en/", "ru/", "bg/", "el/"):
+            url = base + locale + "iletisim.html"
+            assert page.goto(url, wait_until="load").ok
+            assert page.locator("#ana-menu").is_visible()
+            assert page.locator(".language-switcher a").count() == 5
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+        assert page.goto(archive, wait_until="load").ok
+        assert page.locator("table.parcel-cases").count() == 8
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+        ctx.close()
+        print("PASS inner pages: 25 touch-screen visits, archive search/table/map, desktop resize, 6 no-script visits")
         browser.close()
     assert not failures, failures
 finally:
