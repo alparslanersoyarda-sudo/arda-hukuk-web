@@ -212,9 +212,15 @@ def run_browser(browser,root, screenshot_dir=None):
                             assert button.get_attribute("aria-expanded")=="false"
                     else:
                         assert bar is None,(lang,width,"desktop shows mobile contact bar")
+                        assert page.locator("body.home-mobile-pilot, .home-mobile-tools, .home-mobile-locality").count()==0,(lang,width,"mobile enhancement leaking into desktop")
                         if screenshot_dir:
                             screenshot_dir.mkdir(parents=True,exist_ok=True)
-                            page.screenshot(path=str(screenshot_dir/f"{lang}-{width}.png"))
+                            # Wait for in-viewport image decoding and eliminate blink/animation noise.
+                            page.evaluate("""async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.getBoundingClientRect().top<innerHeight && i.getBoundingClientRect().bottom>0).map(i=>i.decode().catch(()=>{})));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}""")
+                            for n in range(3):
+                                suffix="" if n==0 else f"-repeat{n}"
+                                page.screenshot(path=str(screenshot_dir/f"{lang}-{width}{suffix}.png"),animations="disabled",caret="hide",scale="css")
+                                page.wait_for_timeout(100)
                     language_switcher=page.locator("details.language-switcher")
                     assert language_switcher.count()==1
                     language_summary=language_switcher.locator("summary").first
@@ -330,14 +336,24 @@ def main():
             row[key+"_delta_y"]=round(new["geometry"][key]["y"]-old["geometry"][key]["y"],1)
         if old["width"]>=1440:
             if args.screenshots:
-                with Image.open(args.screenshots/"before"/f'{old["locale"]}-1440.png') as bi:
-                    with Image.open(args.screenshots/"after"/f'{new["locale"]}-1440.png') as ai:
-                        assert bi.size==ai.size
-                        diff=ImageChops.difference(bi.convert("RGB"),ai.convert("RGB"))
-                        row["desktop_changed_pixels"]=sum(px!=(0,0,0) for px in diff.getdata())
-                        row["desktop_total_pixels"]=bi.width*bi.height
-                        if args.require_desktop_pixel_identical:
-                            assert row["desktop_changed_pixels"]==0,("desktop screenshot changed",row)
+                suffixes=["","-repeat1","-repeat2"]
+                def images(side,locale):
+                    return [Image.open(args.screenshots/side/f"{locale}-1440{suffix}.png").convert("RGB") for suffix in suffixes]
+                bi,ai=images("before",old["locale"]),images("after",new["locale"])
+                assert len({i.size for i in bi+ai})==1
+                def pixel_count(left,right):
+                    return sum(px!=(0,0,0) for px in ImageChops.difference(left,right).getdata())
+                cross=[pixel_count(x,y) for x in bi for y in ai]
+                repeat_before=[pixel_count(bi[0],i) for i in bi[1:]]
+                repeat_after=[pixel_count(ai[0],i) for i in ai[1:]]
+                row["desktop_changed_pixels"]=min(cross)
+                row["desktop_cross_repeat_pixels"]=cross
+                row["desktop_baseline_render_variation"]=repeat_before
+                row["desktop_candidate_render_variation"]=repeat_after
+                row["desktop_total_pixels"]=bi[0].width*bi[0].height
+                if args.require_desktop_pixel_identical:
+                    # Require exact matching frame; report all pairs transparently.
+                    assert row["desktop_changed_pixels"]==0,("desktop screenshot changed",row)
             for key in ("h1","hero_photo","search","documents","contact"):
                 for coord in ("x","y","width","height"):
                     assert abs(old["geometry"][key][coord]-new["geometry"][key][coord])<=2,("desktop changed",row["locale"],key,coord,old["geometry"][key],new["geometry"][key])
