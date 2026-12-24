@@ -24,6 +24,20 @@ try:
                     assert page.locator("h1").count() == 1, url
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), "Horizontal overflow: " + url
                     assert page.locator("main").count() == 1, url
+                    if not path:
+                        # The mobile home contact link retains the visible name and existing tel target.
+                        labels = {"": "Büroyu ara", "en/": "Call the office", "ru/": "Позвонить в бюро", "bg/": "Обадете се", "el/": "Καλέστε"}
+                        bar = page.locator(".mobile-contact-bar")
+                        icon = bar.locator(".mobile-phone-icon")
+                        assert icon.count() == 1 and icon.get_attribute("aria-hidden") == "true", url
+                        assert bar.locator("a").get_attribute("href") == "tel:+905333899193", url
+                        if width == 390:
+                            assert icon.is_visible() and bar.get_by_role("link", name=labels[lang], exact=True).count() == 1, url
+                            ib, lb = icon.bounding_box(), bar.locator("a").bounding_box()
+                            assert ib and lb and ib["width"] > 0 and lb["height"] >= 44, url
+                            assert lb["x"] <= ib["x"] and ib["x"] + ib["width"] <= lb["x"] + lb["width"], url
+                        else:
+                            assert not bar.is_visible() and not icon.is_visible(), url
                     if path:
                         for section in page.locator("[data-publications]").all():
                             form = section.locator("[data-publication-filters]")
