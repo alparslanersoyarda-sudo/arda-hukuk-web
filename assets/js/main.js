@@ -172,7 +172,10 @@ function setupPublications(section) {
   const cards = Array.from(section.querySelectorAll('[data-publication]'), card => ({
     card,
     topics: (card.dataset.topic || '').split('|'),
-    caseNumbers: card.dataset.caseNumbers?.split(' ') ?? [],
+    caseNumbers: [
+      ...(card.dataset.caseNumbers?.split(' ') ?? []),
+      ...(parcel ? Array.from(card.querySelectorAll('[data-case]'), item => normalizeCaseNumber(item.textContent)) : []),
+    ],
     years: card.dataset.years?.split(' ') ?? [],
     parcels: parcel ? Array.from(card.querySelectorAll('[data-parcel]'), item => normalizeParcel(item.textContent)) : [],
     text: searchText((card.dataset.searchName ?? card.textContent) + ' ' + (card.dataset.keywords || ''))
@@ -180,21 +183,24 @@ function setupPublications(section) {
 
   function update() {
     const general = query.value.trim();
-    const parcelQuery = parcel && /^(?:\d+\s*\/\s*\d+|TH\s*\d+)$/i.test(general);
-    const terms = parcelQuery ? [] : searchText(general).split(/\s+/).filter(Boolean);
+    const reference = parcel && /^(?:(?<number>\d+\s*\/\s*\d+)(?<caseSuffix>\s*(?:esas|e\.?))?|(?<temporaryParcel>TH\s*\d+))$/i.exec(general)?.groups;
+    const terms = reference ? [] : searchText(general).split(/\s+/).filter(Boolean);
     const blockNumber = block?.value.trim() || '';
     const parcelNumber = normalizeParcel(parcel?.value || '');
-    const exactParcel = parcelQuery ? normalizeParcel(general) : '';
+    const generalParcel = reference && !reference.caseSuffix ? normalizeParcel(reference.number || reference.temporaryParcel) : '';
+    const generalCase = reference?.number ? normalizeCaseNumber(reference.number) : '';
     const exactCase = normalizeCaseNumber(caseNumber?.value || '');
     let visible = 0;
     for (const { card, topics, caseNumbers, years, parcels, text } of cards) {
+      const matchesReference = (generalParcel && parcels.includes(generalParcel))
+        || (generalCase && caseNumbers.includes(generalCase));
       card.hidden = !terms.every(term => text.includes(term))
         || Boolean(topic?.value && !topics.includes(topic.value))
         || Boolean(kind?.value && card.dataset.kind !== kind.value)
         || !matchesParcel(parcels, blockNumber, parcelNumber)
         || Boolean(exactCase && !caseNumbers.includes(exactCase))
         || Boolean(year?.value && !years.includes(year.value))
-        || Boolean(exactParcel && !parcels.includes(exactParcel));
+        || Boolean(reference && !matchesReference);
       if (!card.hidden) visible++;
     }
     const unit = count.getAttribute(`data-count-${plural.select(visible)}`) || count.dataset.publicationCount || 'yayın';

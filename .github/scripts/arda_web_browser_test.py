@@ -169,6 +169,24 @@ try:
             page.on("pageerror", lambda error: failures.append(str(error)))
             assert page.goto(archive, wait_until="domcontentloaded").ok
             form = page.locator(".archive-tools form")
+            query = form.locator("[name=query]")
+            cases = {
+                "2026/381": ["ertugrul-belediye-2026-381"],
+                "2026 / 381 E.": ["ertugrul-belediye-2026-381"],
+                "2025/396": ["teias-2025-396"],
+                "2025/731 Esas": ["tatarli-102-94-2025-731"],
+                "11349": ["teias-11349-nusratli"],
+                "875/6": ["cumhuriyet-karayollari"],
+                "875/60": [],
+                "875/6 E.": [],
+                "TH 7": ["cerkezkoy-fevzipasa-th7"],
+            }
+            for search, expected in cases.items():
+                query.fill(search)
+                assert page.locator(".archive-results article:visible").evaluate_all(
+                    "cards => cards.map(card => card.id)"
+                ) == expected, search
+            query.fill("")
             district = form.locator("[name=topic]")
             parcel = form.locator("[name=parcel]")
             visible = page.locator(".archive-results article:visible")
