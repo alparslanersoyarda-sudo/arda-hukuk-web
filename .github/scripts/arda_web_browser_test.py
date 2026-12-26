@@ -214,6 +214,33 @@ try:
             assert page.locator("#cumhuriyet-karayollari").is_visible()
             context.close()
             print(f"PASS archive jump preserves filters and shared links {width}px")
+        # The same company has two separate files, even under its full legal name.
+        for width, height in ((390, 844), (1440, 900)):
+            context = browser.new_context(
+                viewport={"width": width, "height": height},
+                is_mobile=width < 600,
+                has_touch=width < 600,
+            )
+            page = context.new_page()
+            page.on("pageerror", lambda error: failures.append(str(error)))
+            concordat = base + "dava-rehberleri/tekirdag-konkordato-ilanlari.html"
+            assert page.goto(concordat, wait_until="domcontentloaded").ok
+            company = page.locator("#sirket-adi")
+            case = page.locator("#esas-no")
+            cards = page.locator("article[data-publication]:visible")
+            for name in ("Beşel Basım", "Beşel Basım Sanayi ve Ticaret A.Ş.", "Beşel Basım Sanayi ve Ticaret Anonim Şirketi"):
+                company.fill(name)
+                assert cards.evaluate_all("cards => cards.map(card => card.dataset.caseNumbers)") == [
+                    "2026/751", "2025/159"
+                ], name
+            for number, expected in (("2026/751", ["2026/751"]), ("2025 / 159 E.", ["2025/159"]), ("2025/1599", [])):
+                case.fill(number)
+                assert cards.evaluate_all("cards => cards.map(card => card.dataset.caseNumbers)") == expected, number
+            company.fill("")
+            case.fill("2025/159")
+            assert cards.count() == 1 and "2025/159" in cards.first.inner_text()
+            context.close()
+            print(f"PASS separate Beşel Basım files and full-company-name search {width}px")
         # Inner-page mobile regression: actual narrow touch viewport, all languages.
         ctx = browser.new_context(viewport={"width": 320, "height": 640}, is_mobile=True, has_touch=True)
         page = ctx.new_page()
