@@ -60,6 +60,7 @@ def expected_feed():
                      ("language", "tr")):
         ET.SubElement(channel, key).text = val
     ET.SubElement(channel, f"{{{ATOM}}}link", href=BASE+"rss.xml", rel="self", type="application/rss+xml")
+    ET.SubElement(channel, f"{{{ATOM}}}link", href="https://pubsubhubbub.appspot.com/", rel="hub")
     for url, title, description, topic, kind, modified in rows:
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "title").text = title
