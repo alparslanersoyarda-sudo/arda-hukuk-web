@@ -82,7 +82,7 @@ def check_rss(write=False):
         path = ROOT / "rss.xml"
         if write:
             ET.indent(expected, space="  ")
-            ET.ElementTree(expected).write(path, encoding="utf-8", xml_declaration=True)
+            path.write_bytes(ET.tostring(expected, encoding="utf-8", xml_declaration=True))
         actual = ET.parse(path).getroot()
         if signature(actual) != signature(expected):
             return ["rss.xml differs from the current archive; run arda_web_rss.py --write"]
