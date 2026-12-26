@@ -75,6 +75,52 @@ try:
                             assert toggle.get_attribute("aria-expanded") == "false", url
                 print(f"PASS {lang or 'tr'} {width}px")
             page.close()
+        # One unavailable catalogue must not hide the other search results.
+        for width, height in ((1440, 900), (390, 844)):
+            context = browser.new_context(
+                viewport={"width": width, "height": height},
+                is_mobile=width < 600,
+                has_touch=width < 600,
+            )
+            page = context.new_page()
+            page.on("pageerror", lambda error: failures.append(str(error)))
+            article_requests = []
+
+            def article_catalogue(route):
+                article_requests.append(route.request.url)
+                if len(article_requests) <= 2:
+                    route.fulfill(status=503, body="Catalogue temporarily unavailable")
+                else:
+                    route.continue_()
+
+            page.route(base + "makaleler.html", article_catalogue)
+            assert page.goto(base, wait_until="domcontentloaded").ok
+            form = page.locator("[data-home-search]")
+            query = form.locator("[name=query]")
+            status = page.locator(".home-search-status")
+            partial_label = form.get_attribute("data-partial-label")
+            first_result = page.locator(".home-search-results a").first
+
+            query.fill("kiracı")
+            first_result.wait_for(state="visible")
+            assert first_result.get_attribute("href").endswith("/kira-davalari-ilk-basvuru-rehberi.html")
+            assert partial_label in status.inner_text()
+
+            query.fill("875/6")
+            first_result.wait_for(state="visible")
+            assert first_result.get_attribute("href").endswith(
+                "/tekirdag-kamulastirma-ilanlari.html#cumhuriyet-karayollari"
+            )
+            assert partial_label in status.inner_text()
+            assert len(article_requests) == 2
+
+            query.fill("şufa davası")
+            first_result.wait_for(state="visible")
+            assert first_result.get_attribute("href").endswith("/onalim-sufa-davasi.html")
+            assert partial_label not in status.inner_text()
+            assert len(article_requests) == 3
+            context.close()
+            print(f"PASS homepage search with an unavailable catalogue and recovery {width}px")
         # Regression for the five 21 December 2026 legal findings (four published pages).
         legal_updates = {
             "makaleler/ceza-yargilamasinda-dijital-deliller.html": ("2026-2027-gecis-donemi", "arama-yonetmeligi-2026"),

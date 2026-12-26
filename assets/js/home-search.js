@@ -29,17 +29,25 @@
   const shortcut = tools.querySelector('a[href][data-search-aliases]');
   const shortcutPath = shortcut?.getAttribute('href').split('#')[0];
   if (shortcutPath) aliasesByPath.set(shortcutPath, shortcut.dataset.searchAliases.split('|').map(normalize));
-  let index;
+  const catalogRequests = new Map();
   let timer;
   let revision = 0;
   if (archiveLink) sources.push([archiveLink.href, archiveLink.dataset.archiveSearch]);
 
   async function readCatalog([path, label]) {
     const url = new URL(path, document.baseURI);
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`Catalog unavailable: ${path}`);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    let html;
+    try {
+      const response = await fetch(url, { signal: controller.signal });
+      if (!response.ok) throw new Error(`Catalog unavailable: ${path}`);
+      html = await response.text();
+    } finally {
+      clearTimeout(timeout);
+    }
 
-    const catalog = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const catalog = new DOMParser().parseFromString(html, 'text/html');
     const cards = [...catalog.querySelectorAll('article[data-publication]')];
     if (!cards.length) throw new Error(`Catalog is empty: ${path}`);
 
@@ -69,12 +77,24 @@
     });
   }
 
-  function loadIndex() {
-    index ??= Promise.all(sources.map(readCatalog)).then(groups => groups.flat()).catch(error => {
-      index = undefined;
-      throw error;
-    });
-    return index;
+  function loadCatalog(source) {
+    const [path] = source;
+    if (!catalogRequests.has(path)) {
+      const request = readCatalog(source).catch(error => {
+        catalogRequests.delete(path);
+        throw error;
+      });
+      catalogRequests.set(path, request);
+    }
+    return catalogRequests.get(path);
+  }
+
+  async function loadIndex() {
+    const catalogs = await Promise.allSettled(sources.map(loadCatalog));
+    return {
+      entries: catalogs.flatMap(catalog => catalog.status === 'fulfilled' ? catalog.value : []),
+      partial: catalogs.some(catalog => catalog.status === 'rejected'),
+    };
   }
 
   function findMatches(entries, query, references) {
@@ -138,7 +158,7 @@
     };
   }
 
-  function renderMatches(matches, suggestion = null) {
+  function renderMatches(matches, suggestion, partial) {
     const visible = suggestion?.entries || matches;
     const items = visible.map(({ title, href, label }) => {
       const item = document.createElement('li');
@@ -155,20 +175,28 @@
     results.hidden = items.length === 0;
     suggestionsHeading.textContent = suggestion?.heading || '';
     suggestionsHeading.hidden = !suggestion || items.length === 0;
-    status.textContent = `${form.dataset.countLabel} (${matches.length})${matches.length ? '' : '. ' + form.dataset.emptyLabel}`;
+    let message = `${form.dataset.countLabel} (${matches.length})`;
+    if (partial) message += '. ' + form.dataset.partialLabel;
+    else if (!matches.length) message += '. ' + form.dataset.emptyLabel;
+    status.textContent = message;
   }
 
   async function runSearch(query, references, currentRevision, submitted) {
     status.textContent = form.dataset.loadingLabel;
     try {
-      const entries = await loadIndex();
+      const { entries, partial } = await loadIndex();
       if (currentRevision !== revision) return;
+      if (!entries.length) {
+        status.textContent = form.dataset.errorLabel;
+        return;
+      }
       const matches = findMatches(entries, query, references);
-      if (submitted && matches.length === 1 && matches[0].archiveRecord) {
+      if (submitted && matches.length === 1 && matches[0].archiveRecord && (!partial || references.length)) {
         window.location.assign(matches[0].href);
         return;
       }
-      renderMatches(matches, matches.length || references.length ? null : suggest(entries, query));
+      const suggestions = matches.length || references.length ? null : suggest(entries, query);
+      renderMatches(matches, suggestions, partial);
     } catch {
       if (currentRevision === revision) status.textContent = form.dataset.errorLabel;
     }
