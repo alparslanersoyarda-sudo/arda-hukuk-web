@@ -157,6 +157,45 @@ try:
                         assert page.evaluate("document.activeElement !== document.body"), "Keyboard focus: " + url
                 context.close()
                 print(f"PASS 21 December article releases {width}px JS={javascript_enabled}")
+        # A same-page jump should preserve an already filtered archive.
+        archive = base + "dava-rehberleri/tekirdag-kamulastirma-ilanlari.html"
+        for width, height in ((390, 844), (1440, 900)):
+            context = browser.new_context(
+                viewport={"width": width, "height": height},
+                is_mobile=width < 600,
+                has_touch=width < 600,
+            )
+            page = context.new_page()
+            page.on("pageerror", lambda error: failures.append(str(error)))
+            assert page.goto(archive, wait_until="domcontentloaded").ok
+            form = page.locator(".archive-tools form")
+            district = form.locator("[name=topic]")
+            parcel = form.locator("[name=parcel]")
+            visible = page.locator(".archive-results article:visible")
+            district.select_option("ergene")
+            parcel.fill("875/6")
+            assert visible.count() == 1
+            assert visible.first.get_attribute("id") == "cumhuriyet-karayollari"
+            page.locator(".archive-jump").click()
+            page.wait_for_function("location.hash === '#kayitlar-baslik'")
+            assert district.input_value() == "ergene"
+            assert parcel.input_value() == "875/6"
+            assert visible.count() == 1
+            assert visible.first.get_attribute("id") == "cumhuriyet-karayollari"
+            page.go_back()
+            page.wait_for_function("location.hash === '#ilce-ergene'")
+            assert parcel.input_value() == "875/6"
+            assert visible.count() == 1
+            form.locator("button[type=reset]").click()
+            page.wait_for_function("location.hash === '#ilce-sonuclari' && !document.querySelector('#ilan-parsel').value")
+            assert district.input_value() == ""
+            assert visible.count() > 1
+            assert page.goto(archive + "?paylasim=ilce#ilce-cerkezkoy", wait_until="domcontentloaded").ok
+            assert district.input_value() == "cerkezkoy"
+            assert page.goto(archive + "?paylasim=ilan#cumhuriyet-karayollari", wait_until="domcontentloaded").ok
+            assert page.locator("#cumhuriyet-karayollari").is_visible()
+            context.close()
+            print(f"PASS archive jump preserves filters and shared links {width}px")
         # Inner-page mobile regression: actual narrow touch viewport, all languages.
         ctx = browser.new_context(viewport={"width": 320, "height": 640}, is_mobile=True, has_touch=True)
         page = ctx.new_page()

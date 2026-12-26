@@ -112,17 +112,21 @@ function setupDistrictMap(panel) {
     const hash = location.hash.slice(1);
     const key = hash.startsWith('ilce-') ? hash.slice(5) : '';
     if (key && Array.from(select.options).some(option => option.value === key)) {
-      displayDistrict(key);
+      if (select.value !== key) displayDistrict(key);
       focusResult(results);
       return;
     }
-    displayDistrict('');
-    const card = document.getElementById(hash);
-    if (card?.matches('[data-publication]')) {
-      const details = card.querySelector('details');
-      if (details) details.open = true;
-      focusResult(card);
+    if (!hash || hash === 'ilce-sonuclari') {
+      displayDistrict('');
+      return;
     }
+
+    const card = document.getElementById(hash);
+    if (!card?.matches('[data-publication]')) return;
+    displayDistrict('');
+    const details = card.querySelector('details');
+    if (details) details.open = true;
+    focusResult(card);
   }
 
   panel.addEventListener('click', event => {
