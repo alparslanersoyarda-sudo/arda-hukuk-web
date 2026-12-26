@@ -135,8 +135,14 @@ function searchText(value) {
   return value.toLocaleLowerCase(language).normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i');
 }
 
+function companySearchText(value) {
+  return searchText(value)
+    .replace(/\ba\s*\.\s*s\.?(?=\s|[,;|]|$)|\bas\.?(?=\s*(?:[,;|]|$))/gu, 'anonim sirketi')
+    .replace(/\bltd\s*\.?\s*sti\.?(?=\s|[,;|]|$)/gu, 'limited sirketi');
+}
+
 function normalizeCaseNumber(value) {
-  return searchText(value).trim().replace(/\s*(?:esas|e\.?|iflas)$/u, '').trim().replace(/\s*\/\s*/gu, '/');
+  return searchText(value).trim().replace(/\s*(?:esas|e|iflas)\.?$/u, '').trim().replace(/\s*\/\s*/gu, '/');
 }
 
 function normalizeParcel(value) {
@@ -169,6 +175,7 @@ function setupPublications(section) {
   const count = section.querySelector('[data-publication-count]');
   const empty = section.querySelector('[data-publication-empty]');
   if (!query || !count || !empty) return;
+  const normalizeQuery = form.hasAttribute('data-company-search') ? companySearchText : searchText;
   const cards = Array.from(section.querySelectorAll('[data-publication]'), card => ({
     card,
     topics: (card.dataset.topic || '').split('|'),
@@ -178,13 +185,13 @@ function setupPublications(section) {
     ],
     years: card.dataset.years?.split(' ') ?? [],
     parcels: parcel ? Array.from(card.querySelectorAll('[data-parcel]'), item => normalizeParcel(item.textContent)) : [],
-    text: searchText((card.dataset.searchName ?? card.textContent) + ' ' + (card.dataset.keywords || ''))
+    text: normalizeQuery(card.dataset.searchName ?? card.textContent) + ' ' + normalizeQuery(card.dataset.keywords || '')
   }));
 
   function update() {
     const general = query.value.trim();
     const reference = parcel && /^(?:(?<number>\d+\s*\/\s*\d+)(?<caseSuffix>\s*(?:esas|e\.?))?|(?<temporaryParcel>TH\s*\d+))$/i.exec(general)?.groups;
-    const terms = reference ? [] : searchText(general).split(/\s+/).filter(Boolean);
+    const terms = reference ? [] : normalizeQuery(general).split(/\s+/).filter(Boolean);
     const blockNumber = block?.value.trim() || '';
     const parcelNumber = normalizeParcel(parcel?.value || '');
     const generalParcel = reference && !reference.caseSuffix ? normalizeParcel(reference.number || reference.temporaryParcel) : '';

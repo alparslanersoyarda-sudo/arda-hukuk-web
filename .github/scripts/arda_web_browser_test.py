@@ -239,8 +239,52 @@ try:
             company.fill("")
             case.fill("2025/159")
             assert cards.count() == 1 and "2025/159" in cards.first.inner_text()
+            year = page.locator("#ilan-yili")
+            kind = page.locator("#ilan-turu")
+            combinations = (
+                ("Beşel Basım", "", "2026", "", ["2026/751", "2025/159"]),
+                ("Beşel Basım", "2026/751", "2026", "ret", ["2026/751"]),
+                ("Beşel Basım", "2025 / 159 E.", "2026", "toplanti", ["2025/159"]),
+                ("Beşel Basım", "2025/159 Esas.", "2026", "toplanti", ["2025/159"]),
+                ("Beşel Basım", "2025/159", "2025", "toplanti", []),
+                ("Beşel Basım", "2026/751", "2026", "toplanti", []),
+                ("Beşel Basım", "2025/159", "2026", "ret", []),
+                ("Kare Metal Form Sanayi ve Ticaret Anonim Şirketi", "2026/1043", "2026", "iflas", ["2026/1043"]),
+                ("Kare Metal Form Sanayi ve Ticaret AŞ", "2026/1043", "2026", "ret", ["2026/1043"]),
+                ("Kare Metal Form Sanayi ve Ticaret A. Ş.", "2026/2 İflas.", "2026", "iflas", ["2026/2"]),
+                ("Yararlı Zahire Süt Ürünleri ve İnşaat Ticaret ve Sanayi Limited Şirketi",
+                 "2025/38", "2026", "iflas", ["2025/38"]),
+                ("Yararlı Zahire Süt Ürünleri ve İnşaat Ticaret ve Sanayi Limited Şirketi",
+                 "2025/38", "2025", "iflas", ["2025/38"]),
+                ("Nihoruz Gıda Sanayi ve Ticaret Anonim Şirketi", "2026/1204", "2026", "muhlet", ["2026/1204"]),
+            )
+            for name, number, selected_year, notice, expected in combinations:
+                company.fill(name)
+                case.fill(number)
+                year.select_option(selected_year)
+                kind.select_option(notice)
+                assert cards.evaluate_all("cards => cards.map(card => card.dataset.caseNumbers)") == expected, (
+                    name, number, selected_year, notice
+                )
+                assert page.locator("[data-publication-empty]").is_visible() == (not expected)
+                assert page.locator("[data-publication-count]").inner_text().startswith(f"{len(expected)} ")
+            company.fill("")
+            case.fill("")
+            year.select_option("2026")
+            kind.select_option("alacak")
+            assert cards.count() == 4
+            page.locator(".concordat-filters button[type=reset]").click()
+            page.wait_for_function("document.querySelector('[data-publication-count]').textContent.startsWith('45 ')")
+            assert not any(field.input_value() for field in (company, case, year, kind))
+            assert cards.count() == 45
+            timeline_links = page.locator('article a[href="#kare-metal-zaman-cizelgesi"]')
+            assert timeline_links.count() == 3
+            for link in timeline_links.all():
+                link.click()
+                page.wait_for_function("location.hash === '#kare-metal-zaman-cizelgesi'")
+                assert page.locator("#kare-metal-zaman-cizelgesi li h3").count() == 4
             context.close()
-            print(f"PASS separate Beşel Basım files and full-company-name search {width}px")
+            print(f"PASS Beşel Basım files, company forms and combined concordat filters {width}px")
         # Inner-page mobile regression: actual narrow touch viewport, all languages.
         ctx = browser.new_context(viewport={"width": 320, "height": 640}, is_mobile=True, has_touch=True)
         page = ctx.new_page()
