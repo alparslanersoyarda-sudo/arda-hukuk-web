@@ -1,0 +1,26 @@
+name: ARDA WEB security gate
+on:
+  push:
+    branches: [main, arda-security-20261227]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: python3 .github/scripts/arda_web_security.py --self-test
+      - name: Check JavaScript syntax
+        run: |
+          for file in assets/js/*.js; do node --check "$file"; done
