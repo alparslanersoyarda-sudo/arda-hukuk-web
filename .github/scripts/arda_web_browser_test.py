@@ -207,6 +207,8 @@ try:
             form.locator("button[type=reset]").click()
             page.wait_for_function("location.hash === '#ilce-sonuclari' && !document.querySelector('#ilan-parsel').value")
             assert district.input_value() == ""
+            # The reset event schedules filter updates on the next event-loop turn.
+            page.wait_for_function("[...document.querySelectorAll('.archive-results article')].filter(card => !card.hidden).length > 1")
             assert visible.count() > 1
             assert page.goto(archive + "?paylasim=ilce#ilce-cerkezkoy", wait_until="domcontentloaded").ok
             assert district.input_value() == "cerkezkoy"
