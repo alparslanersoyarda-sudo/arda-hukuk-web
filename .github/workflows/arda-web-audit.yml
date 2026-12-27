@@ -13,8 +13,10 @@ jobs:
   static-audit:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
       - name: Generate RSS and verify repository is synchronized
@@ -35,11 +37,13 @@ jobs:
   browser-test:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-      - run: pip install playwright==1.51.0
+      - run: pip install -r .github/requirements-ci.txt
       - run: python -m playwright install --with-deps chromium
       - run: python3 .github/scripts/arda_web_browser_test.py
   mobile-home-pilot:
@@ -47,13 +51,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-      - run: pip install playwright==1.51.0 pillow
+      - run: pip install -r .github/requirements-ci.txt
       - run: python -m playwright install --with-deps chromium
       - run: node --check assets/js/home-mobile-pilot.js && node --check assets/js/home-search.js
       - name: Compare baseline and candidate at four viewport widths
@@ -69,7 +74,7 @@ jobs:
             EXTRA=--require-search-improvement
           fi
           python .github/scripts/arda_web_mobile_homepage_test.py --before "$RUNNER_TEMP/arda-baseline" --after "$GITHUB_WORKSPACE" --report "$RUNNER_TEMP/mobile-home-pilot/report.json" --screenshots "$RUNNER_TEMP/mobile-home-pilot/screenshots" $EXTRA --desktop-max-changed-pixels 64
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: arda-mobile-home-pilot
