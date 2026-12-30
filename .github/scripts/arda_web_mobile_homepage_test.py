@@ -23,7 +23,7 @@ from PIL import Image, ImageChops
 
 LANGS = ["tr", "en", "ru", "bg", "el"]
 VIEWPORTS = [(320,640),(390,844),(430,932),(1440,900)]
-BASE = 'https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/'
+BASE = 'https://ersoyarda.av.tr/'
 GUIDE = "dava-rehberleri/kira-davalari-ilk-basvuru-rehberi.html"
 SEO_FILES = ["robots.txt","sitemap.xml","sitemap-index.xml","sitemap.txt","sitemap-tr.xml","sitemap-en.xml","sitemap-bg.xml","sitemap-ru.xml","sitemap-el.xml","rss.xml"]
 class Parser(HTMLParser):
@@ -95,12 +95,12 @@ def snapshot(root, allow_incomplete):
         raise AssertionError(("incomplete source fixture",out["missing_seo_files"]))
     if (root/"sitemap.xml").exists():
         urls=[x.text.strip() for x in ET.parse(root/"sitemap.xml").getroot().findall("{*}url/{*}loc")]
-        assert len(urls)==len(set(urls))==440,("sitemap expected 440 unique",len(urls),len(set(urls)))
+        assert len(urls)==len(set(urls))==441,("sitemap expected 441 unique",len(urls),len(set(urls)))
         out["sitemap_count"]=len(urls)
         child_paths=[f"sitemap-{lang}.xml" for lang in LANGS]
         if all((root/f).is_file() for f in child_paths+["sitemap-index.xml","sitemap.txt"]):
             text_urls=[line.strip() for line in (root/"sitemap.txt").read_text(encoding="utf-8").splitlines() if line.strip()]
-            assert len(text_urls)==len(set(text_urls))==440 and set(text_urls)==set(urls),"TXT sitemap set differs"
+            assert len(text_urls)==len(set(text_urls))==441 and set(text_urls)==set(urls),"TXT sitemap set differs"
             index_urls={el.text.strip() for el in ET.parse(root/"sitemap-index.xml").getroot().findall("{*}sitemap/{*}loc")}
             assert index_urls=={BASE+f for f in child_paths},("sitemap index references",index_urls)
             childs=[]
@@ -110,7 +110,7 @@ def snapshot(root, allow_incomplete):
                 assert len(child)==len(set(child)),("duplicate child sitemap",lang)
                 counts[lang]=len(child)
                 childs.extend(child)
-            assert len(childs)==len(set(childs))==440 and set(childs)==set(urls),"child XML sitemap union differs"
+            assert len(childs)==len(set(childs))==441 and set(childs)==set(urls),"child XML sitemap union differs"
             out["child_sitemap_counts"]=counts
         if not allow_incomplete:
             assert all((root/(u[len(BASE):]+"index.html" if u.endswith("/") else u[len(BASE):])).is_file() for u in urls), "incomplete sitemap pages"

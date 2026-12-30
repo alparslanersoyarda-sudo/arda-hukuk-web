@@ -19,9 +19,9 @@ class PagesHandler(http.server.SimpleHTTPRequestHandler):
             return
         super().send_error(code, message, explain)
 
-server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(PagesHandler, directory=str(ROOT.parent)))
+server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(PagesHandler, directory=str(ROOT)))
 threading.Thread(target=server.serve_forever, daemon=True).start()
-base = f"http://127.0.0.1:{server.server_port}/{ROOT.name}/"
+base = f"http://127.0.0.1:{server.server_port}/"
 failures = []
 try:
     with sync_playwright() as p:
@@ -377,7 +377,7 @@ try:
         ctx.close()
         print("PASS inner pages: 25 touch-screen visits, archive search/table/map, desktop resize, 6 no-script visits")
         # Verify requested nested URLs receive the root 404, not just direct 404.html visits.
-        # The published project path is fixed; the root checkout is named arda-hukuk-web in CI.
+        # The custom domain serves the site at its root.
         for width, height in ((320, 640), (390, 844), (430, 932), (1440, 900)):
             page = browser.new_page(viewport={"width": width, "height": height})
             page.on("pageerror", lambda error: failures.append(str(error)))

@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-BASE = "https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/"
+BASE = "https://ersoyarda.av.tr/"
 LOCALES = {"en", "ru", "bg", "el"}
 HOME_INDEX_ALIASES = {BASE + prefix + "index.html" for prefix in ("", "en/", "ru/", "bg/", "el/")}
 errors, warnings = [], []

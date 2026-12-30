@@ -2,15 +2,15 @@
 <rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dcterms="http://purl.org/dc/terms/" version="2.0">
   <channel>
     <title>Arda Avukatlık Bürosu – Bilgi Bankası</title>
-    <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/bilgi-bankasi.html</link>
+    <link>https://ersoyarda.av.tr/bilgi-bankasi.html</link>
     <description>Türkçe hukuki makaleler ve dava rehberleri.</description>
     <language>tr</language>
-    <atom:link href="https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://ersoyarda.av.tr/rss.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
     <item>
       <title>Arabuluculukta dava şartı, son tutanak ve icra edilebilirlik</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/arabuluculuk-dava-sarti-ve-icra-edilebilirlik.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/arabuluculuk-dava-sarti-ve-icra-edilebilirlik.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/arabuluculuk-dava-sarti-ve-icra-edilebilirlik.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/arabuluculuk-dava-sarti-ve-icra-edilebilirlik.html</guid>
       <description>Dava şartı, son tutanak, anlaşma belgesi ve icra edilebilirlik.</description>
       <category>Arabuluculuk</category>
       <category>Makale</category>
@@ -18,8 +18,8 @@
     </item>
     <item>
       <title>Boşanmada Mal Rejiminin Tasfiyesi</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/bosanmada-mal-rejiminin-tasfiyesi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/bosanmada-mal-rejiminin-tasfiyesi.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/bosanmada-mal-rejiminin-tasfiyesi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/bosanmada-mal-rejiminin-tasfiyesi.html</guid>
       <description>Edinilmiş mallar, katılma alacağı, değer artış payı ve mal paylaşımı talepleri.</description>
       <category>Aile hukuku · Makale</category>
       <category>Makale</category>
@@ -27,8 +27,8 @@
     </item>
     <item>
       <title>Hukuka aykırı delil: CMK yasağı ile anayasal denetimin ayrılması</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/ceza-muhakemesinde-hukuka-aykiri-delil.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/ceza-muhakemesinde-hukuka-aykiri-delil.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/ceza-muhakemesinde-hukuka-aykiri-delil.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/ceza-muhakemesinde-hukuka-aykiri-delil.html</guid>
       <description>Hukuka aykırı delil yasağı ile anayasal hakkaniyet denetiminin ayrımı.</description>
       <category>Ceza hukuku</category>
       <category>Makale</category>
@@ -36,8 +36,8 @@
     </item>
     <item>
       <title>Ceza Soruşturması ve Kovuşturma Arasındaki Fark</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/ceza-sorusturmasi-ve-kovusturma.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/ceza-sorusturmasi-ve-kovusturma.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/ceza-sorusturmasi-ve-kovusturma.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/ceza-sorusturmasi-ve-kovusturma.html</guid>
       <description>Ceza dosyasında soruşturma ve kovuşturmanın ne zaman başladığı ve dosyanın aşamasını gösteren belgeler.</description>
       <category>Ceza hukuku · Makale</category>
       <category>Makale</category>
@@ -45,8 +45,8 @@
     </item>
     <item>
       <title>Dijital deliller ve mesaj kayıtlarının ceza yargılamasında değerlendirilmesi</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/ceza-yargilamasinda-dijital-deliller.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/ceza-yargilamasinda-dijital-deliller.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/ceza-yargilamasinda-dijital-deliller.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/ceza-yargilamasinda-dijital-deliller.html</guid>
       <description>Dijital kayıtların aidiyeti, bütünlüğü ve hukuka uygunluğu; CMK m.134 iptali ve 25 Şubat 2027 geçişi.</description>
       <category>Ceza hukuku</category>
       <category>Makale</category>
@@ -54,8 +54,8 @@
     </item>
     <item>
       <title>Delil tespiti ve bilirkişi raporuna itirazın ayrılması</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/delil-tespiti-ve-bilirkisi-raporuna-itiraz.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/delil-tespiti-ve-bilirkisi-raporuna-itiraz.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/delil-tespiti-ve-bilirkisi-raporuna-itiraz.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/delil-tespiti-ve-bilirkisi-raporuna-itiraz.html</guid>
       <description>Delil tespiti ile bilirkişi raporuna itirazın amaç, süre ve usul yönünden ayrımı.</description>
       <category>Medeni usul hukuku</category>
       <category>Makale</category>
@@ -63,8 +63,8 @@
     </item>
     <item>
       <title>Ecrimisil Davası Nedir?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/ecrimisil-davasi-nedir.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/ecrimisil-davasi-nedir.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/ecrimisil-davasi-nedir.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/ecrimisil-davasi-nedir.html</guid>
       <description>Taşınmazın haksız kullanımı nedeniyle talep edilen haksız kullanım tazminatı.</description>
       <category>Kira ve kullanım · Makale</category>
       <category>Makale</category>
@@ -72,8 +72,8 @@
     </item>
     <item>
       <title>Hakaret suçu ve ifade özgürlüğü arasındaki sınır</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/hakaret-ve-ifade-ozgurlugu.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/hakaret-ve-ifade-ozgurlugu.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/hakaret-ve-ifade-ozgurlugu.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/hakaret-ve-ifade-ozgurlugu.html</guid>
       <description>TCK m. 125, eleştiri ve ifade özgürlüğü arasındaki hukuki sınır.</description>
       <category>Ceza hukuku</category>
       <category>Makale</category>
@@ -81,8 +81,8 @@
     </item>
     <item>
       <title>İddianamenin düzenlenmesi, iadesi ve 2026 değişikliği</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/iddianamenin-duzenlenmesi-ve-iadesi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/iddianamenin-duzenlenmesi-ve-iadesi.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/iddianamenin-duzenlenmesi-ve-iadesi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/iddianamenin-duzenlenmesi-ve-iadesi.html</guid>
       <description>CMK m. 170 ve 174 kapsamında yeterli şüphe, iade ve 2026 değişikliği.</description>
       <category>Ceza hukuku</category>
       <category>Makale</category>
@@ -90,8 +90,8 @@
     </item>
     <item>
       <title>İş Kazası ve Trafik Kazası Tazminat Davalarında Hesap Nasıl Yapılır?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/is-kazasi-trafik-kazasi-tazminat-hesabi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/is-kazasi-trafik-kazasi-tazminat-hesabi.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/is-kazasi-trafik-kazasi-tazminat-hesabi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/is-kazasi-trafik-kazasi-tazminat-hesabi.html</guid>
       <description>Kusur, maluliyet, gelir, destek ilişkisi, aktüerya hesabı, 2027 trafik sigortası şartları ve servise bırakılan araçlarda sorumluluk.</description>
       <category>Tazminat ve zarar · İş hukuku · Makale</category>
       <category>Makale</category>
@@ -99,8 +99,8 @@
     </item>
     <item>
       <title>Kamulaştırma Bedeline Nasıl İtiraz Edilir?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/kamulastirma-bedeline-itiraz.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/kamulastirma-bedeline-itiraz.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/kamulastirma-bedeline-itiraz.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/kamulastirma-bedeline-itiraz.html</guid>
       <description>Kamulaştırma bedelinin emsal, imar, değerleme yöntemi ve bilirkişi raporu yönünden incelenmesi.</description>
       <category>Kamulaştırma · Makale</category>
       <category>Makale</category>
@@ -108,8 +108,8 @@
     </item>
     <item>
       <title>Kamulaştırmasız El Atma Davası</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/kamulastirmasiz-el-atma-davasi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/kamulastirmasiz-el-atma-davasi.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/kamulastirmasiz-el-atma-davasi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/kamulastirmasiz-el-atma-davasi.html</guid>
       <description>İdarenin kamulaştırma yapmadan taşınmaza fiilen veya hukuken müdahalesi.</description>
       <category>Kamulaştırma · Makale</category>
       <category>Makale</category>
@@ -117,8 +117,8 @@
     </item>
     <item>
       <title>Konkordato mühletinde takip, rehin ve alacak bildirimi</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/konkordato-muhletinin-sonuclari.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/konkordato-muhletinin-sonuclari.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/konkordato-muhletinin-sonuclari.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/konkordato-muhletinin-sonuclari.html</guid>
       <description>Mühletin takiplere ve rehinli alacaklara etkisi, alacak bildirimi.</description>
       <category>İcra ve konkordato</category>
       <category>Makale</category>
@@ -126,8 +126,8 @@
     </item>
     <item>
       <title>Konkordato Sürecinde Alacaklı Ne Yapmalıdır?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/konkordato-surecinde-alacakli-ne-yapmalidir.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/konkordato-surecinde-alacakli-ne-yapmalidir.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/konkordato-surecinde-alacakli-ne-yapmalidir.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/konkordato-surecinde-alacakli-ne-yapmalidir.html</guid>
       <description>Alacak bildirimi, mühlet kararları, rehinli alacaklar ve konkordato projesine itiraz.</description>
       <category>İcra ve konkordato · Makale</category>
       <category>Makale</category>
@@ -135,8 +135,8 @@
     </item>
     <item>
       <title>Mal rejiminde eklenecek değer ve üçüncü kişiye yönelme</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/mal-rejiminde-eklenecek-degerler.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/mal-rejiminde-eklenecek-degerler.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/mal-rejiminde-eklenecek-degerler.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/mal-rejiminde-eklenecek-degerler.html</guid>
       <description>TMK m. 229 ve 241 kapsamında tasfiye, devir ve üçüncü kişiye başvuru.</description>
       <category>Aile hukuku</category>
       <category>Makale</category>
@@ -144,8 +144,8 @@
     </item>
     <item>
       <title>Muhdesatın aidiyeti ve güncel hukuki yarar</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/muhdesatin-aidiyeti-ve-hukuki-yarar.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/muhdesatin-aidiyeti-ve-hukuki-yarar.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/muhdesatin-aidiyeti-ve-hukuki-yarar.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/muhdesatin-aidiyeti-ve-hukuki-yarar.html</guid>
       <description>Muhdesat tespitinde güncel hukuki yarar, bedel ve mülkiyet ayrımı.</description>
       <category>Tapu ve mülkiyet</category>
       <category>Makale</category>
@@ -153,8 +153,8 @@
     </item>
     <item>
       <title>Müsbet Zarar Nedir?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/musbet-zarar-nedir.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/musbet-zarar-nedir.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/musbet-zarar-nedir.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/musbet-zarar-nedir.html</guid>
       <description>Sözleşme gereği gibi ifa edilseydi elde edilecek menfaatten mahrum kalma zararı.</description>
       <category>Tazminat ve zarar · Makale</category>
       <category>Makale</category>
@@ -162,8 +162,8 @@
     </item>
     <item>
       <title>Önalım (şufa) davası: Tarihçesi, dava süresi ve AYM’nin rayiç bedel kararı</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/onalim-sufa-davasi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/onalim-sufa-davasi.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/onalim-sufa-davasi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/onalim-sufa-davasi.html</guid>
       <description>Önalım (şufa) davasının tarihçesi, noter bildirimi ve dava süresi, rayiç bedel ile güncel Anayasa Mahkemesi kararları.</description>
       <category>Tapu ve mülkiyet</category>
       <category>Makale</category>
@@ -171,8 +171,8 @@
     </item>
     <item>
       <title>Ortaklığın Giderilmesi Davası Nedir?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/ortakligin-giderilmesi-davasi-nedir.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/ortakligin-giderilmesi-davasi-nedir.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/ortakligin-giderilmesi-davasi-nedir.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/ortakligin-giderilmesi-davasi-nedir.html</guid>
       <description>Paylı veya elbirliği mülkiyetindeki taşınmazlarda ortaklığın aynen taksim veya satışla sona ermesi.</description>
       <category>Paydaşlık ve miras · Makale</category>
       <category>Makale</category>
@@ -180,8 +180,8 @@
     </item>
     <item>
       <title>Tahliye Taahhüdü Geçerli Midir?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/tahliye-taahhudu-gecerli-midir.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/tahliye-taahhudu-gecerli-midir.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/tahliye-taahhudu-gecerli-midir.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/tahliye-taahhudu-gecerli-midir.html</guid>
       <description>Tahliye taahhüdünün yazılılık, tahliye tarihi, teslimden sonra verilme ve süre şartları.</description>
       <category>Kira ve kullanım · Makale</category>
       <category>Makale</category>
@@ -189,8 +189,8 @@
     </item>
     <item>
       <title>Tehdit suçunda objektif elverişlilik, kast ve ispat</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/tehdit-sucunun-unsurlari-ve-ispati.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/tehdit-sucunun-unsurlari-ve-ispati.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/tehdit-sucunun-unsurlari-ve-ispati.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/tehdit-sucunun-unsurlari-ve-ispati.html</guid>
       <description>TCK m. 106 kapsamında tehdit, objektif elverişlilik, kast, ceza sınırları ve ispat.</description>
       <category>Ceza hukuku</category>
       <category>Makale</category>
@@ -198,8 +198,8 @@
     </item>
     <item>
       <title>Tekirdağ’da imar durumu ve askı ilanı rehberi</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/tekirdag-imar-durumu-aski-ilani.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/tekirdag-imar-durumu-aski-ilani.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/tekirdag-imar-durumu-aski-ilani.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/tekirdag-imar-durumu-aski-ilani.html</guid>
       <description>Tekirdağ’da ada ve parselle imar durumu ve askı ilanı nasıl kontrol edilir? Çorlu Şeyhsinan 528 ada 53 parsel örneği ve resmî belgeler.</description>
       <category>Tapu ve mülkiyet</category>
       <category>Makale</category>
@@ -207,8 +207,8 @@
     </item>
     <item>
       <title>Trafik Kazasında Araç Değer Kaybı Nasıl Talep Edilir?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/trafik-kazasinda-arac-deger-kaybi-nasil-talep-edilir.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/trafik-kazasinda-arac-deger-kaybi-nasil-talep-edilir.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/trafik-kazasinda-arac-deger-kaybi-nasil-talep-edilir.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/trafik-kazasinda-arac-deger-kaybi-nasil-talep-edilir.html</guid>
       <description>Trafik kazası sonrası araç değer kaybı, kusur, ekspertiz, sigorta başvurusu ve bilirkişi hesabı.</description>
       <category>Tazminat ve zarar · Makale</category>
       <category>Makale</category>
@@ -216,8 +216,8 @@
     </item>
     <item>
       <title>Vekâlet görevinin kötüye kullanılması: talep ve iyiniyet ayrımı</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/vekalet-gorevinin-kotuye-kullanilmasi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/vekalet-gorevinin-kotuye-kullanilmasi.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/vekalet-gorevinin-kotuye-kullanilmasi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/vekalet-gorevinin-kotuye-kullanilmasi.html</guid>
       <description>Vekilin sadakat borcu, tapu siciline güven, tazminat ve ispat.</description>
       <category>Tapu ve mülkiyet</category>
       <category>Makale</category>
@@ -225,8 +225,8 @@
     </item>
     <item>
       <title>Kınalı–Malkara Otoyolu kamulaştırması</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/kinali-malkara-otoyolu-kamulastirma.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/kinali-malkara-otoyolu-kamulastirma.html</guid>
+      <link>https://ersoyarda.av.tr/dava-rehberleri/kinali-malkara-otoyolu-kamulastirma.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/dava-rehberleri/kinali-malkara-otoyolu-kamulastirma.html</guid>
       <description>7060 sayılı karar, güzergâh krokisi ve Maksutlu örneğiyle Karayollarından parsel belgesi isteme adımları.</description>
       <category>Kamulaştırma · Dava rehberi</category>
       <category>Dava rehberi</category>
@@ -234,8 +234,8 @@
     </item>
     <item>
       <title>Munzam Zarar Davasında Enflasyon, Faiz ve Hesap Rehberi</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/munzam-zarar-enflasyon-faiz-hesap-rehberi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/munzam-zarar-enflasyon-faiz-hesap-rehberi.html</guid>
+      <link>https://ersoyarda.av.tr/dava-rehberleri/munzam-zarar-enflasyon-faiz-hesap-rehberi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/dava-rehberleri/munzam-zarar-enflasyon-faiz-hesap-rehberi.html</guid>
       <description>Aşkın zarar, enflasyon, piyasa faizi, ödeme tarihi, bilirkişi hesabı ve 17 Aralık 2026 TCMB oranları.</description>
       <category>Tazminat ve zarar · Dava rehberi</category>
       <category>Dava rehberi</category>
@@ -243,8 +243,8 @@
     </item>
     <item>
       <title>İmar uygulamasında hisseli taşınmazın fiilî kullanıma göre ayrılması: AYM 2026/179</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/imar-uygulamasinda-fiili-kullanim.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/imar-uygulamasinda-fiili-kullanim.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/imar-uygulamasinda-fiili-kullanim.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/imar-uygulamasinda-fiili-kullanim.html</guid>
       <description>3194 sayılı İmar Kanunu m.18/14, fiilî kullanım, muvafakat ve AYM iptal kararının 17 Eylül 2027 yürürlüğü.</description>
       <category>Tapu ve mülkiyet · Makale</category>
       <category>Makale</category>
@@ -252,8 +252,8 @@
     </item>
     <item>
       <title>Kamulaştırma bilirkişi raporu nasıl incelenir?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/kamulastirma-bilirkisi-raporu-incelemesi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/kamulastirma-bilirkisi-raporu-incelemesi.html</guid>
+      <link>https://ersoyarda.av.tr/dava-rehberleri/kamulastirma-bilirkisi-raporu-incelemesi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/dava-rehberleri/kamulastirma-bilirkisi-raporu-incelemesi.html</guid>
       <description>Kamulaştırma bedeli, emsal taşınmaz, arazi niteliği, değerleme yöntemi ve rapora itiraz başlıkları.</description>
       <category>Kamulaştırma · Dava rehberi</category>
       <category>Dava rehberi</category>
@@ -261,8 +261,8 @@
     </item>
     <item>
       <title>Tekirdağ Kamulaştırma İlanları ve Kararları</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/tekirdag-kamulastirma-ilanlari.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/tekirdag-kamulastirma-ilanlari.html</guid>
+      <link>https://ersoyarda.av.tr/dava-rehberleri/tekirdag-kamulastirma-ilanlari.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/dava-rehberleri/tekirdag-kamulastirma-ilanlari.html</guid>
       <description>İlçe, mahalle, ada/parsel ve karar numarasına göre arama. Resmî belgeler ve proje güzergâhları.</description>
       <category>Kamulaştırma · Dava rehberi</category>
       <category>Dava rehberi</category>
@@ -270,8 +270,8 @@
     </item>
     <item>
       <title>Tekirdağ Konkordato İlanları</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/tekirdag-konkordato-ilanlari.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/tekirdag-konkordato-ilanlari.html</guid>
+      <link>https://ersoyarda.av.tr/dava-rehberleri/tekirdag-konkordato-ilanlari.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/dava-rehberleri/tekirdag-konkordato-ilanlari.html</guid>
       <description>Şirket adı ve esas numarasıyla arama. Mühlet, alacak bildirimi ve karar ilanlarından seçilmiş kayıtlar.</description>
       <category>İcra ve konkordato · Dava rehberi</category>
       <category>Dava rehberi</category>
@@ -279,8 +279,8 @@
     </item>
     <item>
       <title>Anlaşmalı Boşanma Davası Nasıl Açılır?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/anlasmali-bosanma-davasi-nasil-acilir.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/anlasmali-bosanma-davasi-nasil-acilir.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/anlasmali-bosanma-davasi-nasil-acilir.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/anlasmali-bosanma-davasi-nasil-acilir.html</guid>
       <description>Eşlerin boşanma ve sonuçları konusunda anlaşması halinde protokol ile açılan dava.</description>
       <category>Aile hukuku · Makale</category>
       <category>Makale</category>
@@ -288,8 +288,8 @@
     </item>
     <item>
       <title>Fazla Mesai Alacağı Nasıl İspatlanır?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/fazla-mesai-alacagi-nasil-ispatlanir.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/fazla-mesai-alacagi-nasil-ispatlanir.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/fazla-mesai-alacagi-nasil-ispatlanir.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/fazla-mesai-alacagi-nasil-ispatlanir.html</guid>
       <description>Fazla mesai alacağında bordro, puantaj, tanık, işyeri kayıtları ve bilirkişi hesabı.</description>
       <category>İş hukuku · Makale</category>
       <category>Makale</category>
@@ -297,8 +297,8 @@
     </item>
     <item>
       <title>İcra Takibine İtiraz Edilirse Ne Olur?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/icra-takibine-itiraz-edilirse-ne-olur.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/icra-takibine-itiraz-edilirse-ne-olur.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/icra-takibine-itiraz-edilirse-ne-olur.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/icra-takibine-itiraz-edilirse-ne-olur.html</guid>
       <description>Borçlunun itirazı sonrası itirazın iptali, itirazın kaldırılması ve tahsil stratejisi.</description>
       <category>İcra ve konkordato · Makale</category>
       <category>Makale</category>
@@ -306,8 +306,8 @@
     </item>
     <item>
       <title>İş Kazasında Bilirkişi Raporuna Nasıl İtiraz Edilir?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/is-kazasinda-bilirkisi-raporuna-nasil-itiraz-edilir.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/is-kazasinda-bilirkisi-raporuna-nasil-itiraz-edilir.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/is-kazasinda-bilirkisi-raporuna-nasil-itiraz-edilir.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/is-kazasinda-bilirkisi-raporuna-nasil-itiraz-edilir.html</guid>
       <description>İş kazasında kusur, maluliyet, gelir, SGK ve aktüerya raporuna itiraz.</description>
       <category>İş hukuku · Makale</category>
       <category>Makale</category>
@@ -315,8 +315,8 @@
     </item>
     <item>
       <title>Kat Karşılığı İnşaat Sözleşmesinde Müteahhit ve Arsa Sahibinin Temerrüdü</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/kat-karsiligi-insaat-sozlesmesinde-temerrut.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/kat-karsiligi-insaat-sozlesmesinde-temerrut.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/kat-karsiligi-insaat-sozlesmesinde-temerrut.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/kat-karsiligi-insaat-sozlesmesinde-temerrut.html</guid>
       <description>Kat karşılığı inşaat sözleşmelerinde taraf temerrüdü, fesih, müsbet/menfi zarar ve gecikme tazminatı.</description>
       <category>İnşaat sözleşmeleri · Makale</category>
       <category>Makale</category>
@@ -324,8 +324,8 @@
     </item>
     <item>
       <title>Kıdem Tazminatı Şartları</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/kidem-tazminati-sartlari.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/kidem-tazminati-sartlari.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/kidem-tazminati-sartlari.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/kidem-tazminati-sartlari.html</guid>
       <description>Kıdem tazminatına hak kazanma şartları, çalışma süresi, fesih sebebi ve giydirilmiş ücret.</description>
       <category>İş hukuku · Makale</category>
       <category>Makale</category>
@@ -333,8 +333,8 @@
     </item>
     <item>
       <title>Kira Tespit ve Tahliye Davalarında Nelere Dikkat Edilir?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/kira-tespit-ve-tahliye-davalari.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/kira-tespit-ve-tahliye-davalari.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/kira-tespit-ve-tahliye-davalari.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/kira-tespit-ve-tahliye-davalari.html</guid>
       <description>Kira tespit, kira uyarlama ve tahliye davalarında sözleşme, ihtar, süre ve arabuluculuk kontrolü.</description>
       <category>Kira ve kullanım · Makale</category>
       <category>Makale</category>
@@ -342,8 +342,8 @@
     </item>
     <item>
       <title>Kira Uyarlama Davası</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/kira-uyarlama-davasi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/kira-uyarlama-davasi.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/kira-uyarlama-davasi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/kira-uyarlama-davasi.html</guid>
       <description>Olağanüstü koşullar nedeniyle kira sözleşmesinin yeni koşullara uyarlanması.</description>
       <category>Kira ve kullanım · Makale</category>
       <category>Makale</category>
@@ -351,8 +351,8 @@
     </item>
     <item>
       <title>Muris Muvazaası Davası Nasıl Açılır?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/muris-muvazaasi-davasi-nasil-acilir.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/muris-muvazaasi-davasi-nasil-acilir.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/muris-muvazaasi-davasi-nasil-acilir.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/muris-muvazaasi-davasi-nasil-acilir.html</guid>
       <description>Miras bırakanın mirasçılardan mal kaçırma amacıyla yaptığı görünürdeki satış veya devir işlemleri.</description>
       <category>Paydaşlık ve miras · Makale</category>
       <category>Makale</category>
@@ -360,8 +360,8 @@
     </item>
     <item>
       <title>Tapu İptal ve Tescil Davası Nedir?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/tapu-iptal-ve-tescil-davasi-nedir.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/tapu-iptal-ve-tescil-davasi-nedir.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/tapu-iptal-ve-tescil-davasi-nedir.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/tapu-iptal-ve-tescil-davasi-nedir.html</guid>
       <description>Tapu sicilindeki mevcut kaydın hukuka aykırı olduğu iddiasıyla kaydın iptali ve gerçek hak sahibi adına tescil talebi.</description>
       <category>Tapu ve mülkiyet · Makale</category>
       <category>Makale</category>
@@ -369,8 +369,8 @@
     </item>
     <item>
       <title>Tapuya Kayyım Atanması ve Kaldırılması Davası</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/tapuya-kayyim-atanmasi-ve-kaldirilmasi-davasi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/tapuya-kayyim-atanmasi-ve-kaldirilmasi-davasi.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/tapuya-kayyim-atanmasi-ve-kaldirilmasi-davasi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/tapuya-kayyim-atanmasi-ve-kaldirilmasi-davasi.html</guid>
       <description>Tapuda temsil edilemeyen malik/paydaş için kayyım atanması ve kayyımlığın kaldırılması.</description>
       <category>Tapu ve mülkiyet · Makale</category>
       <category>Makale</category>
@@ -378,8 +378,8 @@
     </item>
     <item>
       <title>Beraat hükmünün hukuki gerekçeleri</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/beraat-hukmunun-gerekceleri.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/beraat-hukmunun-gerekceleri.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/beraat-hukmunun-gerekceleri.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/beraat-hukmunun-gerekceleri.html</guid>
       <description>CMK m. 223 ve 230 kapsamında beraat nedenleri ve gerekçe.</description>
       <category>Ceza hukuku</category>
       <category>Makale</category>
@@ -387,8 +387,8 @@
     </item>
     <item>
       <title>Munzam Zarar Davası: Güncel Yargıtay Kararları ve Ekonomik Sepet Hesabı</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/munzam-zarar-yargitay-kararlari.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/munzam-zarar-yargitay-kararlari.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/munzam-zarar-yargitay-kararlari.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/munzam-zarar-yargitay-kararlari.html</guid>
       <description>TBK m. 122, Yargıtay 6., 11. ve 5. Hukuk Dairelerinin kararları, somut zarar ispatı, enflasyon ve ekonomik sepet hesabı.</description>
       <category>Tazminat ve zarar · Makale</category>
       <category>Makale</category>
@@ -396,8 +396,8 @@
     </item>
     <item>
       <title>Acele kamulaştırma ve nihai bedel ayrımı</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/acele-kamulastirma-ve-nihai-bedel.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/acele-kamulastirma-ve-nihai-bedel.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/acele-kamulastirma-ve-nihai-bedel.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/acele-kamulastirma-ve-nihai-bedel.html</guid>
       <description>2942 sayılı Kanun m. 27 kapsamında acele el koyma ve nihai bedel.</description>
       <category>Kamulaştırma</category>
       <category>Makale</category>
@@ -405,8 +405,8 @@
     </item>
     <item>
       <title>İcra haczinde istihkak ve muhafaza</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/icra-haczinde-istihkak-ve-muhafaza.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/icra-haczinde-istihkak-ve-muhafaza.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/icra-haczinde-istihkak-ve-muhafaza.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/icra-haczinde-istihkak-ve-muhafaza.html</guid>
       <description>İİK m. 96–99 kapsamında zilyetlik, istihkak ve muhafaza.</description>
       <category>İcra ve konkordato</category>
       <category>Makale</category>
@@ -414,8 +414,8 @@
     </item>
     <item>
       <title>Kısmi dava, talep artırımı ve belirsiz alacak davasının kaldırılması</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/kismi-dava-talep-artirimi-2026.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/kismi-dava-talep-artirimi-2026.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/kismi-dava-talep-artirimi-2026.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/kismi-dava-talep-artirimi-2026.html</guid>
       <description>7589 sayılı Kanun, HMK m. 107 ve 109, talep artırımı ve geçiş hükümleri.</description>
       <category>Medeni usul hukuku</category>
       <category>Makale</category>
@@ -423,8 +423,8 @@
     </item>
     <item>
       <title>Meşru savunma, sınırın aşılması ve haksız tahrik</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/mesru-savunma-sinir-asimi-ve-tahrik.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/mesru-savunma-sinir-asimi-ve-tahrik.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/mesru-savunma-sinir-asimi-ve-tahrik.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/mesru-savunma-sinir-asimi-ve-tahrik.html</guid>
       <description>TCK m. 25, 27 ve 29 kapsamında meşru savunma ve haksız tahrik ayrımı.</description>
       <category>Ceza hukuku</category>
       <category>Makale</category>
@@ -432,8 +432,8 @@
     </item>
     <item>
       <title>Munzam Zarar Nedir? Aşkın Zarar Davası Nasıl Açılır?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/munzam-zarar-nedir.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/munzam-zarar-nedir.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/munzam-zarar-nedir.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/munzam-zarar-nedir.html</guid>
       <description>Para borcunun geç ödenmesi nedeniyle temerrüt faizini aşan zarar.</description>
       <category>Tazminat ve zarar · Makale</category>
       <category>Makale</category>
@@ -441,8 +441,8 @@
     </item>
     <item>
       <title>Taksir, bilinçli taksir ve olası kastın ayrılması</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/taksir-bilincli-taksir-ve-olasi-kast.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/makaleler/taksir-bilincli-taksir-ve-olasi-kast.html</guid>
+      <link>https://ersoyarda.av.tr/makaleler/taksir-bilincli-taksir-ve-olasi-kast.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/makaleler/taksir-bilincli-taksir-ve-olasi-kast.html</guid>
       <description>TCK m. 21 ve 22 kapsamında manevi unsur ayrımı.</description>
       <category>Ceza hukuku</category>
       <category>Makale</category>
@@ -450,96 +450,96 @@
     </item>
     <item>
       <title>Boşanma ve Mal Rejimi İlk Belge Listesi</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/bosanma-mal-rejimi-belge-listesi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/bosanma-mal-rejimi-belge-listesi.html</guid>
+      <link>https://ersoyarda.av.tr/dava-rehberleri/bosanma-mal-rejimi-belge-listesi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/dava-rehberleri/bosanma-mal-rejimi-belge-listesi.html</guid>
       <description>Boşanma, mal rejimi, ziynet alacağı, aile konutu, nafaka ve velayet talepleri için belge listesi.</description>
       <category>Aile hukuku · Dava rehberi</category>
       <category>Dava rehberi</category>
     </item>
     <item>
       <title>Ceza Dosyasında İlk Belge Kontrolü</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/ceza-dosyasi-ilk-belge-kontrolu.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/ceza-dosyasi-ilk-belge-kontrolu.html</guid>
+      <link>https://ersoyarda.av.tr/dava-rehberleri/ceza-dosyasi-ilk-belge-kontrolu.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/dava-rehberleri/ceza-dosyasi-ilk-belge-kontrolu.html</guid>
       <description>Çağrı kâğıdı, tutanak, iddianame, duruşma kaydı ve tebligat için ilk inceleme listesi.</description>
       <category>Ceza hukuku · Dava rehberi</category>
       <category>Dava rehberi</category>
     </item>
     <item>
       <title>İcra Takibine İtiraz Edilirse Ne Olur?</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/icra-takibine-itiraz-edilirse-ne-olur.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/icra-takibine-itiraz-edilirse-ne-olur.html</guid>
+      <link>https://ersoyarda.av.tr/dava-rehberleri/icra-takibine-itiraz-edilirse-ne-olur.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/dava-rehberleri/icra-takibine-itiraz-edilirse-ne-olur.html</guid>
       <description>İtirazın iptali, itirazın kaldırılması, menfi tespit, alacak davası ve tahsil stratejisi.</description>
       <category>İcra ve konkordato · Dava rehberi</category>
       <category>Dava rehberi</category>
     </item>
     <item>
       <title>İş Kazası ve Trafik Kazası Tazminat Rehberi</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/is-kazasi-trafik-kazasi-tazminat-rehberi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/is-kazasi-trafik-kazasi-tazminat-rehberi.html</guid>
+      <link>https://ersoyarda.av.tr/dava-rehberleri/is-kazasi-trafik-kazasi-tazminat-rehberi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/dava-rehberleri/is-kazasi-trafik-kazasi-tazminat-rehberi.html</guid>
       <description>Kusur, maluliyet, destekten yoksun kalma, geçici/sürekli iş göremezlik, değer kaybı ve tazminat talepleri.</description>
       <category>Tazminat ve zarar · İş hukuku · Dava rehberi</category>
       <category>Dava rehberi</category>
     </item>
     <item>
       <title>İşçilik Alacakları İlk Değerlendirme Rehberi</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/iscilik-alacaklari-ilk-degerlendirme-rehberi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/iscilik-alacaklari-ilk-degerlendirme-rehberi.html</guid>
+      <link>https://ersoyarda.av.tr/dava-rehberleri/iscilik-alacaklari-ilk-degerlendirme-rehberi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/dava-rehberleri/iscilik-alacaklari-ilk-degerlendirme-rehberi.html</guid>
       <description>Kıdem, ihbar, fazla mesai, yıllık izin, ücret, hafta tatili ve ulusal bayram-genel tatil alacakları.</description>
       <category>İş hukuku · Dava rehberi</category>
       <category>Dava rehberi</category>
     </item>
     <item>
       <title>Kat Karşılığı İnşaat ve Temerrüt Rehberi</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/kat-karsiligi-insaat-temerrut-rehberi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/kat-karsiligi-insaat-temerrut-rehberi.html</guid>
+      <link>https://ersoyarda.av.tr/dava-rehberleri/kat-karsiligi-insaat-temerrut-rehberi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/dava-rehberleri/kat-karsiligi-insaat-temerrut-rehberi.html</guid>
       <description>Müteahhit temerrüdü, arsa sahibinin temerrüdü, eksik/ayıplı iş, fesih, müsbet/menfi zarar ve gecikme tazminatı.</description>
       <category>İnşaat sözleşmeleri · Dava rehberi</category>
       <category>Dava rehberi</category>
     </item>
     <item>
       <title>Kira Davalarında İlk Başvuru Rehberi</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/kira-davalari-ilk-basvuru-rehberi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/kira-davalari-ilk-basvuru-rehberi.html</guid>
+      <link>https://ersoyarda.av.tr/dava-rehberleri/kira-davalari-ilk-basvuru-rehberi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/dava-rehberleri/kira-davalari-ilk-basvuru-rehberi.html</guid>
       <description>Tahliye, kira tespit, kira uyarlama, tahliye taahhüdü ve kira alacağı süreçlerinde dava öncesi incelenecek belgeler.</description>
       <category>Kira ve kullanım · Dava rehberi</category>
       <category>Dava rehberi</category>
     </item>
     <item>
       <title>Konkordato Sürecinde Alacaklı Rehberi</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/konkordato-surecinde-alacakli-rehberi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/konkordato-surecinde-alacakli-rehberi.html</guid>
+      <link>https://ersoyarda.av.tr/dava-rehberleri/konkordato-surecinde-alacakli-rehberi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/dava-rehberleri/konkordato-surecinde-alacakli-rehberi.html</guid>
       <description>Konkordato mühleti, alacak bildirimi, icra takiplerinin durması, rehinli alacaklar ve itiraz süreçleri.</description>
       <category>İcra ve konkordato · Dava rehberi</category>
       <category>Dava rehberi</category>
     </item>
     <item>
       <title>Muris Muvazaası Davasında Delil Rehberi</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/muris-muvazaasi-delil-rehberi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/muris-muvazaasi-delil-rehberi.html</guid>
+      <link>https://ersoyarda.av.tr/dava-rehberleri/muris-muvazaasi-delil-rehberi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/dava-rehberleri/muris-muvazaasi-delil-rehberi.html</guid>
       <description>Mirastan mal kaçırma iddiasında tapu kayıtları, satış işlemleri, murisin malvarlığı, tanık beyanları ve muvazaa ispatı.</description>
       <category>Paydaşlık ve miras · Dava rehberi</category>
       <category>Dava rehberi</category>
     </item>
     <item>
       <title>Müsbet Zarar Davasında Hesap ve İspat Rehberi</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/musbet-zarar-hesap-ispat-rehberi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/musbet-zarar-hesap-ispat-rehberi.html</guid>
+      <link>https://ersoyarda.av.tr/dava-rehberleri/musbet-zarar-hesap-ispat-rehberi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/dava-rehberleri/musbet-zarar-hesap-ispat-rehberi.html</guid>
       <description>Sözleşme ihlali, beklenen menfaat kaybı, kâr kaybı, gecikme zararı, menfi zarar ayrımı ve bilirkişi incelemesi.</description>
       <category>Tazminat ve zarar · Dava rehberi</category>
       <category>Dava rehberi</category>
     </item>
     <item>
       <title>Tapu Davası Açmadan Önce Belge Kontrolü</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/tapu-davasi-belge-kontrolu.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/tapu-davasi-belge-kontrolu.html</guid>
+      <link>https://ersoyarda.av.tr/dava-rehberleri/tapu-davasi-belge-kontrolu.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/dava-rehberleri/tapu-davasi-belge-kontrolu.html</guid>
       <description>Tapu iptali ve tescil, tapuya kayyım, ortaklığın giderilmesi, ecrimisil ve el atmanın önlenmesi dosyalarında ilk inceleme için gerekli belgeler.</description>
       <category>Tapu ve mülkiyet · Dava rehberi</category>
       <category>Dava rehberi</category>
     </item>
     <item>
       <title>Noterde Vekâletname Rehberi</title>
-      <link>https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/vekaletname-rehberi.html</link>
-      <guid isPermaLink="true">https://alparslanersoyarda-sudo.github.io/arda-hukuk-web/dava-rehberleri/vekaletname-rehberi.html</guid>
+      <link>https://ersoyarda.av.tr/dava-rehberleri/vekaletname-rehberi.html</link>
+      <guid isPermaLink="true">https://ersoyarda.av.tr/dava-rehberleri/vekaletname-rehberi.html</guid>
       <description>Vekâlet vereceğiniz avukatın bilgileri, notere götürülecek belgeler ve boşanma davalarında fotoğraf ile özel yetki.</description>
       <category>Vekâletname ve noter işlemleri · Dava rehberi</category>
       <category>Dava rehberi</category>
