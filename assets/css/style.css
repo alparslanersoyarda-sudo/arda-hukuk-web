@@ -686,6 +686,9 @@ main:not(.home-page) .content:not(:has(table)):not(:has(.table-wrap)){max-width:
 .archive-list .publication-card{background:#fff;border:1px solid var(--line);border-top:2px solid var(--copper);border-radius:8px;padding:20px;min-width:0}
 .archive-list .publication-card h3{font-weight:600}
 .archive-list .publication-card a{text-decoration:none}
+.archive-list .card-readings{margin:14px 0 0;padding:12px 0 0 1.15em;border-top:1px solid var(--line);line-height:1.5}
+.archive-list .card-readings li+li{margin-top:8px}
+.archive-list .card-readings a{color:var(--petrol);text-decoration:underline;text-decoration-color:var(--copper);text-underline-offset:3px;overflow-wrap:anywhere}
 .archive-list .publication-card a:hover{text-decoration:underline;text-underline-offset:4px}
 .publication-topic{letter-spacing:.035em;font-size:.78rem}
 .home-page .home-hero{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line);padding:clamp(24px,4vw,52px) 0}
