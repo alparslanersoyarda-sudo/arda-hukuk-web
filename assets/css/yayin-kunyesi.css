@@ -1,0 +1,41 @@
+.publication-record {
+  box-sizing: border-box;
+  max-width: 48rem;
+  margin: .85rem 0 1rem;
+  padding: .65rem 1rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--copper);
+  color: var(--petrol);
+  font-size: .95rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.publication-record summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: .2rem 0;
+}
+.publication-record summary::marker { color: var(--copper); }
+.publication-record[open] summary { margin-bottom: .55rem; }
+main .publication-record p,
+main .publication-record ul { margin: .5rem 0; font: inherit; color: inherit; }
+main .publication-record ul { padding-inline-start: 1.2rem; }
+.publication-record li + li { margin-top: .45rem; }
+.publication-record a, main .review-date a, .office-publications a, .office-contact a {
+  color: var(--petrol);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.publication-record :focus-visible, main .review-date a:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: .2rem;
+}
+.office-publications { padding: 0; }
+.office-publications h3 { font-size: 1.08rem; margin: 1.25rem 0 .4rem; }
+.office-contact { margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.office-publications [id], .office-contact [id] { scroll-margin-top: 7rem; }
+@media (max-width: 600px) {
+  .publication-record { padding: .5rem .75rem; font-size: .925rem; }
+  .publication-record summary { padding: .5rem 0; }
+}
